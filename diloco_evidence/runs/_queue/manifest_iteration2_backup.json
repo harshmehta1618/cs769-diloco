@@ -1,0 +1,515 @@
+[
+  {
+    "exp": "E1",
+    "name": "e1_pilot_dp_adamw_seed0",
+    "config": "configs/e1_pilot_60m.yaml",
+    "tokens": 20000000,
+    "model": "60m",
+    "priority": 0,
+    "args": [
+      "--override",
+      "run_name=e1_pilot_dp_adamw_seed0",
+      "distribution.method=dp_adamw",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E1",
+    "name": "e1_pilot_snoo_seed0",
+    "config": "configs/e1_pilot_60m.yaml",
+    "tokens": 20000000,
+    "model": "60m",
+    "priority": 0,
+    "args": [
+      "--override",
+      "run_name=e1_pilot_snoo_seed0",
+      "distribution.method=snoo",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E1",
+    "name": "e1_pilot_diloco_seed0",
+    "config": "configs/e1_pilot_60m.yaml",
+    "tokens": 20000000,
+    "model": "60m",
+    "priority": 0,
+    "args": [
+      "--override",
+      "run_name=e1_pilot_diloco_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_dp_adamw_160m_seed0",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_dp_adamw_160m_seed0",
+      "distribution.method=dp_adamw",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_dp_adamw_160m_seed1",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_dp_adamw_160m_seed1",
+      "distribution.method=dp_adamw",
+      "runtime.seed=1"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_dp_adamw_160m_seed2",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_dp_adamw_160m_seed2",
+      "distribution.method=dp_adamw",
+      "runtime.seed=2"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_sw_adamw_160m_seed0",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_sw_adamw_160m_seed0",
+      "distribution.method=sw_adamw",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_sw_adamw_160m_seed1",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_sw_adamw_160m_seed1",
+      "distribution.method=sw_adamw",
+      "runtime.seed=1"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_sw_adamw_160m_seed2",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_sw_adamw_160m_seed2",
+      "distribution.method=sw_adamw",
+      "runtime.seed=2"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_snoo_160m_seed0",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_snoo_160m_seed0",
+      "distribution.method=snoo",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_snoo_160m_seed1",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_snoo_160m_seed1",
+      "distribution.method=snoo",
+      "runtime.seed=1"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_snoo_160m_seed2",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_snoo_160m_seed2",
+      "distribution.method=snoo",
+      "runtime.seed=2"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_periodic_avg_160m_seed0",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_periodic_avg_160m_seed0",
+      "distribution.method=periodic_avg",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_periodic_avg_160m_seed1",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_periodic_avg_160m_seed1",
+      "distribution.method=periodic_avg",
+      "runtime.seed=1"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_periodic_avg_160m_seed2",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_periodic_avg_160m_seed2",
+      "distribution.method=periodic_avg",
+      "runtime.seed=2"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_diloco_160m_seed0",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_diloco_160m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_diloco_160m_seed1",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_diloco_160m_seed1",
+      "distribution.method=diloco",
+      "runtime.seed=1"
+    ]
+  },
+  {
+    "exp": "E2",
+    "name": "e2_diloco_160m_seed2",
+    "config": "configs/e2_attribution_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 1,
+    "args": [
+      "--override",
+      "run_name=e2_diloco_160m_seed2",
+      "distribution.method=diloco",
+      "runtime.seed=2"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_diloco_h50_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_diloco_h50_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=50",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_diloco_h100_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_diloco_h100_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=100",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_diloco_h200_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_diloco_h200_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=200",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_diloco_h500_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_diloco_h500_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=500",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_diloco_m1_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_diloco_m1_seed0",
+      "distribution.method=diloco",
+      "distribution.M_workers=1",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_diloco_m2_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_diloco_m2_seed0",
+      "distribution.method=diloco",
+      "distribution.M_workers=2",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_diloco_m4_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_diloco_m4_seed0",
+      "distribution.method=diloco",
+      "distribution.M_workers=4",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_diloco_m8_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_diloco_m8_seed0",
+      "distribution.method=diloco",
+      "distribution.M_workers=8",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_periodic_avg_h50_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_periodic_avg_h50_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.H_inner_steps=50",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_periodic_avg_h100_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_periodic_avg_h100_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.H_inner_steps=100",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_periodic_avg_h200_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_periodic_avg_h200_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.H_inner_steps=200",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E3",
+    "name": "e3_periodic_avg_h500_seed0",
+    "config": "configs/e3_horizon_h.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e3_periodic_avg_h500_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.H_inner_steps=500",
+      "runtime.seed=0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_periodic_avg_m1_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_periodic_avg_m1_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.M_workers=1",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_periodic_avg_m2_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_periodic_avg_m2_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.M_workers=2",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_periodic_avg_m4_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_periodic_avg_m4_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.M_workers=4",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E4",
+    "name": "e4_periodic_avg_m8_seed0",
+    "config": "configs/e4_worker_scaling.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e4_periodic_avg_m8_seed0",
+      "distribution.method=periodic_avg",
+      "distribution.M_workers=8",
+      "runtime.seed=0"
+    ]
+  },
+  {
+    "exp": "E5",
+    "name": "e5_clone_diloco_seed0",
+    "config": "configs/e5_clone_diloco.yaml",
+    "tokens": 100000000,
+    "model": "160m",
+    "priority": 2,
+    "args": [
+      "--override",
+      "run_name=e5_clone_diloco_seed0",
+      "runtime.seed=0"
+    ]
+  }
+]

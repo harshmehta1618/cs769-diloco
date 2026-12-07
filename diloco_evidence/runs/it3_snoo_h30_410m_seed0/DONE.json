@@ -1,0 +1,12 @@
+{
+  "status": "done",
+  "method": "snoo",
+  "M_workers": 1,
+  "H_inner_steps": 30,
+  "outer_opt_type": "nesterov",
+  "total_tokens": 2000486400,
+  "comm_bytes": 2888260587520,
+  "final_val_loss": 3.783816426408057,
+  "final_val_ppl": 43.98358193341446,
+  "final_val_tokens": 5013504
+}

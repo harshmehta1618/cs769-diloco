@@ -1,0 +1,27 @@
+07:02:05 | INFO    | train | Run: e4_periodic_avg_m2_seed0  |  method: periodic_avg  |  M=2 H=100 outer=avg
+07:02:05 | INFO    | train | Token budget: 100,000,000
+07:02:06 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+07:02:06 | INFO    | train | Precision: bf16 (torch.autocast)
+07:02:09 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+07:03:23 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:08:27 | INFO    | e4_periodic_avg_m2_seed0 | step=20  tok=32,768,000  train_loss=5.9842  comm_bytes_total=9923727360
+07:08:33 | INFO    | e4_periodic_avg_m2_seed0 | step=20  tok=32,768,000  val_loss=5.8626  val_ppl=351.6254  val_tokens=2007040
+07:13:28 | INFO    | e4_periodic_avg_m2_seed0 | step=40  tok=65,536,000  train_loss=5.4457  comm_bytes_total=19847454720
+07:13:34 | INFO    | e4_periodic_avg_m2_seed0 | step=40  tok=65,536,000  val_loss=5.4033  val_ppl=222.1441  val_tokens=2007040
+07:18:45 | INFO    | e4_periodic_avg_m2_seed0 | step=60  tok=98,304,000  train_loss=5.2755  comm_bytes_total=29771182080
+07:18:51 | INFO    | e4_periodic_avg_m2_seed0 | step=60  tok=98,304,000  val_loss=5.2624  val_ppl=192.9536  val_tokens=2007040
+07:19:18 | INFO    | e4_periodic_avg_m2_seed0 | Run summary saved -> runs/e4_periodic_avg_m2_seed0/run_summary.csv
+07:19:18 | INFO    | train | Session throughput: 105,491 tok/s  |  peak GPU mem: 8.3 GiB  |  TokenCounter(100,761,600/100,000,000 tokens, 100.8%)
+07:19:20 | INFO    | train | ============================================================
+07:19:20 | INFO    | train | Training complete.
+07:19:20 | INFO    | train |   status: done
+07:19:20 | INFO    | train |   method: periodic_avg
+07:19:20 | INFO    | train |   M_workers: 2
+07:19:20 | INFO    | train |   H_inner_steps: 100
+07:19:20 | INFO    | train |   outer_opt_type: avg
+07:19:20 | INFO    | train |   total_tokens: 100761600
+07:19:20 | INFO    | train |   comm_bytes: 30763554816
+07:19:20 | INFO    | train |   final_val_loss: 5.270481304246552
+07:19:20 | INFO    | train |   final_val_ppl: 194.50955819592448
+07:19:20 | INFO    | train |   final_val_tokens: 2007040
+07:19:20 | INFO    | train | ============================================================

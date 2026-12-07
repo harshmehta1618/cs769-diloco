@@ -1,0 +1,40 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_fwedu_160m.yaml --override run_name=s2_periodic_avg_fwedu_160m_seed0 distribution.method=periodic_avg runtime.seed=0 inner_optimizer.lr=0.0006 model.qk_norm=true model.z_loss=0.0001 distribution.micro_batch_size=16
+23:29:20 | INFO    | train | Run: s2_periodic_avg_fwedu_160m_seed0  |  method: periodic_avg  |  M=4 H=100 outer=avg
+23:29:20 | INFO    | train | Token budget: 2,000,000,000
+23:29:23 | INFO    | train | Device: cuda (NVIDIA A40)
+23:29:23 | INFO    | train | Precision: bf16 (torch.autocast)
+23:29:26 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+23:30:48 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+00:01:59 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000009  (TokenCounter(117,964,800/2,000,000,000 tokens, 5.9%))
+00:05:18 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=10  tok=131,072,000  train_loss=5.6168  comm_bytes_total=4977715200  outer_update_norm=43.9739  avg_pg_norm=43.9739  inner_gn_mean=0.4404  inner_gn_max=1.4080  inner_clip_frac=0.0175  outer_update_ratio=1.0000
+00:32:55 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000018  (TokenCounter(235,929,600/2,000,000,000 tokens, 11.8%))
+00:39:38 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=20  tok=262,144,000  train_loss=4.7311  comm_bytes_total=9955430400  outer_update_norm=35.8827  avg_pg_norm=35.8827  inner_gn_mean=0.4942  inner_gn_max=1.3372  inner_clip_frac=0.0150  outer_update_ratio=1.0000
+01:03:15 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000027  (TokenCounter(353,894,400/2,000,000,000 tokens, 17.7%))
+01:13:20 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=30  tok=393,216,000  train_loss=4.3707  comm_bytes_total=14933145600  outer_update_norm=36.2343  avg_pg_norm=36.2343  inner_gn_mean=0.5264  inner_gn_max=1.2729  inner_clip_frac=0.0100  outer_update_ratio=1.0000
+01:36:33 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000037  (TokenCounter(484,966,400/2,000,000,000 tokens, 24.2%))
+01:46:49 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=40  tok=524,288,000  train_loss=4.1932  comm_bytes_total=19910860800  outer_update_norm=34.6442  avg_pg_norm=34.6442  inner_gn_mean=0.5697  inner_gn_max=1.2245  inner_clip_frac=0.0150  outer_update_ratio=1.0000
+02:06:42 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000046  (TokenCounter(602,931,200/2,000,000,000 tokens, 30.1%))
+02:19:31 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=50  tok=655,360,000  train_loss=4.0856  comm_bytes_total=24888576000  outer_update_norm=32.1751  avg_pg_norm=32.1751  inner_gn_mean=0.6010  inner_gn_max=1.1175  inner_clip_frac=0.0100  outer_update_ratio=1.0000
+02:39:45 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000056  (TokenCounter(734,003,200/2,000,000,000 tokens, 36.7%))
+02:52:48 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=60  tok=786,432,000  train_loss=3.9860  comm_bytes_total=29866291200  outer_update_norm=28.5328  avg_pg_norm=28.5328  inner_gn_mean=0.6338  inner_gn_max=1.2770  inner_clip_frac=0.0125  outer_update_ratio=1.0000
+03:09:56 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000065  (TokenCounter(851,968,000/2,000,000,000 tokens, 42.6%))
+03:26:50 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=70  tok=917,504,000  train_loss=3.9244  comm_bytes_total=34844006400  outer_update_norm=25.8549  avg_pg_norm=25.8549  inner_gn_mean=0.6673  inner_gn_max=1.0455  inner_clip_frac=0.0025  outer_update_ratio=1.0000
+03:42:51 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000075  (TokenCounter(983,040,000/2,000,000,000 tokens, 49.2%))
+03:59:48 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=80  tok=1,048,576,000  train_loss=3.8627  comm_bytes_total=39821721600  outer_update_norm=22.1753  avg_pg_norm=22.1753  inner_gn_mean=0.7010  inner_gn_max=1.0878  inner_clip_frac=0.0050  outer_update_ratio=1.0000
+04:13:33 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000084  (TokenCounter(1,101,004,800/2,000,000,000 tokens, 55.1%))
+04:33:11 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=90  tok=1,179,648,000  train_loss=3.8035  comm_bytes_total=44799436800  outer_update_norm=18.6828  avg_pg_norm=18.6828  inner_gn_mean=0.7316  inner_gn_max=0.9706  inner_clip_frac=0.0000  outer_update_ratio=1.0000
+04:43:39 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000093  (TokenCounter(1,218,969,600/2,000,000,000 tokens, 60.9%))
+05:06:42 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=100  tok=1,310,720,000  train_loss=3.7554  comm_bytes_total=49777152000  outer_update_norm=13.9305  avg_pg_norm=13.9305  inner_gn_mean=0.7649  inner_gn_max=0.9944  inner_clip_frac=0.0000  outer_update_ratio=1.0000
+05:07:26 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=100  tok=1,310,720,000  val_loss=3.7317  val_ppl=41.7508  val_tokens=5013504  max_attn_logit=24.7037
+05:14:00 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000102  (TokenCounter(1,336,934,400/2,000,000,000 tokens, 66.8%))
+05:41:00 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=110  tok=1,441,792,000  train_loss=3.7256  comm_bytes_total=54754867200  outer_update_norm=10.1975  avg_pg_norm=10.1975  inner_gn_mean=0.7966  inner_gn_max=0.8757  inner_clip_frac=0.0000  outer_update_ratio=1.0000
+05:44:13 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000111  (TokenCounter(1,454,899,200/2,000,000,000 tokens, 72.7%))
+06:14:12 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=120  tok=1,572,864,000  train_loss=3.6888  comm_bytes_total=59732582400  outer_update_norm=6.5900  avg_pg_norm=6.5900  inner_gn_mean=0.8283  inner_gn_max=1.0913  inner_clip_frac=0.0050  outer_update_ratio=1.0000
+06:17:41 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000121  (TokenCounter(1,585,971,200/2,000,000,000 tokens, 79.3%))
+06:47:52 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=130  tok=1,703,936,000  train_loss=3.6754  comm_bytes_total=64710297600  outer_update_norm=5.5516  avg_pg_norm=5.5516  inner_gn_mean=0.8785  inner_gn_max=1.1475  inner_clip_frac=0.0075  outer_update_ratio=1.0000
+06:48:33 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=130  tok=1,703,936,000  val_loss=3.6973  val_ppl=40.3372  val_tokens=5013504  max_attn_logit=24.6566
+06:48:35 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000130  (TokenCounter(1,703,936,000/2,000,000,000 tokens, 85.2%))
+07:21:52 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000139  (TokenCounter(1,821,900,800/2,000,000,000 tokens, 91.1%))
+07:21:56 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000139  (TokenCounter(1,821,900,800/2,000,000,000 tokens, 91.1%))
+07:21:57 | INFO    | train | Session throughput: 64,450 tok/s  |  peak GPU mem: 17.6 GiB  |  TokenCounter(1,821,900,800/2,000,000,000 tokens, 91.1%)
+07:21:57 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

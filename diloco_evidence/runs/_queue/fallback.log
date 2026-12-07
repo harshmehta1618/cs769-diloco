@@ -1,0 +1,113 @@
+2026-11-13 23:29:58 FALLBACK sw_adamw@160m: lr 0.0012 -> 0.0006 (level 1); triggers ['it3_sw_adamw_160m_seed1']; 4 runs to redo
+2026-11-13 23:29:58 snoo@160m: paused it3_snoo_gb128_160m_seed0 (job 383849) to redo at lr=0.0003
+2026-11-13 23:29:58 snoo@160m: paused it3_snoo_gb128_160m_seed1 (job 383842) to redo at lr=0.0003
+2026-11-13 23:29:58 FALLBACK snoo@160m: lr 0.0006 -> 0.0003 (level 1); triggers ['it3_snoo_160m_seed0', 'it3_snoo_160m_seed2']; 9 runs to redo
+2026-11-13 23:29:58 archived it3_sw_adamw_160m_seed0 -> runs/_fallback_archive/it3_sw_adamw_160m_seed0__lr0.0012
+2026-11-13 23:29:58 archived it3_sw_adamw_160m_seed1 -> runs/_fallback_archive/it3_sw_adamw_160m_seed1__lr0.0012
+2026-11-13 23:29:58 archived it3_sw_adamw_160m_seed2 -> runs/_fallback_archive/it3_sw_adamw_160m_seed2__lr0.0012
+2026-11-13 23:29:58 archived it3_snoo_160m_seed0 -> runs/_fallback_archive/it3_snoo_160m_seed0__lr0.0006
+2026-11-13 23:29:58 archived it3_snoo_160m_seed1 -> runs/_fallback_archive/it3_snoo_160m_seed1__lr0.0006
+2026-11-13 23:29:58 archived it3_snoo_160m_seed2 -> runs/_fallback_archive/it3_snoo_160m_seed2__lr0.0006
+2026-11-14 05:20:06 snoo@160m: diverged at lr=0.0003 but no lower grid LR exists; leaving as is
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 277, in <module>
+    {"tick": tick, "status": status, "watch": watch}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 238, in tick
+    man, held = apply(st, man, held, m, size, trig)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 175, in apply
+    subprocess.run(["scancel", "--full", "--signal=USR1", jid], capture_output=True)
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'scancel'
+2026-11-14 06:41:46 diloco@160m: paused it3_diloco_160m_seed0 (job 383844) to redo with outer lr 1 -> 0.7
+2026-11-14 06:41:46 diloco@160m: paused it3_diloco_160m_seed1 (job 383568) to redo with outer lr 1 -> 0.7
+2026-11-14 06:41:46 diloco@160m: paused it3_diloco_160m_seed2 (job 384377) to redo with outer lr 1 -> 0.7
+2026-11-14 06:41:46 FALLBACK diloco@160m: outer lr 1 -> 0.7 (level 1); triggers ['it3_diloco_160m_seed2']; 17 runs to redo
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 277, in <module>
+    {"tick": tick, "status": status, "watch": watch}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 238, in tick
+    man, held = apply(st, man, held, m, size, trig)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/stability_fallback.py", line 175, in apply
+    subprocess.run(["scancel", "--full", "--signal=USR1", jid], capture_output=True)
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'scancel'
+2026-11-14 08:41:54 diloco@160m: paused it3_diloco_160m_seed1 (job 384623) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 08:41:54 diloco@160m: paused it3_diloco_160m_seed0 (job 383845) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 08:41:54 diloco@160m: paused it3_diloco_160m_seed2 (job 383847) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 08:41:54 diloco@160m: paused it3_diloco_mom0_160m_seed0 (job 383846) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 08:41:54 diloco@160m: paused it3_diloco_mom0_160m_seed1 (job 383848) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 08:41:54 FALLBACK diloco@160m: inner lr 0.0003 -> 0.00015 (level 2); triggers ['it3_diloco_160m_seed0', 'it3_diloco_160m_seed2']; 17 runs to redo
+2026-11-14 11:40:05 diloco@160m: diverged at lr=0.00015 but no lower grid LR exists; leaving as is
+2026-11-14 19:10:06 clone_diloco@160m: paused it3_clone_diloco_160m_seed0 (job 384667) to redo with outer lr 1 -> 0.7
+2026-11-14 19:10:06 clone_diloco@160m: paused it3_clone_diloco_160m_seed1 (job 384378) to redo with outer lr 1 -> 0.7
+2026-11-14 19:10:06 clone_diloco@160m: paused it3_clone_diloco_160m_seed2 (job 384622) to redo with outer lr 1 -> 0.7
+2026-11-14 19:10:06 FALLBACK clone_diloco@160m: outer lr 1 -> 0.7 (level 1); triggers ['it3_clone_diloco_160m_seed0']; 3 runs to redo
+2026-11-14 19:13:07 archived it3_clone_diloco_160m_seed0 -> runs/_fallback_archive/it3_clone_diloco_160m_seed0__olr1
+2026-11-14 19:13:07 archived it3_clone_diloco_160m_seed1 -> runs/_fallback_archive/it3_clone_diloco_160m_seed1__olr1
+2026-11-14 19:13:07 archived it3_clone_diloco_160m_seed2 -> runs/_fallback_archive/it3_clone_diloco_160m_seed2__olr1
+2026-11-14 23:40:04 clone_diloco@160m: paused it3_clone_diloco_160m_seed0 (job 385115) to redo with inner lr 0.0003 -> 0.00015
+2026-11-14 23:40:04 FALLBACK clone_diloco@160m: inner lr 0.0003 -> 0.00015 (level 2); triggers ['it3_clone_diloco_160m_seed0']; 3 runs to redo
+2026-11-14 23:40:04 archived it3_clone_diloco_160m_seed1 -> runs/_fallback_archive/it3_clone_diloco_160m_seed1__lr0.0003
+2026-11-14 23:40:04 archived it3_clone_diloco_160m_seed2 -> runs/_fallback_archive/it3_clone_diloco_160m_seed2__lr0.0003
+2026-11-14 23:43:47 archived it3_clone_diloco_160m_seed0 -> runs/_fallback_archive/it3_clone_diloco_160m_seed0__lr0.0003
+2026-11-15 05:55:12 snoo@60m: diverged at lr=0.0003 but no lower grid LR exists; leaving as is
+2026-11-15 06:48:42 diloco@60m: paused it3_diloco_60m_seed0 (job 386554) to redo with outer lr 1 -> 0.7
+2026-11-15 06:48:42 diloco@60m: paused it3_diloco_60m_seed1 (job 384666) to redo with outer lr 1 -> 0.7
+2026-11-15 06:48:42 diloco@60m: paused it3_diloco_60m_seed2 (job 384663) to redo with outer lr 1 -> 0.7
+2026-11-15 06:48:42 diloco@60m: paused it3_diloco_h30_60m_seed0 (job 384664) to redo with outer lr 1 -> 0.7
+2026-11-15 06:48:42 FALLBACK diloco@60m: outer lr 1 -> 0.7 (level 1); triggers ['it3_diloco_60m_seed0']; 5 runs to redo
+2026-11-15 07:38:55 diloco@60m: paused it3_diloco_60m_seed1 (job 386793) to redo with inner lr 0.0003 -> 0.00015
+2026-11-15 07:38:55 diloco@60m: paused it3_diloco_60m_seed2 (job 386553) to redo with inner lr 0.0003 -> 0.00015
+2026-11-15 07:38:55 diloco@60m: paused it3_diloco_h30_60m_seed0 (job 386794) to redo with inner lr 0.0003 -> 0.00015
+2026-11-15 07:38:55 diloco@60m: paused it3_diloco_h300_60m_seed0 (job 384813) to redo with inner lr 0.0003 -> 0.00015
+2026-11-15 07:38:55 FALLBACK diloco@60m: inner lr 0.0003 -> 0.00015 (level 2); triggers ['it3_diloco_60m_seed1']; 5 runs to redo
+2026-11-15 07:38:55 archived it3_diloco_60m_seed0 -> runs/_fallback_archive/it3_diloco_60m_seed0__lr0.0003
+2026-11-15 08:19:03 diloco@60m: diverged at lr=0.00015 but no lower grid LR exists; leaving as is
+Python path configuration:
+  PYTHONHOME = (not set)
+  PYTHONPATH = (not set)
+  program name = '/home/cs769/cs769_13/envs/diloco/bin/python'
+  isolated = 0
+  environment = 1
+  user site = 1
+  safe_path = 0
+  import site = 1
+  is in build tree = 0
+  stdlib dir = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11'
+  sys._base_executable = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/bin/python3.11'
+  sys.base_prefix = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu'
+  sys.base_exec_prefix = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu'
+  sys.platlibdir = 'lib'
+  sys.executable = '/home/cs769/cs769_13/envs/diloco/bin/python'
+  sys.prefix = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu'
+  sys.exec_prefix = '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu'
+  sys.path = [
+    '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python311.zip',
+    '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11',
+    '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/lib-dynload',
+  ]
+Fatal Python error: init_fs_encoding: failed to get the Python codec of the filesystem encoding
+Python runtime state: core initialized
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/encodings/__init__.py", line 33, in <module>
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+BrokenPipeError: [Errno 108] Cannot send after transport endpoint shutdown: '/home/cs769/cs769_13/.uv-python/cpython-3.11.11-linux-x86_64-gnu/lib/python3.11/encodings/aliases.py'

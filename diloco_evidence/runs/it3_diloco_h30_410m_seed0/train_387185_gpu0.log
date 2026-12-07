@@ -1,0 +1,24 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_410m.yaml --override run_name=it3_diloco_h30_410m_seed0 distribution.method=diloco distribution.H_inner_steps=30 runtime.seed=0 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=1 outer_optimizer.momentum=0.9
+08:46:23 | INFO    | train | Run: it3_diloco_h30_410m_seed0  |  method: diloco  |  M=4 H=30 outer=nesterov
+08:46:23 | INFO    | train | Token budget: 2,000,000,000
+08:46:26 | INFO    | train | Device: cuda (NVIDIA L40S)
+08:46:26 | INFO    | train | Precision: bf16 (torch.autocast)
+08:46:30 | INFO    | train | Model: 410m | params=354,823,168 | n_layers=24 d_model=1024 n_heads=16
+08:47:26 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+08:47:31 | INFO    | trainer | RESUMED from runs/it3_diloco_h30_410m_seed0/checkpoints/step_00000499  step=499  TokenCounter(1,962,147,840/2,000,000,000 tokens, 98.1%)
+08:48:58 | INFO    | it3_diloco_h30_410m_seed0 | step=500  tok=1,966,080,000  train_loss=3.6936  comm_bytes_total=709646336000  outer_update_norm=17.5721  avg_pg_norm=2.5667  inner_gn_mean=0.8174  inner_gn_max=2.1611  inner_clip_frac=0.1167  outer_update_ratio=6.8461
+09:01:29 | INFO    | it3_diloco_h30_410m_seed0 | Run summary saved -> runs/it3_diloco_h30_410m_seed0/run_summary.csv
+09:01:29 | INFO    | train | Session throughput: 45,764 tok/s  |  peak GPU mem: 22.9 GiB  |  TokenCounter(2,000,486,400/2,000,000,000 tokens, 100.0%)
+09:01:31 | INFO    | train | ============================================================
+09:01:31 | INFO    | train | Training complete.
+09:01:31 | INFO    | train |   status: done
+09:01:31 | INFO    | train |   method: diloco
+09:01:31 | INFO    | train |   M_workers: 4
+09:01:31 | INFO    | train |   H_inner_steps: 30
+09:01:31 | INFO    | train |   outer_opt_type: nesterov
+09:01:31 | INFO    | train |   total_tokens: 2000486400
+09:01:31 | INFO    | train |   comm_bytes: 722419970048
+09:01:31 | INFO    | train |   final_val_loss: 3.664563166549782
+09:01:31 | INFO    | train |   final_val_ppl: 39.03907886225809
+09:01:31 | INFO    | train |   final_val_tokens: 5013504
+09:01:31 | INFO    | train | ============================================================

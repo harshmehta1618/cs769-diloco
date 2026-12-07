@@ -1,0 +1,39 @@
+job=383567 host=cn40-l40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 08:50:49 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 383567 on cn40-l40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 08:50:49 2026
+[383567/gpu0] START t2_snoo_olr0.7_mom0.6 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_snoo_olr0.7_mom0.6/train_383567_gpu0.log
+[383567/gpu0] DONE  t2_snoo_olr0.7_mom0.6
+[383567/gpu0] START t2_diloco_olr0.7_mom0.9 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.7_mom0.9/train_383567_gpu0.log
+[383567/gpu0] DONE  t2_diloco_olr0.7_mom0.9
+FROZE stage 2: {"snoo": {"outer_lr": 0.3, "momentum": 0.9, "run": "t2_snoo_olr0.3_mom0.9", "final_val_loss": 3.7717703853557314, "stable": true}, "diloco": {"outer_lr": 0.7, "momentum": 0.9, "run": "t2_diloco_olr0.7_mom0.9", "final_val_loss": 4.031473147323708, "stable": true}}
+383840
+ensure_pools: submit a40 -> rc=0
+383841
+ensure_pools: submit a40 -> rc=0
+383842
+ensure_pools: submit a40 -> rc=0
+383843
+ensure_pools: submit l40 -> rc=0
+383844
+ensure_pools: submit l40 -> rc=0
+383845
+ensure_pools: submit l40 -> rc=0
+383846
+ensure_pools: submit dgx -> rc=0
+383847
+ensure_pools: submit dgx -> rc=0
+383848
+ensure_pools: submit dgx -> rc=0
+383849
+ensure_pools: submit dgx -> rc=0
+[383567/gpu0] START it3_dp_adamw_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed0/train_383567_gpu0.log
+[383567/gpu0] DONE  it3_dp_adamw_160m_seed0
+[383567/gpu0] START it3_dp_adamw_410m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_410m_seed0/train_383567_gpu0.log
+[383567/gpu0] DONE  it3_dp_adamw_410m_seed0
+[383567/gpu0] START it3_snoo_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed0/train_383567_gpu0.log
+[383567/gpu0] PAUSE it3_snoo_160m_seed0 (checkpointed before time limit)
+47 claimable runs remain -> topping up pools
+384669
+ensure_pools: submit l40 -> rc=0
+end=Sat Nov 14 08:46:17 IST 2026

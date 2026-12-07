@@ -1,0 +1,21 @@
+job=384378 host=cn33-a40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 23:33:38 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 384378 on cn33-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 23:33:38 2026
+2026-11-13 23:33:46 archived it3_snoo_gb128_160m_seed0 -> runs/_fallback_archive/it3_snoo_gb128_160m_seed0__lr0.0006
+2026-11-13 23:33:46 archived it3_snoo_gb128_160m_seed1 -> runs/_fallback_archive/it3_snoo_gb128_160m_seed1__lr0.0006
+[384378/gpu0] START t2_diloco_olr0.85_mom0.9 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.85_mom0.9/train_384378_gpu0.log
+[384378/gpu0] DONE  t2_diloco_olr0.85_mom0.9
+RE-FROZE diloco: outer_lr=1.0 momentum=0.9 final=4.0045 (grid-9 choice was 0.7/0.9); restored 30 runs
+[384378/gpu0] START it3_sw_adamw_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed0/train_384378_gpu0.log
+[384378/gpu0] DONE  it3_sw_adamw_160m_seed0
+[384378/gpu0] fallback tick error: 'new_lr'
+[384378/gpu0] START it3_snoo_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed0/train_384378_gpu0.log
+[384378/gpu0] DONE  it3_snoo_160m_seed0
+[384378/gpu0] fallback tick error: 'new_lr'
+[384378/gpu0] START it3_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed1/train_384378_gpu0.log
+[384378/gpu0] PAUSE it3_clone_diloco_160m_seed1 (checkpointed before time limit)
+25 claimable runs remain -> topping up pools
+385115
+ensure_pools: submit a40 -> rc=0
+end=Sat Nov 14 19:10:19 IST 2026

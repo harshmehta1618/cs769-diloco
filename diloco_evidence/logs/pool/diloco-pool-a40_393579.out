@@ -1,0 +1,14 @@
+job=393579 host=cn37-a40.prajna.iitb.ac.in gpus=0 start=Mon Nov 16 08:11:12 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 393579 on cn37-a40.prajna.iitb.ac.in gpus=['0'] deadline=Tue Nov 17 08:11:12 2026
+[393579/gpu0] START s2_diloco_410m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_410m_seed0/train_393579_gpu0.log
+[393579/gpu0] DONE  s2_diloco_410m_seed0
+[393579/gpu0] START s2_snoo_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_393579_gpu0.log
+[393579/gpu0] DONE  s2_snoo_160m_seed1
+[393579/gpu0] START s2_snoo_60m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_60m_seed1/train_393579_gpu0.log
+[393579/gpu0] DONE  s2_snoo_60m_seed1
+[393579/gpu0] START s2_snoo_gb128_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_gb128_160m_seed2/train_393579_gpu0.log
+[393579/gpu0] DONE  s2_snoo_gb128_160m_seed2
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tue Nov 17 06:23:30 IST 2026

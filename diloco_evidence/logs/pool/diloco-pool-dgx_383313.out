@@ -1,0 +1,93 @@
+job=383313 host=cn14-dgx gpus=0 start=Friday 13 November 2026 12:42:48 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383313 on cn14-dgx gpus=['0'] deadline=Sat Nov 14 00:42:48 2026
+EXTEND stage 1 grid: t1_dp_adamw_lr0.0024, t1_sw_adamw_lr0.0024, t1_diloco_lr0.00015
+383331
+ensure_pools: submit a40 -> rc=0
+383332
+ensure_pools: submit a40 -> rc=0
+383333
+ensure_pools: submit a40 -> rc=0
+383334
+ensure_pools: submit l40 -> rc=0
+383335
+ensure_pools: submit l40 -> rc=0
+383336
+ensure_pools: submit l40 -> rc=0
+383337
+ensure_pools: submit l40 -> rc=0
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 1/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 2/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 3/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 4/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 5/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 6/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 7/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 8/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 9/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 10/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 11/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+ensure_pools: submit dgx -> rc=1
+1 claimable runs remain -> topping up pools
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 1/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 2/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 3/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 4/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 5/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 6/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 7/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 8/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 9/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 10/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 11/12); retrying in 20s
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+ensure_pools: submit dgx -> rc=1
+end=Friday 13 November 2026 01:05:18 AM IST

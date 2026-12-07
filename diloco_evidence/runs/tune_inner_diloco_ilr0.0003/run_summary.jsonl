@@ -1,0 +1,4 @@
+{"run": "tune_inner_diloco_ilr0.0003", "step": 1, "total_tokens": 819200, "wall_time": 1792189518.856435, "train_loss": 10.912277221679688, "comm_bytes_total": 204331008}
+{"run": "tune_inner_diloco_ilr0.0003", "step": 2, "total_tokens": 1638400, "wall_time": 1792189528.4108515, "train_loss": 10.894515991210938, "comm_bytes_total": 408662016}
+{"run": "tune_inner_diloco_ilr0.0003", "step": 3, "total_tokens": 2048000, "wall_time": 1792189533.2670922, "train_loss": 10.880966186523438, "comm_bytes_total": 612993024}
+{"run": "tune_inner_diloco_ilr0.0003", "step": 3, "total_tokens": 2048000, "wall_time": 1792189533.7779858, "final_val_loss": 10.886998291015624, "final_val_ppl": 53476.53780616312, "final_val_tokens": 102400}

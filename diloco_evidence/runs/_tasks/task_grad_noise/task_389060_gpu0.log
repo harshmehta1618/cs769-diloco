@@ -1,0 +1,142 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/grad_noise.py /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_shuffle_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed0
+19:41:56 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_diloco_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 575.5609493255615, 'grad_norm_var': 75367.96221568719}
+19:42:53 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_diloco_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 256.4998426437378, 'grad_norm_var': 15815.353524946988}
+19:43:47 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_diloco_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 581.1883401870728, 'grad_norm_var': 44363.60460356116}
+19:44:40 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_periodic_avg_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.8250318467617035, 'grad_norm_var': 0.0009793974115419601}
+19:45:36 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_periodic_avg_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 0.8403992764651775, 'grad_norm_var': 0.0003568607319582723}
+19:46:29 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_clone_periodic_avg_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 0.8018874116241932, 'grad_norm_var': 0.0007003091547391621}
+19:47:25 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 121.8937578201294, 'grad_norm_var': 820.8524852819744}
+19:48:20 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 3.2016049325466156, 'grad_norm_var': 0.14348311259876478}
+19:49:13 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 9.016001760959625, 'grad_norm_var': 18.74779386768474}
+19:50:14 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_fwedu_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 4.129946976900101, 'grad_norm_var': 6.38445882154994}
+19:51:07 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h300_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 8080.18359375, 'grad_norm_var': 6042751.071061224}
+19:52:06 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h300_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 36.2912757396698, 'grad_norm_var': 1.7589438654053424}
+19:52:59 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h300_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 409.9049949645996, 'grad_norm_var': 81606.88592385071}
+19:53:52 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h30_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.1642834842205048, 'grad_norm_var': 0.0033826594736021676}
+19:54:45 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h30_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 1.2487941831350327, 'grad_norm_var': 0.010081686036455428}
+19:55:37 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_h30_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 28.469802975654602, 'grad_norm_var': 306.68958139112203}
+19:56:30 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_mom0_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.123304970562458, 'grad_norm_var': 0.0012518761572985482}
+19:57:22 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_mom0_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 1.124929465353489, 'grad_norm_var': 0.0029782719512207456}
+19:58:14 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_mom0_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 1.118083730340004, 'grad_norm_var': 0.0016073350219796279}
+19:59:11 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_shuffle_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.2479006499052048, 'grad_norm_var': 0.015777102392751763}
+20:00:11 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_skew_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 10.077264785766602, 'grad_norm_var': 1.600303671612778}
+20:01:04 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_skew_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 1.203622691333294, 'grad_norm_var': 0.011315710943398949}
+20:02:01 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_diloco_skew_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 5.2395229041576385, 'grad_norm_var': 0.9150650712611668}
+20:02:58 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_dp_adamw_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.40616590715944767, 'grad_norm_var': 8.113210278867453e-05}
+20:03:50 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_dp_adamw_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 0.4019593708217144, 'grad_norm_var': 4.976822588807772e-05}
+20:04:48 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_dp_adamw_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 0.39631159976124763, 'grad_norm_var': 9.086709919257918e-05}
+20:05:41 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_dp_adamw_fwedu_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.4096745662391186, 'grad_norm_var': 9.693875936776786e-05}
+20:06:34 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_periodic_avg_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.965087603777647, 'grad_norm_var': 0.0009794747624002204}
+20:07:26 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_periodic_avg_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 0.9231552928686142, 'grad_norm_var': 0.0005660036689325576}
+20:08:21 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_periodic_avg_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 0.9689353406429291, 'grad_norm_var': 0.0012152888855396782}
+20:09:13 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_periodic_avg_fwedu_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.9510653093457222, 'grad_norm_var': 0.000637562135213654}
+20:10:09 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.4868915528059006, 'grad_norm_var': 0.010592211691136333}
+20:11:01 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 3.169449135661125, 'grad_norm_var': 0.5803170845224713}
+20:12:00 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 1.4434592351317406, 'grad_norm_var': 0.01675204579119466}
+20:12:57 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_fwedu_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.611512340605259, 'grad_norm_var': 0.011588699683876269}
+20:13:51 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_gb128_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 0.9608786478638649, 'grad_norm_var': 0.001423915103051454}
+20:14:45 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_gb128_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 0.9257821701467037, 'grad_norm_var': 0.000885710703501616}
+20:15:39 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_gb128_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 40.460959792137146, 'grad_norm_var': 329.73869849350547}
+20:16:36 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_h300_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 8554.589630126953, 'grad_norm_var': 6983240.591956971}
+20:17:29 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_snoo_h30_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.6477778032422066, 'grad_norm_var': 0.017584902068336683}
+20:18:21 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_sw_adamw_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.0054572373628616, 'grad_norm_var': 0.0012758213741153046}
+20:19:13 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_sw_adamw_160m_seed1 {'tokens': 2000000000, 'grad_norm_mean': 0.9982920661568642, 'grad_norm_var': 0.0010566148200043535}
+20:20:10 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_sw_adamw_160m_seed2 {'tokens': 2000000000, 'grad_norm_mean': 5.16509385406971, 'grad_norm_var': 1.5484919720767762}
+20:21:03 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+it3_sw_adamw_fwedu_160m_seed0 {'tokens': 2000000000, 'grad_norm_mean': 1.0006231106817722, 'grad_norm_var': 0.0007118406618491363}
+20:21:57 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 62, in <module>
+    main()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 56, in main
+    out.append({"tokens": tok, **proxy(model, batches, dev)})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 33, in proxy
+    loss.backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.43 GiB of which 4.47 GiB is free. Including non-PyTorch memory, this process has 39.96 GiB memory in use. Of the allocated memory 39.59 GiB is allocated by PyTorch, and 45.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/grad_noise.py /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_shuffle_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed0
+20:23:19 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 62, in <module>
+    main()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 56, in main
+    out.append({"tokens": tok, **proxy(model, batches, dev)})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 33, in proxy
+    loss.backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.43 GiB of which 4.49 GiB is free. Including non-PyTorch memory, this process has 39.93 GiB memory in use. Of the allocated memory 39.59 GiB is allocated by PyTorch, and 33.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/grad_noise.py /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_shuffle_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h300_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h30_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed1 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed2 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_fwedu_160m_seed0 /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed0
+20:23:34 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 62, in <module>
+    main()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 56, in main
+    out.append({"tokens": tok, **proxy(model, batches, dev)})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 33, in proxy
+    loss.backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.43 GiB of which 4.49 GiB is free. Including non-PyTorch memory, this process has 39.93 GiB memory in use. Of the allocated memory 39.59 GiB is allocated by PyTorch, and 33.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

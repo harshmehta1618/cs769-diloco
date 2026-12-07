@@ -1,0 +1,42 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (4290 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1804 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2343 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2521 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1398 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2756 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1200 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2557 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1445 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1446 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1176 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1533 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2537 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1062 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1097 > 1024). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1304 > 1024). Running this sequence through the model will result in indexing errors
+{
+  "tokenizer": "gpt2",
+  "dtype": "uint16",
+  "train_tokens": 2150000000,
+  "val_tokens": 20000000,
+  "train_files": [
+    "c4-train.00000-of-01024.json.gz",
+    "c4-train.00001-of-01024.json.gz",
+    "c4-train.00002-of-01024.json.gz",
+    "c4-train.00003-of-01024.json.gz",
+    "c4-train.00004-of-01024.json.gz",
+    "c4-train.00005-of-01024.json.gz",
+    "c4-train.00006-of-01024.json.gz",
+    "c4-train.00007-of-01024.json.gz",
+    "c4-train.00008-of-01024.json.gz",
+    "c4-train.00009-of-01024.json.gz",
+    "c4-train.00010-of-01024.json.gz",
+    "c4-train.00011-of-01024.json.gz",
+    "c4-train.00012-of-01024.json.gz",
+    "c4-train.00013-of-01024.json.gz",
+    "c4-train.00014-of-01024.json.gz"
+  ],
+  "val_files": [
+    "c4-validation.00000-of-00008.json.gz"
+  ]
+}

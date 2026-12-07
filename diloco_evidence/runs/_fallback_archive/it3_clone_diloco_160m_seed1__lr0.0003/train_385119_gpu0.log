@@ -1,0 +1,87 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_clone_diloco_160m_seed1 distribution.method=clone_diloco runtime.seed=1 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 --log_geometry
+19:17:30 | INFO    | train | Run: it3_clone_diloco_160m_seed1  |  method: clone_diloco  |  M=4 H=100 outer=nesterov
+19:17:30 | INFO    | train | Token budget: 2,000,000,000
+19:17:36 | WARNING | train | CUDA requested but not available — falling back to CPU.
+19:17:36 | INFO    | train | Precision: bf16 (torch.autocast)
+19:17:39 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 280, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 241, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 131, in _reference_gradient
+    _, loss = m(x, y)
+              ^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/models/gpt.py", line 217, in forward
+    targets.view(-1),
+    ^^^^^^^^^^^^^^^^
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_clone_diloco_160m_seed1 distribution.method=clone_diloco runtime.seed=1 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 --log_geometry
+19:18:45 | INFO    | train | Run: it3_clone_diloco_160m_seed1  |  method: clone_diloco  |  M=4 H=100 outer=nesterov
+19:18:45 | INFO    | train | Token budget: 2,000,000,000
+19:18:50 | WARNING | train | CUDA requested but not available — falling back to CPU.
+19:18:50 | INFO    | train | Precision: bf16 (torch.autocast)
+19:18:51 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 280, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 241, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 131, in _reference_gradient
+    _, loss = m(x, y)
+              ^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/models/gpt.py", line 217, in forward
+    targets.view(-1),
+    ^^^^^^^^^^^^^^^^
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_clone_diloco_160m_seed1 distribution.method=clone_diloco runtime.seed=1 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 --log_geometry
+19:19:18 | INFO    | train | Run: it3_clone_diloco_160m_seed1  |  method: clone_diloco  |  M=4 H=100 outer=nesterov
+19:19:18 | INFO    | train | Token budget: 2,000,000,000
+19:19:23 | WARNING | train | CUDA requested but not available — falling back to CPU.
+19:19:23 | INFO    | train | Precision: bf16 (torch.autocast)
+19:19:24 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 280, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 241, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 131, in _reference_gradient
+    _, loss = m(x, y)
+              ^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/models/gpt.py", line 217, in forward
+    targets.view(-1),
+    ^^^^^^^^^^^^^^^^
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.

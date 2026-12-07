@@ -1,0 +1,150 @@
+{
+  "rule": "min final val loss among stable trials (final <= best + 0.02); else min final",
+  "frozen_at": "2026-11-13T13:09:13",
+  "methods": {
+    "snoo": {
+      "outer_lr": 0.3,
+      "momentum": 0.9,
+      "run": "t2_snoo_olr0.3_mom0.9",
+      "final_val_loss": 3.7717703853557314,
+      "stable": true,
+      "trials": [
+        {
+          "run": "t2_snoo_olr0.3_mom0.6",
+          "outer_lr": 0.3,
+          "momentum": 0.6,
+          "final_val_loss": 3.8369692680882475,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.3_mom0.8",
+          "outer_lr": 0.3,
+          "momentum": 0.8,
+          "final_val_loss": 3.7976106444215465,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.3_mom0.9",
+          "outer_lr": 0.3,
+          "momentum": 0.9,
+          "final_val_loss": 3.7717703853557314,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.5_mom0.6",
+          "outer_lr": 0.5,
+          "momentum": 0.6,
+          "final_val_loss": 3.795793056488037,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.5_mom0.8",
+          "outer_lr": 0.5,
+          "momentum": 0.8,
+          "final_val_loss": 3.8013004461924234,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.5_mom0.9",
+          "outer_lr": 0.5,
+          "momentum": 0.9,
+          "final_val_loss": 3.7806926412520068,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.7_mom0.6",
+          "outer_lr": 0.7,
+          "momentum": 0.6,
+          "final_val_loss": 3.7901216285680634,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.7_mom0.8",
+          "outer_lr": 0.7,
+          "momentum": 0.8,
+          "final_val_loss": 3.908697965098362,
+          "stable": true
+        },
+        {
+          "run": "t2_snoo_olr0.7_mom0.9",
+          "outer_lr": 0.7,
+          "momentum": 0.9,
+          "final_val_loss": 5.493190441256255,
+          "stable": false
+        }
+      ]
+    },
+    "diloco": {
+      "outer_lr": 0.7,
+      "momentum": 0.9,
+      "run": "t2_diloco_olr0.7_mom0.9",
+      "final_val_loss": 4.031473147323708,
+      "stable": true,
+      "trials": [
+        {
+          "run": "t2_diloco_olr0.3_mom0.6",
+          "outer_lr": 0.3,
+          "momentum": 0.6,
+          "final_val_loss": 4.365920825721392,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.3_mom0.8",
+          "outer_lr": 0.3,
+          "momentum": 0.8,
+          "final_val_loss": 4.240522277121451,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.3_mom0.9",
+          "outer_lr": 0.3,
+          "momentum": 0.9,
+          "final_val_loss": 4.203960192748924,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.5_mom0.6",
+          "outer_lr": 0.5,
+          "momentum": 0.6,
+          "final_val_loss": 4.179344679015914,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.5_mom0.8",
+          "outer_lr": 0.5,
+          "momentum": 0.8,
+          "final_val_loss": 4.1012735226575066,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.5_mom0.9",
+          "outer_lr": 0.5,
+          "momentum": 0.9,
+          "final_val_loss": 4.086708291683322,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.7_mom0.6",
+          "outer_lr": 0.7,
+          "momentum": 0.6,
+          "final_val_loss": 4.087545824985878,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.7_mom0.8",
+          "outer_lr": 0.7,
+          "momentum": 0.8,
+          "final_val_loss": 4.033002077364454,
+          "stable": true
+        },
+        {
+          "run": "t2_diloco_olr0.7_mom0.9",
+          "outer_lr": 0.7,
+          "momentum": 0.9,
+          "final_val_loss": 4.031473147323708,
+          "stable": true
+        }
+      ]
+    }
+  }
+}

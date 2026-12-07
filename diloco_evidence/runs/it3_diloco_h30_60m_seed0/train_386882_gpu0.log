@@ -1,0 +1,50 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_h30_60m_seed0 distribution.method=diloco distribution.H_inner_steps=30 runtime.seed=0 inner_optimizer.lr=0.00015 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9
+07:39:38 | INFO    | train | Run: it3_diloco_h30_60m_seed0  |  method: diloco  |  M=4 H=30 outer=nesterov
+07:39:38 | INFO    | train | Token budget: 1,000,000,000
+07:39:39 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+07:39:39 | INFO    | train | Precision: bf16 (torch.autocast)
+07:39:40 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+07:39:54 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:41:37 | INFO    | it3_diloco_h30_60m_seed0 | step=10  tok=39,321,600  train_loss=6.4745  comm_bytes_total=2059038720  outer_update_norm=32.3038  avg_pg_norm=9.3554  inner_gn_mean=0.5553  inner_gn_max=2.6205  inner_clip_frac=0.0583  outer_update_ratio=3.4530
+07:43:26 | INFO    | it3_diloco_h30_60m_seed0 | step=20  tok=78,643,200  train_loss=6.1015  comm_bytes_total=4118077440  outer_update_norm=28.4270  avg_pg_norm=8.1967  inner_gn_mean=0.4646  inner_gn_max=1.7581  inner_clip_frac=0.0333  outer_update_ratio=3.4681
+07:45:14 | INFO    | it3_diloco_h30_60m_seed0 | step=30  tok=117,964,800  train_loss=5.8485  comm_bytes_total=6177116160  outer_update_norm=25.6065  avg_pg_norm=7.7649  inner_gn_mean=0.5388  inner_gn_max=1.6257  inner_clip_frac=0.0417  outer_update_ratio=3.2977
+07:47:02 | INFO    | it3_diloco_h30_60m_seed0 | step=40  tok=157,286,400  train_loss=5.6254  comm_bytes_total=8236154880  outer_update_norm=25.0287  avg_pg_norm=7.7436  inner_gn_mean=0.6466  inner_gn_max=1.8079  inner_clip_frac=0.0583  outer_update_ratio=3.2322
+07:48:42 | INFO    | it3_diloco_h30_60m_seed0 | step=50  tok=196,608,000  train_loss=5.4347  comm_bytes_total=10295193600  outer_update_norm=24.3893  avg_pg_norm=7.2976  inner_gn_mean=0.7532  inner_gn_max=2.5033  inner_clip_frac=0.1083  outer_update_ratio=3.3421
+07:50:30 | INFO    | it3_diloco_h30_60m_seed0 | step=60  tok=235,929,600  train_loss=5.2975  comm_bytes_total=12354232320  outer_update_norm=24.2183  avg_pg_norm=7.0024  inner_gn_mean=0.7873  inner_gn_max=2.0524  inner_clip_frac=0.1083  outer_update_ratio=3.4586
+07:52:19 | INFO    | it3_diloco_h30_60m_seed0 | step=70  tok=275,251,200  train_loss=5.1779  comm_bytes_total=14413271040  outer_update_norm=24.4359  avg_pg_norm=6.7852  inner_gn_mean=0.8487  inner_gn_max=2.1361  inner_clip_frac=0.1417  outer_update_ratio=3.6013
+07:54:08 | INFO    | it3_diloco_h30_60m_seed0 | step=80  tok=314,572,800  train_loss=5.0441  comm_bytes_total=16472309760  outer_update_norm=24.2513  avg_pg_norm=6.3586  inner_gn_mean=0.9731  inner_gn_max=2.3252  inner_clip_frac=0.2917  outer_update_ratio=3.8139
+07:55:49 | INFO    | it3_diloco_h30_60m_seed0 | step=90  tok=353,894,400  train_loss=4.9221  comm_bytes_total=18531348480  outer_update_norm=23.6316  avg_pg_norm=5.9556  inner_gn_mean=1.0293  inner_gn_max=2.4430  inner_clip_frac=0.3583  outer_update_ratio=3.9680
+07:55:59 | INFO    | it3_diloco_h30_60m_seed0 | step=90  tok=353,894,400  val_loss=4.8619  val_ppl=129.2638  val_tokens=5013504  max_attn_logit=255.8928
+07:57:39 | INFO    | it3_diloco_h30_60m_seed0 | step=100  tok=393,216,000  train_loss=4.8324  comm_bytes_total=20590387200  outer_update_norm=22.5631  avg_pg_norm=5.4254  inner_gn_mean=1.0852  inner_gn_max=2.1382  inner_clip_frac=0.4750  outer_update_ratio=4.1588
+07:59:32 | INFO    | it3_diloco_h30_60m_seed0 | step=110  tok=432,537,600  train_loss=4.7657  comm_bytes_total=22649425920  outer_update_norm=21.4744  avg_pg_norm=4.9576  inner_gn_mean=1.0886  inner_gn_max=2.3765  inner_clip_frac=0.4750  outer_update_ratio=4.3316
+08:01:21 | INFO    | it3_diloco_h30_60m_seed0 | step=120  tok=471,859,200  train_loss=4.7180  comm_bytes_total=24708464640  outer_update_norm=19.9082  avg_pg_norm=4.4078  inner_gn_mean=1.2260  inner_gn_max=4.2464  inner_clip_frac=0.6500  outer_update_ratio=4.5166
+08:03:10 | INFO    | it3_diloco_h30_60m_seed0 | step=130  tok=511,180,800  train_loss=4.6738  comm_bytes_total=26767503360  outer_update_norm=18.7072  avg_pg_norm=4.0843  inner_gn_mean=1.1502  inner_gn_max=2.5569  inner_clip_frac=0.6250  outer_update_ratio=4.5802
+08:04:50 | INFO    | it3_diloco_h30_60m_seed0 | step=140  tok=550,502,400  train_loss=4.6276  comm_bytes_total=28826542080  outer_update_norm=16.9634  avg_pg_norm=3.5156  inner_gn_mean=1.2021  inner_gn_max=2.8518  inner_clip_frac=0.7833  outer_update_ratio=4.8252
+08:05:01 | INFO    | it3_diloco_h30_60m_seed0 | step=140  tok=550,502,400  val_loss=4.5915  val_ppl=98.6427  val_tokens=5013504  max_attn_logit=242.0507
+08:06:43 | INFO    | it3_diloco_h30_60m_seed0 | step=150  tok=589,824,000  train_loss=4.5921  comm_bytes_total=30885580800  outer_update_norm=15.3446  avg_pg_norm=3.0569  inner_gn_mean=1.2115  inner_gn_max=3.1682  inner_clip_frac=0.8083  outer_update_ratio=5.0197
+08:08:31 | INFO    | it3_diloco_h30_60m_seed0 | step=160  tok=629,145,600  train_loss=4.5862  comm_bytes_total=32944619520  outer_update_norm=13.6143  avg_pg_norm=2.5913  inner_gn_mean=1.2155  inner_gn_max=2.6177  inner_clip_frac=0.8667  outer_update_ratio=5.2539
+08:09:51 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_h30_60m_seed0/checkpoints/step_00000167  (TokenCounter(656,670,720/1,000,000,000 tokens, 65.7%))
+08:10:20 | INFO    | it3_diloco_h30_60m_seed0 | step=170  tok=668,467,200  train_loss=4.5521  comm_bytes_total=35003658240  outer_update_norm=11.7815  avg_pg_norm=2.1127  inner_gn_mean=1.3145  inner_gn_max=3.5898  inner_clip_frac=0.9333  outer_update_ratio=5.5766
+08:12:09 | INFO    | it3_diloco_h30_60m_seed0 | step=180  tok=707,788,800  train_loss=4.5267  comm_bytes_total=37062696960  outer_update_norm=10.0029  avg_pg_norm=1.7027  inner_gn_mean=1.2607  inner_gn_max=4.4967  inner_clip_frac=0.9833  outer_update_ratio=5.8748
+08:13:48 | INFO    | it3_diloco_h30_60m_seed0 | step=190  tok=747,110,400  train_loss=4.5156  comm_bytes_total=39121735680  outer_update_norm=8.1878  avg_pg_norm=1.3003  inner_gn_mean=1.2839  inner_gn_max=2.8704  inner_clip_frac=0.9750  outer_update_ratio=6.2969
+08:15:40 | INFO    | it3_diloco_h30_60m_seed0 | step=200  tok=786,432,000  train_loss=4.5099  comm_bytes_total=41180774400  outer_update_norm=6.4743  avg_pg_norm=0.9594  inner_gn_mean=1.3324  inner_gn_max=2.6236  inner_clip_frac=1.0000  outer_update_ratio=6.7479
+08:17:30 | INFO    | it3_diloco_h30_60m_seed0 | step=210  tok=825,753,600  train_loss=4.4910  comm_bytes_total=43239813120  outer_update_norm=5.2466  avg_pg_norm=0.8298  inner_gn_mean=1.2393  inner_gn_max=1.7847  inner_clip_frac=1.0000  outer_update_ratio=6.3224
+08:19:24 | INFO    | it3_diloco_h30_60m_seed0 | step=220  tok=865,075,200  train_loss=4.4793  comm_bytes_total=45298851840  outer_update_norm=4.8981  avg_pg_norm=0.8244  inner_gn_mean=1.3767  inner_gn_max=2.6615  inner_clip_frac=1.0000  outer_update_ratio=5.9411
+08:21:18 | INFO    | it3_diloco_h30_60m_seed0 | step=230  tok=904,396,800  train_loss=4.4898  comm_bytes_total=47357890560  outer_update_norm=4.7977  avg_pg_norm=0.8046  inner_gn_mean=1.6203  inner_gn_max=3.8884  inner_clip_frac=1.0000  outer_update_ratio=5.9629
+08:22:58 | INFO    | it3_diloco_h30_60m_seed0 | step=240  tok=943,718,400  train_loss=4.5263  comm_bytes_total=49416929280  outer_update_norm=4.7322  avg_pg_norm=0.7859  inner_gn_mean=2.1483  inner_gn_max=5.6633  inner_clip_frac=1.0000  outer_update_ratio=6.0211
+08:24:46 | INFO    | it3_diloco_h30_60m_seed0 | step=250  tok=983,040,000  train_loss=4.6076  comm_bytes_total=51475968000  outer_update_norm=4.5901  avg_pg_norm=0.7554  inner_gn_mean=6.3155  inner_gn_max=15.7350  inner_clip_frac=1.0000  outer_update_ratio=6.0766
+08:25:50 | INFO    | it3_diloco_h30_60m_seed0 | Run summary saved -> runs/it3_diloco_h30_60m_seed0/run_summary.csv
+08:25:50 | INFO    | train | Session throughput: 363,104 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,000,734,720/1,000,000,000 tokens, 100.1%)
+08:25:51 | INFO    | train | ============================================================
+08:25:51 | INFO    | train | Training complete.
+08:25:51 | INFO    | train |   status: done
+08:25:51 | INFO    | train |   method: diloco
+08:25:51 | INFO    | train |   M_workers: 4
+08:25:51 | INFO    | train |   H_inner_steps: 30
+08:25:51 | INFO    | train |   outer_opt_type: nesterov
+08:25:51 | INFO    | train |   total_tokens: 1000734720
+08:25:51 | INFO    | train |   comm_bytes: 52505487360
+08:25:51 | INFO    | train |   final_val_loss: 4.638759634853188
+08:25:51 | INFO    | train |   final_val_ppl: 103.41599440225148
+08:25:51 | INFO    | train |   final_val_tokens: 5013504
+08:25:51 | INFO    | train | ============================================================

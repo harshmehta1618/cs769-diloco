@@ -1,0 +1,123 @@
+{
+  "M": 4,
+  "rule": "md5(hostname) % M",
+  "pool_tokens": 2150000000,
+  "per_worker": [
+    {
+      "worker": 0,
+      "tokens_before_trim": 536635302,
+      "tokens": 533654510,
+      "n_hosts": 484263,
+      "host_entropy_nats": 11.754566707062311,
+      "top_hosts": [
+        [
+          "nytimes.com",
+          1300173
+        ],
+        [
+          "theguardian.com",
+          1115342
+        ],
+        [
+          "patents.com",
+          840802
+        ],
+        [
+          "washingtonpost.com",
+          673396
+        ],
+        [
+          "fool.com",
+          670325
+        ]
+      ]
+    },
+    {
+      "worker": 1,
+      "tokens_before_trim": 534768278,
+      "tokens": 533654510,
+      "n_hosts": 484515,
+      "host_entropy_nats": 11.749906951965018,
+      "top_hosts": [
+        [
+          "en.wikipedia.org",
+          2156541
+        ],
+        [
+          "latimes.com",
+          1165181
+        ],
+        [
+          "scribd.com",
+          1056732
+        ],
+        [
+          "frontiersin.org",
+          885080
+        ],
+        [
+          "booking.com",
+          631898
+        ]
+      ]
+    },
+    {
+      "worker": 2,
+      "tokens_before_trim": 533654510,
+      "tokens": 533654510,
+      "n_hosts": 484844,
+      "host_entropy_nats": 11.776335501748544,
+      "top_hosts": [
+        [
+          "en.m.wikipedia.org",
+          1730420
+        ],
+        [
+          "journals.plos.org",
+          1305900
+        ],
+        [
+          "forbes.com",
+          979938
+        ],
+        [
+          "ipfs.io",
+          693232
+        ],
+        [
+          "ncbi.nlm.nih.gov",
+          624669
+        ]
+      ]
+    },
+    {
+      "worker": 3,
+      "tokens_before_trim": 544940976,
+      "tokens": 533654510,
+      "n_hosts": 483888,
+      "host_entropy_nats": 11.638126945758078,
+      "top_hosts": [
+        [
+          "patents.google.com",
+          11020011
+        ],
+        [
+          "huffpost.com",
+          887309
+        ],
+        [
+          "chicagotribune.com",
+          634461
+        ],
+        [
+          "theatlantic.com",
+          613455
+        ],
+        [
+          "docs.microsoft.com",
+          520229
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+job=396308 host=cn42-l40.prajna.iitb.ac.in gpus=0 start=Mon Nov 16 17:28:02 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 396308 on cn42-l40.prajna.iitb.ac.in gpus=['0'] deadline=Tue Nov 17 17:28:02 2026
+[396308/gpu0] START s2_clone_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_396308_gpu0.log
+[396308/gpu0] DONE  s2_clone_periodic_avg_160m_seed1
+[396308/gpu0] START s2_diloco_mom0_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_mom0_160m_seed1/train_396308_gpu0.log
+[396308/gpu0] DONE  s2_diloco_mom0_160m_seed1
+[396308/gpu0] START s2_diloco_mom0_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_mom0_160m_seed2/train_396308_gpu0.log
+[396308/gpu0] DONE  s2_diloco_mom0_160m_seed2
+[396308/gpu0] START s2_diloco_60m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_60m_seed2/train_396308_gpu0.log
+[396308/gpu0] DONE  s2_diloco_60m_seed2
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tue Nov 17 05:36:00 IST 2026

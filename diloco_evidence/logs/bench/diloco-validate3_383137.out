@@ -1,0 +1,43 @@
+NVIDIA L40S, 46068 MiB
+[clone_pa] 20:26:50 | INFO    | train |   final_val_loss: 9.224218308925629
+[clone_pa] 20:26:50 | INFO    | train |   final_val_ppl: 10139.74682541448
+[clone_pa] 20:26:50 | INFO    | train |   final_val_tokens: 524288
+[shuffle] 20:27:56 | INFO    | train |   final_val_loss: 9.054128766059875
+[shuffle] 20:27:56 | INFO    | train |   final_val_ppl: 8553.781681379482
+[shuffle] 20:27:56 | INFO    | train |   final_val_tokens: 524288
+[snoo128] 20:28:47 | INFO    | train |   final_val_loss: 9.110404253005981
+[snoo128] 20:28:47 | INFO    | train |   final_val_ppl: 9048.952218282873
+[snoo128] 20:28:47 | INFO    | train |   final_val_tokens: 524288
+[m410_dl] 20:31:43 | INFO    | train |   final_val_loss: 7.59371954202652
+[m410_dl] 20:31:43 | INFO    | train |   final_val_ppl: 1985.6856359618796
+[m410_dl] 20:31:43 | INFO    | train |   final_val_tokens: 524288
+[m410_dp] 20:34:10 | INFO    | train |   final_val_loss: 8.104710102081299
+[m410_dp] 20:34:10 | INFO    | train |   final_val_ppl: 3310.02195765356
+[m410_dp] 20:34:10 | INFO    | train |   final_val_tokens: 524288
+[m60_dp] 20:34:59 | INFO    | train |   final_val_loss: 8.726159989833832
+[m60_dp] 20:34:59 | INFO    | train |   final_val_ppl: 6162.020400426791
+[m60_dp] 20:34:59 | INFO    | train |   final_val_tokens: 524288
+3
+{"run": "shuffle", "step": 3, "total_tokens": 3276800, "wall_time": 1794495474.5288932, "train_loss": 9.309316635131836, "comm_bytes_total": 1493277696, "pg_cosine_sim": 0.8637126684188843, "pg_norm_mean": 1.3152030110359192, "pg_norm_std": 0.06926482915878296, "worker_param_dist_mean": 0.6995506882667542, "worker_param_dist_max": 0.6995506882667542, "pg_ref_angle": 0.11879344284534454, "outer_v_n
+20:35:48 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+e2_dp_adamw_160m_seed0 {'hellaswag': {'n': 10042, 'acc': 0.2756423023302131, 'acc_norm': 0.28450507866958774}, 'piqa': {'n': 1838, 'acc': 0.6224156692056583, 'acc_norm': 0.6093579978237215}, 'arc_easy': {'n': 2376, 'acc': 0.3872053872053872, 'acc_norm': 0.3602693602693603}}
+20:36:52 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 62, in <module>
+    main()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 56, in main
+    out.append({"tokens": tok, **proxy(model, batches, dev)})
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/grad_noise.py", line 32, in proxy
+    _, loss = model(b[:, :-1], b[:, 1:])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/models/gpt.py", line 211, in forward
+    targets.view(-1),
+    ^^^^^^^^^^^^^^^^
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.

@@ -1,0 +1,59 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m_tune.yaml --override run_name=t2_snoo_olr0.3_mom0.8 distribution.method=snoo inner_optimizer.lr=0.0006 runtime.seed=0 outer_optimizer.outer_lr=0.3 outer_optimizer.momentum=0.8
+08:34:27 | INFO    | train | Run: t2_snoo_olr0.3_mom0.8  |  method: snoo  |  M=1 H=100 outer=nesterov
+08:34:27 | INFO    | train | Token budget: 1,000,000,000
+08:34:31 | INFO    | train | Device: cuda (NVIDIA A40)
+08:34:31 | INFO    | train | Precision: bf16 (torch.autocast)
+08:34:33 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+08:35:33 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+08:42:32 | INFO    | t2_snoo_olr0.3_mom0.8 | step=10  tok=32,768,000  train_loss=5.9442  comm_bytes_total=4977592320
+08:49:28 | INFO    | t2_snoo_olr0.3_mom0.8 | step=20  tok=65,536,000  train_loss=5.2348  comm_bytes_total=9955184640
+08:56:22 | INFO    | t2_snoo_olr0.3_mom0.8 | step=30  tok=98,304,000  train_loss=4.7791  comm_bytes_total=14932776960
+09:03:45 | INFO    | t2_snoo_olr0.3_mom0.8 | step=40  tok=131,072,000  train_loss=4.5596  comm_bytes_total=19910369280
+09:05:10 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000042  (TokenCounter(137,625,600/1,000,000,000 tokens, 13.8%))
+09:10:41 | INFO    | t2_snoo_olr0.3_mom0.8 | step=50  tok=163,840,000  train_loss=4.4499  comm_bytes_total=24887961600
+09:17:35 | INFO    | t2_snoo_olr0.3_mom0.8 | step=60  tok=196,608,000  train_loss=4.3621  comm_bytes_total=29865553920
+09:24:57 | INFO    | t2_snoo_olr0.3_mom0.8 | step=70  tok=229,376,000  train_loss=4.3100  comm_bytes_total=34843146240
+09:31:51 | INFO    | t2_snoo_olr0.3_mom0.8 | step=80  tok=262,144,000  train_loss=4.2611  comm_bytes_total=39820738560
+09:35:19 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000085  (TokenCounter(278,528,000/1,000,000,000 tokens, 27.9%))
+09:38:46 | INFO    | t2_snoo_olr0.3_mom0.8 | step=90  tok=294,912,000  train_loss=4.2204  comm_bytes_total=44798330880
+09:46:13 | INFO    | t2_snoo_olr0.3_mom0.8 | step=100  tok=327,680,000  train_loss=4.1752  comm_bytes_total=49775923200
+09:53:07 | INFO    | t2_snoo_olr0.3_mom0.8 | step=110  tok=360,448,000  train_loss=4.1571  comm_bytes_total=54753515520
+10:00:03 | INFO    | t2_snoo_olr0.3_mom0.8 | step=120  tok=393,216,000  train_loss=4.1231  comm_bytes_total=59731107840
+10:05:24 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000127  (TokenCounter(416,153,600/1,000,000,000 tokens, 41.6%))
+10:07:29 | INFO    | t2_snoo_olr0.3_mom0.8 | step=130  tok=425,984,000  train_loss=4.0913  comm_bytes_total=64708700160
+10:14:22 | INFO    | t2_snoo_olr0.3_mom0.8 | step=140  tok=458,752,000  train_loss=4.0702  comm_bytes_total=69686292480
+10:21:16 | INFO    | t2_snoo_olr0.3_mom0.8 | step=150  tok=491,520,000  train_loss=4.0434  comm_bytes_total=74663884800
+10:28:39 | INFO    | t2_snoo_olr0.3_mom0.8 | step=160  tok=524,288,000  train_loss=4.0155  comm_bytes_total=79641477120
+10:35:33 | INFO    | t2_snoo_olr0.3_mom0.8 | step=170  tok=557,056,000  train_loss=4.0007  comm_bytes_total=84619069440
+10:35:34 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000170  (TokenCounter(557,056,000/1,000,000,000 tokens, 55.7%))
+10:42:27 | INFO    | t2_snoo_olr0.3_mom0.8 | step=180  tok=589,824,000  train_loss=3.9731  comm_bytes_total=89596661760
+10:49:50 | INFO    | t2_snoo_olr0.3_mom0.8 | step=190  tok=622,592,000  train_loss=3.9560  comm_bytes_total=94574254080
+10:56:47 | INFO    | t2_snoo_olr0.3_mom0.8 | step=200  tok=655,360,000  train_loss=3.9475  comm_bytes_total=99551846400
+11:03:40 | INFO    | t2_snoo_olr0.3_mom0.8 | step=210  tok=688,128,000  train_loss=3.9212  comm_bytes_total=104529438720
+11:05:46 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000213  (TokenCounter(697,958,400/1,000,000,000 tokens, 69.8%))
+11:11:04 | INFO    | t2_snoo_olr0.3_mom0.8 | step=220  tok=720,896,000  train_loss=3.9030  comm_bytes_total=109507031040
+11:17:58 | INFO    | t2_snoo_olr0.3_mom0.8 | step=230  tok=753,664,000  train_loss=3.8789  comm_bytes_total=114484623360
+11:24:51 | INFO    | t2_snoo_olr0.3_mom0.8 | step=240  tok=786,432,000  train_loss=3.8695  comm_bytes_total=119462215680
+11:32:14 | INFO    | t2_snoo_olr0.3_mom0.8 | step=250  tok=819,200,000  train_loss=3.8617  comm_bytes_total=124439808000
+11:36:24 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000256  (TokenCounter(838,860,800/1,000,000,000 tokens, 83.9%))
+11:39:09 | INFO    | t2_snoo_olr0.3_mom0.8 | step=260  tok=851,968,000  train_loss=3.8424  comm_bytes_total=129417400320
+11:46:02 | INFO    | t2_snoo_olr0.3_mom0.8 | step=270  tok=884,736,000  train_loss=3.8525  comm_bytes_total=134394992640
+11:53:24 | INFO    | t2_snoo_olr0.3_mom0.8 | step=280  tok=917,504,000  train_loss=3.8383  comm_bytes_total=139372584960
+12:00:20 | INFO    | t2_snoo_olr0.3_mom0.8 | step=290  tok=950,272,000  train_loss=3.8432  comm_bytes_total=144350177280
+12:06:34 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.3_mom0.8/checkpoints/step_00000299  (TokenCounter(979,763,200/1,000,000,000 tokens, 98.0%))
+12:07:16 | INFO    | t2_snoo_olr0.3_mom0.8 | step=300  tok=983,040,000  train_loss=3.8366  comm_bytes_total=149327769600
+12:12:22 | INFO    | t2_snoo_olr0.3_mom0.8 | Run summary saved -> runs/t2_snoo_olr0.3_mom0.8/run_summary.csv
+12:12:22 | INFO    | train | Session throughput: 77,075 tok/s  |  peak GPU mem: 25.7 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+12:12:23 | INFO    | train | ============================================================
+12:12:23 | INFO    | train | Training complete.
+12:12:23 | INFO    | train |   status: done
+12:12:23 | INFO    | train |   method: snoo
+12:12:23 | INFO    | train |   M_workers: 1
+12:12:23 | INFO    | train |   H_inner_steps: 100
+12:12:23 | INFO    | train |   outer_opt_type: nesterov
+12:12:23 | INFO    | train |   total_tokens: 1002700800
+12:12:23 | INFO    | train |   comm_bytes: 152314324992
+12:12:23 | INFO    | train |   final_val_loss: 3.7976106444215465
+12:12:23 | INFO    | train |   final_val_ppl: 44.594504967181656
+12:12:23 | INFO    | train |   final_val_tokens: 5013504
+12:12:23 | INFO    | train | ============================================================

@@ -1,0 +1,14 @@
+{"run": "smoke_periodic_avg", "step": 1, "total_tokens": 1280, "wall_time": 1792187193.6966863, "train_loss": 5.526447772979736, "comm_bytes_total": 474112}
+{"run": "smoke_periodic_avg", "step": 2, "total_tokens": 2560, "wall_time": 1792187193.7707317, "train_loss": 5.535796642303467, "comm_bytes_total": 948224}
+{"run": "smoke_periodic_avg", "step": 3, "total_tokens": 3840, "wall_time": 1792187193.8446822, "train_loss": 5.5619330406188965, "comm_bytes_total": 1422336}
+{"run": "smoke_periodic_avg", "step": 4, "total_tokens": 5120, "wall_time": 1792187193.9204874, "train_loss": 5.564784526824951, "comm_bytes_total": 1896448}
+{"run": "smoke_periodic_avg", "step": 5, "total_tokens": 6400, "wall_time": 1792187193.996716, "train_loss": 5.531965255737305, "comm_bytes_total": 2370560}
+{"run": "smoke_periodic_avg", "step": 5, "total_tokens": 6400, "wall_time": 1792187194.0032523, "final_val_loss": 5.565368890762329, "final_val_ppl": 261.2215481544235, "final_val_tokens": 512}
+{"run": "smoke_periodic_avg", "step": 1, "total_tokens": 1280, "wall_time": 1794424356.6263237, "train_loss": 5.560179710388184, "comm_bytes_total": 474112}
+{"run": "smoke_periodic_avg", "step": 2, "total_tokens": 2560, "wall_time": 1794424360.8366702, "train_loss": 5.562653064727783, "comm_bytes_total": 948224}
+{"run": "smoke_periodic_avg", "step": 3, "total_tokens": 3840, "wall_time": 1794424369.1103985, "train_loss": 5.561074256896973, "comm_bytes_total": 1422336}
+{"run": "smoke_periodic_avg", "step": 3, "total_tokens": 3840, "wall_time": 1794424370.0563688, "val_loss": 5.556668400764465, "val_ppl": 258.9586511188046, "val_tokens": 512}
+{"run": "smoke_periodic_avg", "step": 4, "total_tokens": 5120, "wall_time": 1794424377.5666647, "train_loss": 5.57194709777832, "comm_bytes_total": 1896448}
+{"run": "smoke_periodic_avg", "step": 5, "total_tokens": 6400, "wall_time": 1794424385.1928396, "train_loss": 5.563201904296875, "comm_bytes_total": 2370560}
+{"run": "smoke_periodic_avg", "step": 5, "total_tokens": 6400, "wall_time": 1794424385.9195335, "val_loss": 5.567180871963501, "val_ppl": 261.6953057793524, "val_tokens": 512}
+{"run": "smoke_periodic_avg", "step": 5, "total_tokens": 6400, "wall_time": 1794424386.6556273, "final_val_loss": 5.560645222663879, "final_val_ppl": 259.9905340008932, "final_val_tokens": 512}

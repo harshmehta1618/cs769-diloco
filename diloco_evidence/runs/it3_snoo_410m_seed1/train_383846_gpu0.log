@@ -1,0 +1,102 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_410m.yaml --override run_name=it3_snoo_410m_seed1 distribution.method=snoo runtime.seed=1 inner_optimizer.lr=0.0006 outer_optimizer.outer_lr=0.3 outer_optimizer.momentum=0.9
+19:32:19 | INFO    | train | Run: it3_snoo_410m_seed1  |  method: snoo  |  M=1 H=100 outer=nesterov
+19:32:19 | INFO    | train | Token budget: 2,000,000,000
+19:32:20 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+19:32:20 | INFO    | train | Precision: bf16 (torch.autocast)
+19:32:26 | INFO    | train | Model: 410m | params=354,823,168 | n_layers=24 d_model=1024 n_heads=16
+19:34:10 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+19:43:01 | INFO    | it3_snoo_410m_seed1 | step=10  tok=32,768,000  train_loss=6.0240  comm_bytes_total=14192926720
+19:51:14 | INFO    | it3_snoo_410m_seed1 | step=20  tok=65,536,000  train_loss=5.2308  comm_bytes_total=28385853440
+19:59:27 | INFO    | it3_snoo_410m_seed1 | step=30  tok=98,304,000  train_loss=4.7396  comm_bytes_total=42578780160
+20:03:24 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000034  (TokenCounter(111,411,200/2,000,000,000 tokens, 5.6%))
+20:08:20 | INFO    | it3_snoo_410m_seed1 | step=40  tok=131,072,000  train_loss=4.5157  comm_bytes_total=56771706880
+20:16:33 | INFO    | it3_snoo_410m_seed1 | step=50  tok=163,840,000  train_loss=4.3846  comm_bytes_total=70964633600
+20:24:46 | INFO    | it3_snoo_410m_seed1 | step=60  tok=196,608,000  train_loss=4.2877  comm_bytes_total=85157560320
+20:33:29 | INFO    | it3_snoo_410m_seed1 | step=70  tok=229,376,000  train_loss=4.2211  comm_bytes_total=99350487040
+20:33:34 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000070  (TokenCounter(229,376,000/2,000,000,000 tokens, 11.5%))
+20:42:02 | INFO    | it3_snoo_410m_seed1 | step=80  tok=262,144,000  train_loss=4.1864  comm_bytes_total=113543413760
+20:50:16 | INFO    | it3_snoo_410m_seed1 | step=90  tok=294,912,000  train_loss=4.1490  comm_bytes_total=127736340480
+20:59:01 | INFO    | it3_snoo_410m_seed1 | step=100  tok=327,680,000  train_loss=4.0981  comm_bytes_total=141929267200
+21:04:04 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000106  (TokenCounter(347,340,800/2,000,000,000 tokens, 17.4%))
+21:07:21 | INFO    | it3_snoo_410m_seed1 | step=110  tok=360,448,000  train_loss=4.0610  comm_bytes_total=156122193920
+21:15:34 | INFO    | it3_snoo_410m_seed1 | step=120  tok=393,216,000  train_loss=4.0547  comm_bytes_total=170315120640
+21:24:17 | INFO    | it3_snoo_410m_seed1 | step=130  tok=425,984,000  train_loss=4.0320  comm_bytes_total=184508047360
+21:32:30 | INFO    | it3_snoo_410m_seed1 | step=140  tok=458,752,000  train_loss=4.0144  comm_bytes_total=198700974080
+21:34:15 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000142  (TokenCounter(465,305,600/2,000,000,000 tokens, 23.3%))
+21:40:49 | INFO    | it3_snoo_410m_seed1 | step=150  tok=491,520,000  train_loss=3.9905  comm_bytes_total=212893900800
+21:49:43 | INFO    | it3_snoo_410m_seed1 | step=160  tok=524,288,000  train_loss=3.9650  comm_bytes_total=227086827520
+21:57:59 | INFO    | it3_snoo_410m_seed1 | step=170  tok=557,056,000  train_loss=3.9459  comm_bytes_total=241279754240
+22:04:41 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000178  (TokenCounter(583,270,400/2,000,000,000 tokens, 29.2%))
+22:06:19 | INFO    | it3_snoo_410m_seed1 | step=180  tok=589,824,000  train_loss=3.9484  comm_bytes_total=255472680960
+22:15:06 | INFO    | it3_snoo_410m_seed1 | step=190  tok=622,592,000  train_loss=3.9535  comm_bytes_total=269665607680
+22:23:19 | INFO    | it3_snoo_410m_seed1 | step=200  tok=655,360,000  train_loss=3.9437  comm_bytes_total=283858534400
+22:31:32 | INFO    | it3_snoo_410m_seed1 | step=210  tok=688,128,000  train_loss=3.9288  comm_bytes_total=298051461120
+22:35:26 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000214  (TokenCounter(701,235,200/2,000,000,000 tokens, 35.1%))
+22:40:22 | INFO    | it3_snoo_410m_seed1 | step=220  tok=720,896,000  train_loss=3.9138  comm_bytes_total=312244387840
+22:48:36 | INFO    | it3_snoo_410m_seed1 | step=230  tok=753,664,000  train_loss=3.8947  comm_bytes_total=326437314560
+22:56:54 | INFO    | it3_snoo_410m_seed1 | step=240  tok=786,432,000  train_loss=3.8605  comm_bytes_total=340630241280
+23:05:43 | INFO    | it3_snoo_410m_seed1 | step=250  tok=819,200,000  train_loss=3.8739  comm_bytes_total=354823168000
+23:05:49 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000250  (TokenCounter(819,200,000/2,000,000,000 tokens, 41.0%))
+23:14:02 | INFO    | it3_snoo_410m_seed1 | step=260  tok=851,968,000  train_loss=3.8745  comm_bytes_total=369016094720
+23:22:15 | INFO    | it3_snoo_410m_seed1 | step=270  tok=884,736,000  train_loss=3.8544  comm_bytes_total=383209021440
+23:30:59 | INFO    | it3_snoo_410m_seed1 | step=280  tok=917,504,000  train_loss=3.8406  comm_bytes_total=397401948160
+23:35:59 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000286  (TokenCounter(937,164,800/2,000,000,000 tokens, 46.9%))
+23:39:17 | INFO    | it3_snoo_410m_seed1 | step=290  tok=950,272,000  train_loss=3.8449  comm_bytes_total=411594874880
+23:47:29 | INFO    | it3_snoo_410m_seed1 | step=300  tok=983,040,000  train_loss=3.8016  comm_bytes_total=425787801600
+23:56:28 | INFO    | it3_snoo_410m_seed1 | step=310  tok=1,015,808,000  train_loss=3.8036  comm_bytes_total=439980728320
+00:04:45 | INFO    | it3_snoo_410m_seed1 | step=320  tok=1,048,576,000  train_loss=3.7853  comm_bytes_total=454173655040
+00:06:31 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000322  (TokenCounter(1,055,129,600/2,000,000,000 tokens, 52.8%))
+00:13:05 | INFO    | it3_snoo_410m_seed1 | step=330  tok=1,081,344,000  train_loss=3.7845  comm_bytes_total=468366581760
+00:21:49 | INFO    | it3_snoo_410m_seed1 | step=340  tok=1,114,112,000  train_loss=3.7510  comm_bytes_total=482559508480
+00:30:03 | INFO    | it3_snoo_410m_seed1 | step=350  tok=1,146,880,000  train_loss=3.7429  comm_bytes_total=496752435200
+00:36:43 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000358  (TokenCounter(1,173,094,400/2,000,000,000 tokens, 58.7%))
+00:38:21 | INFO    | it3_snoo_410m_seed1 | step=360  tok=1,179,648,000  train_loss=3.7372  comm_bytes_total=510945361920
+00:47:05 | INFO    | it3_snoo_410m_seed1 | step=370  tok=1,212,416,000  train_loss=3.7414  comm_bytes_total=525138288640
+00:55:18 | INFO    | it3_snoo_410m_seed1 | step=380  tok=1,245,184,000  train_loss=3.7190  comm_bytes_total=539331215360
+01:03:41 | INFO    | it3_snoo_410m_seed1 | step=390  tok=1,277,952,000  train_loss=3.7063  comm_bytes_total=553524142080
+01:07:06 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000394  (TokenCounter(1,291,059,200/2,000,000,000 tokens, 64.6%))
+01:12:38 | INFO    | it3_snoo_410m_seed1 | step=400  tok=1,310,720,000  train_loss=3.6823  comm_bytes_total=567717068800
+01:20:51 | INFO    | it3_snoo_410m_seed1 | step=410  tok=1,343,488,000  train_loss=3.6681  comm_bytes_total=581909995520
+01:29:05 | INFO    | it3_snoo_410m_seed1 | step=420  tok=1,376,256,000  train_loss=3.6596  comm_bytes_total=596102922240
+01:37:48 | INFO    | it3_snoo_410m_seed1 | step=430  tok=1,409,024,000  train_loss=3.6296  comm_bytes_total=610295848960
+01:37:53 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000430  (TokenCounter(1,409,024,000/2,000,000,000 tokens, 70.5%))
+01:46:06 | INFO    | it3_snoo_410m_seed1 | step=440  tok=1,441,792,000  train_loss=3.6368  comm_bytes_total=624488775680
+01:54:19 | INFO    | it3_snoo_410m_seed1 | step=450  tok=1,474,560,000  train_loss=3.6186  comm_bytes_total=638681702400
+02:03:05 | INFO    | it3_snoo_410m_seed1 | step=460  tok=1,507,328,000  train_loss=3.6108  comm_bytes_total=652874629120
+02:08:12 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000466  (TokenCounter(1,526,988,800/2,000,000,000 tokens, 76.3%))
+02:11:30 | INFO    | it3_snoo_410m_seed1 | step=470  tok=1,540,096,000  train_loss=3.5740  comm_bytes_total=667067555840
+02:19:46 | INFO    | it3_snoo_410m_seed1 | step=480  tok=1,572,864,000  train_loss=3.5814  comm_bytes_total=681260482560
+02:28:30 | INFO    | it3_snoo_410m_seed1 | step=490  tok=1,605,632,000  train_loss=3.5653  comm_bytes_total=695453409280
+02:36:44 | INFO    | it3_snoo_410m_seed1 | step=500  tok=1,638,400,000  train_loss=3.5564  comm_bytes_total=709646336000
+02:38:29 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000502  (TokenCounter(1,644,953,600/2,000,000,000 tokens, 82.2%))
+02:45:03 | INFO    | it3_snoo_410m_seed1 | step=510  tok=1,671,168,000  train_loss=3.5358  comm_bytes_total=723839262720
+02:53:46 | INFO    | it3_snoo_410m_seed1 | step=520  tok=1,703,936,000  train_loss=3.5447  comm_bytes_total=738032189440
+03:01:59 | INFO    | it3_snoo_410m_seed1 | step=530  tok=1,736,704,000  train_loss=3.5296  comm_bytes_total=752225116160
+03:08:40 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000538  (TokenCounter(1,762,918,400/2,000,000,000 tokens, 88.1%))
+03:10:19 | INFO    | it3_snoo_410m_seed1 | step=540  tok=1,769,472,000  train_loss=3.5387  comm_bytes_total=766418042880
+03:18:40 | INFO    | it3_snoo_410m_seed1 | step=550  tok=1,802,240,000  train_loss=3.5246  comm_bytes_total=780610969600
+03:19:13 | INFO    | it3_snoo_410m_seed1 | step=550  tok=1,802,240,000  val_loss=3.5001  val_ppl=33.1171  val_tokens=5013504
+03:27:26 | INFO    | it3_snoo_410m_seed1 | step=560  tok=1,835,008,000  train_loss=3.5215  comm_bytes_total=794803896320
+03:35:39 | INFO    | it3_snoo_410m_seed1 | step=570  tok=1,867,776,000  train_loss=3.5289  comm_bytes_total=808996823040
+03:39:02 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000574  (TokenCounter(1,880,883,200/2,000,000,000 tokens, 94.0%))
+03:43:58 | INFO    | it3_snoo_410m_seed1 | step=580  tok=1,900,544,000  train_loss=3.5198  comm_bytes_total=823189749760
+03:44:29 | INFO    | it3_snoo_410m_seed1 | step=580  tok=1,900,544,000  val_loss=3.4939  val_ppl=32.9131  val_tokens=5013504
+03:52:42 | INFO    | it3_snoo_410m_seed1 | step=590  tok=1,933,312,000  train_loss=3.5251  comm_bytes_total=837382676480
+04:00:55 | INFO    | it3_snoo_410m_seed1 | step=600  tok=1,966,080,000  train_loss=3.5289  comm_bytes_total=851575603200
+04:09:08 | INFO    | it3_snoo_410m_seed1 | step=610  tok=1,998,848,000  train_loss=3.5175  comm_bytes_total=865768529920
+04:09:14 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_410m_seed1/checkpoints/step_00000610  (TokenCounter(1,998,848,000/2,000,000,000 tokens, 99.9%))
+04:11:06 | INFO    | it3_snoo_410m_seed1 | Run summary saved -> runs/it3_snoo_410m_seed1/run_summary.csv
+04:11:06 | INFO    | train | Session throughput: 64,551 tok/s  |  peak GPU mem: 22.9 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+04:11:10 | INFO    | train | ============================================================
+04:11:10 | INFO    | train | Training complete.
+04:11:10 | INFO    | train |   status: done
+04:11:10 | INFO    | train |   method: snoo
+04:11:10 | INFO    | train |   M_workers: 1
+04:11:10 | INFO    | train |   H_inner_steps: 100
+04:11:10 | INFO    | train |   outer_opt_type: nesterov
+04:11:10 | INFO    | train |   total_tokens: 2002124800
+04:11:10 | INFO    | train |   comm_bytes: 867187822592
+04:11:10 | INFO    | train |   final_val_loss: 3.490610797420826
+04:11:10 | INFO    | train |   final_val_ppl: 32.805979395559504
+04:11:10 | INFO    | train |   final_val_tokens: 5013504
+04:11:10 | INFO    | train | ============================================================

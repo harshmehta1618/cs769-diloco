@@ -1,0 +1,17 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_diloco_160m_seed2 distribution.method=diloco runtime.seed=2 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=1 outer_optimizer.momentum=0.9 --log_geometry
+05:49:22 | INFO    | train | Run: it3_diloco_160m_seed2  |  method: diloco  |  M=4 H=100 outer=nesterov
+05:49:22 | INFO    | train | Token budget: 2,000,000,000
+05:49:24 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+05:49:24 | INFO    | train | Precision: bf16 (torch.autocast)
+05:49:27 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+05:50:57 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:03:04 | INFO    | it3_diloco_160m_seed2 | step=10  tok=131,072,000  train_loss=5.3950  comm_bytes_total=4977592320  pg_cosine_sim=0.5141  pg_norm_mean=36.4457  pg_norm_std=0.2753  worker_param_dist_mean=35.9303  worker_param_dist_max=36.0210  pg_ref_angle=0.0198  outer_v_norm=88.0657
+06:14:52 | INFO    | it3_diloco_160m_seed2 | step=20  tok=262,144,000  train_loss=4.6682  comm_bytes_total=9955184640  pg_cosine_sim=0.4991  pg_norm_mean=36.6242  pg_norm_std=0.0512  worker_param_dist_mean=36.6574  worker_param_dist_max=36.7571  pg_ref_angle=0.0159  outer_v_norm=91.8115
+06:20:56 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_160m_seed2/checkpoints/step_00000025  (TokenCounter(327,680,000/2,000,000,000 tokens, 16.4%))
+06:26:42 | INFO    | it3_diloco_160m_seed2 | step=30  tok=393,216,000  train_loss=4.4072  comm_bytes_total=14932776960  pg_cosine_sim=0.5106  pg_norm_mean=34.9353  pg_norm_std=0.1663  worker_param_dist_mean=34.5618  worker_param_dist_max=34.6271  pg_ref_angle=0.0119  outer_v_norm=100.3623
+06:38:45 | INFO    | it3_diloco_160m_seed2 | step=40  tok=524,288,000  train_loss=4.4087  comm_bytes_total=19910369280  pg_cosine_sim=0.6160  pg_norm_mean=35.2383  pg_norm_std=0.2553  worker_param_dist_mean=30.8772  worker_param_dist_max=31.7524  pg_ref_angle=0.0483  outer_v_norm=107.4258
+06:41:46 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+06:41:46 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+06:42:14 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_160m_seed2/checkpoints/step_00000043  (TokenCounter(563,609,600/2,000,000,000 tokens, 28.2%))
+06:42:14 | INFO    | train | Session throughput: 183,142 tok/s  |  peak GPU mem: 34.6 GiB  |  TokenCounter(563,609,600/2,000,000,000 tokens, 28.2%)
+06:42:14 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

@@ -1,0 +1,11 @@
+job=384623 host=cn41-l40.prajna.iitb.ac.in gpus=0 start=Sat Nov 14 06:43:41 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 384623 on cn41-l40.prajna.iitb.ac.in gpus=['0'] deadline=Sun Nov 15 06:43:41 2026
+2026-11-14 06:43:44 archived it3_diloco_160m_seed1 -> runs/_fallback_archive/it3_diloco_160m_seed1__olr1
+[384623/gpu0] START it3_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed1/train_384623_gpu0.log
+[384623/gpu0] PAUSE it3_diloco_160m_seed1 (checkpointed before time limit)
+43 claimable runs remain -> topping up pools
+384667
+ensure_pools: submit l40 -> rc=0
+end=Sat Nov 14 08:42:41 IST 2026

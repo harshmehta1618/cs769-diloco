@@ -1,0 +1,17 @@
+name, memory.total [MiB], driver_version
+NVIDIA A40, 46068 MiB, 570.86.15
+[e2_dp] 00:57:39 | WARNING | trainer | torch.compile failed (BackendCompilerFailed: backend='inductor' raised:
+[e2_dp] RuntimeError: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at https://github.com/openai/triton
+[e2_dp]     torch._dynamo.config.suppress_errors = True
+[e2_dp] 01:01:06 | INFO    | train | Session throughput: 58,042 tok/s  |  peak GPU mem: 30.8 GiB  |  TokenCounter(12,058,624/12,000,000 tokens, 100.5%)
+[e2_diloco] 01:01:31 | WARNING | trainer | torch.compile failed (BackendCompilerFailed: backend='inductor' raised:
+[e2_diloco] RuntimeError: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at https://github.com/openai/triton
+[e2_diloco]     torch._dynamo.config.suppress_errors = True
+[e2_diloco] 01:05:00 | INFO    | train | Session throughput: 59,791 tok/s  |  peak GPU mem: 31.8 GiB  |  TokenCounter(12,451,840/12,000,000 tokens, 103.8%)
+[e3_diloco] 01:05:32 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+[e3_diloco] 01:07:22 | INFO    | train | Session throughput: 55,767 tok/s  |  peak GPU mem: 8.7 GiB  |  TokenCounter(6,144,000/6,000,000 tokens, 102.4%)
+[e4_m8] 01:07:39 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+[e4_m8] 01:09:22 | INFO    | train | Session throughput: 59,034 tok/s  |  peak GPU mem: 8.7 GiB  |  TokenCounter(6,062,080/6,000,000 tokens, 101.0%)
+[e1_diloco] 01:09:45 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+[e1_diloco] 01:11:15 | INFO    | train | Session throughput: 68,240 tok/s  |  peak GPU mem: 3.4 GiB  |  TokenCounter(6,144,000/6,000,000 tokens, 102.4%)
+[e2_dp_eager] 01:13:04 | INFO    | train | Session throughput: 59,758 tok/s  |  peak GPU mem: 30.8 GiB  |  TokenCounter(6,029,312/6,000,000 tokens, 100.5%)

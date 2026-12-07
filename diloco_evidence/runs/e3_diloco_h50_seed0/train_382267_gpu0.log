@@ -1,0 +1,27 @@
+05:50:46 | INFO    | train | Run: e3_diloco_h50_seed0  |  method: diloco  |  M=4 H=50 outer=nesterov
+05:50:46 | INFO    | train | Token budget: 100,000,000
+05:50:48 | INFO    | train | Device: cuda (NVIDIA L40S)
+05:50:48 | INFO    | train | Precision: bf16 (torch.autocast)
+05:50:49 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+05:50:58 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+05:57:24 | INFO    | e3_diloco_h50_seed0 | step=20  tok=32,768,000  train_loss=6.6252  comm_bytes_total=9923727360  pg_cosine_sim=0.7584  pg_norm_mean=66.7903  pg_norm_std=0.7456  worker_param_dist_mean=46.4389  worker_param_dist_max=46.9933  pg_ref_angle=nan  outer_v_norm=194.6040
+05:57:31 | INFO    | e3_diloco_h50_seed0 | step=20  tok=32,768,000  val_loss=6.6059  val_ppl=739.4452  val_tokens=2007040
+06:03:54 | INFO    | e3_diloco_h50_seed0 | step=40  tok=65,536,000  train_loss=6.5068  comm_bytes_total=19847454720  pg_cosine_sim=0.7319  pg_norm_mean=28.5762  pg_norm_std=0.5904  worker_param_dist_mean=20.9449  worker_param_dist_max=21.3791  pg_ref_angle=nan  outer_v_norm=163.7964
+06:04:00 | INFO    | e3_diloco_h50_seed0 | step=40  tok=65,536,000  val_loss=6.5096  val_ppl=671.5332  val_tokens=2007040
+06:10:29 | INFO    | e3_diloco_h50_seed0 | step=60  tok=98,304,000  train_loss=6.4093  comm_bytes_total=29771182080  pg_cosine_sim=0.7419  pg_norm_mean=11.1724  pg_norm_std=0.0495  worker_param_dist_mean=8.0278  worker_param_dist_max=8.0789  pg_ref_angle=nan  outer_v_norm=76.6481
+06:10:35 | INFO    | e3_diloco_h50_seed0 | step=60  tok=98,304,000  val_loss=6.4115  val_ppl=608.7935  val_tokens=2007040
+06:11:07 | INFO    | e3_diloco_h50_seed0 | Run summary saved -> runs/e3_diloco_h50_seed0/run_summary.csv
+06:11:07 | INFO    | train | Session throughput: 83,006 tok/s  |  peak GPU mem: 12.0 GiB  |  TokenCounter(100,352,000/100,000,000 tokens, 100.4%)
+06:11:07 | INFO    | train | ============================================================
+06:11:07 | INFO    | train | Training complete.
+06:11:07 | INFO    | train |   status: done
+06:11:07 | INFO    | train |   method: diloco
+06:11:07 | INFO    | train |   M_workers: 4
+06:11:07 | INFO    | train |   H_inner_steps: 50
+06:11:07 | INFO    | train |   outer_opt_type: nesterov
+06:11:07 | INFO    | train |   total_tokens: 100352000
+06:11:07 | INFO    | train |   comm_bytes: 30763554816
+06:11:07 | INFO    | train |   final_val_loss: 6.412480981009347
+06:11:07 | INFO    | train |   final_val_ppl: 609.4037261619375
+06:11:07 | INFO    | train |   final_val_tokens: 2007040
+06:11:07 | INFO    | train | ============================================================

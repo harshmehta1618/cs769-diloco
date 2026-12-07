@@ -1,0 +1,15 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_60m_seed2 distribution.method=diloco runtime.seed=2 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9
+07:11:16 | INFO    | train | Run: it3_diloco_60m_seed2  |  method: diloco  |  M=4 H=100 outer=nesterov
+07:11:16 | INFO    | train | Token budget: 1,000,000,000
+07:11:18 | INFO    | train | Device: cuda (NVIDIA L40S)
+07:11:18 | INFO    | train | Precision: bf16 (torch.autocast)
+07:11:19 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+07:12:19 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:21:08 | INFO    | it3_diloco_60m_seed2 | step=10  tok=131,072,000  train_loss=5.6095  comm_bytes_total=2059038720  outer_update_norm=66.0080  avg_pg_norm=22.2764  inner_gn_mean=0.5110  inner_gn_max=1.9506  inner_clip_frac=0.0225  outer_update_ratio=2.9631
+07:29:48 | INFO    | it3_diloco_60m_seed2 | step=20  tok=262,144,000  train_loss=5.0385  comm_bytes_total=4118077440  outer_update_norm=54.9284  avg_pg_norm=19.7648  inner_gn_mean=0.6995  inner_gn_max=3.8188  inner_clip_frac=0.0375  outer_update_ratio=2.7791
+07:29:58 | INFO    | it3_diloco_60m_seed2 | step=20  tok=262,144,000  val_loss=4.9391  val_ppl=139.6447  val_tokens=5013504  max_attn_logit=269.5937
+07:38:35 | INFO    | it3_diloco_60m_seed2 | step=30  tok=393,216,000  train_loss=4.6757  comm_bytes_total=6177116160  outer_update_norm=55.9876  avg_pg_norm=17.8639  inner_gn_mean=0.8487  inner_gn_max=4.2501  inner_clip_frac=0.0750  outer_update_ratio=3.1341
+07:38:55 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+07:39:36 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_60m_seed2/checkpoints/step_00000031  (TokenCounter(406,323,200/1,000,000,000 tokens, 40.6%))
+07:39:36 | INFO    | train | Session throughput: 248,274 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(406,323,200/1,000,000,000 tokens, 40.6%)
+07:39:36 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

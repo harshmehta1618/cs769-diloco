@@ -1,0 +1,20 @@
+job=392114 host=cn14-dgx gpus=0 start=Monday 16 November 2026 02:45:53 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 392114 on cn14-dgx gpus=['0'] deadline=Tue Nov 17 02:45:53 2026
+[392114/gpu0] START s2_dp_adamw_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_410m_seed2/train_392114_gpu0.log
+[392114/gpu0] DONE  s2_dp_adamw_410m_seed2
+[392114/gpu0] START s2_dp_adamw_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_60m_seed0/train_392114_gpu0.log
+[392114/gpu0] DONE  s2_dp_adamw_60m_seed0
+[392114/gpu0] START s2_dp_adamw_410m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_410m_seed1/train_392114_gpu0.log
+[392114/gpu0] DONE  s2_dp_adamw_410m_seed1
+[392114/gpu0] START s2_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_392114_gpu0.log
+[392114/gpu0] DONE  s2_clone_diloco_160m_seed1
+[392114/gpu0] START s2_diloco_mom0_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_mom0_160m_seed0/train_392114_gpu0.log
+[392114/gpu0] DONE  s2_diloco_mom0_160m_seed0
+[392114/gpu0] START s2_diloco_shuffle_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_shuffle_160m_seed0/train_392114_gpu0.log
+[392114/gpu0] PAUSE s2_diloco_shuffle_160m_seed0 (checkpointed before time limit)
+12 claimable runs remain -> topping up pools
+398547
+ensure_pools: submit dgx -> rc=0
+end=Tuesday 17 November 2026 02:41:15 AM IST

@@ -1,0 +1,606 @@
+[
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_diloco_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_160m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_diloco_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_160m_seed1",
+      "distribution.method=diloco",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_diloco_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_160m_seed2",
+      "distribution.method=diloco",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_clone_diloco_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_clone_diloco_160m_seed0",
+      "distribution.method=clone_diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_clone_diloco_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_clone_diloco_160m_seed1",
+      "distribution.method=clone_diloco",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-core",
+    "name": "it3_clone_diloco_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_clone_diloco_160m_seed2",
+      "distribution.method=clone_diloco",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-bridge",
+    "name": "it3_diloco_mom0_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_mom0_160m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum=0.0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-bridge",
+    "name": "it3_diloco_mom0_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_mom0_160m_seed1",
+      "distribution.method=diloco",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum=0.0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2-bridge",
+    "name": "it3_diloco_mom0_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 0,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_mom0_160m_seed2",
+      "distribution.method=diloco",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum=0.0",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2b-410m",
+    "name": "it3_diloco_410m_seed0",
+    "config": "configs/it3_410m.yaml",
+    "tokens": 2000000000,
+    "model": "410m",
+    "priority": 1,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_410m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2b-410m",
+    "name": "it3_diloco_410m_seed1",
+    "config": "configs/it3_410m.yaml",
+    "tokens": 2000000000,
+    "model": "410m",
+    "priority": 1,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_410m_seed1",
+      "distribution.method=diloco",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E2b-410m",
+    "name": "it3_diloco_410m_seed2",
+    "config": "configs/it3_410m.yaml",
+    "tokens": 2000000000,
+    "model": "410m",
+    "priority": 1,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_410m_seed2",
+      "distribution.method=diloco",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E3-diversity",
+    "name": "it3_diloco_skew_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 2,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_skew_160m_seed0",
+      "distribution.method=diloco",
+      "data.shard_mode=skew",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E3-diversity",
+    "name": "it3_diloco_skew_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 2,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_skew_160m_seed1",
+      "distribution.method=diloco",
+      "data.shard_mode=skew",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E3-diversity",
+    "name": "it3_diloco_skew_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 2,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_skew_160m_seed2",
+      "distribution.method=diloco",
+      "data.shard_mode=skew",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E3-diversity",
+    "name": "it3_diloco_shuffle_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 2,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_shuffle_160m_seed0",
+      "distribution.method=diloco",
+      "data.shard_mode=shuffle",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h30_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h30_160m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=30",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h30_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h30_160m_seed1",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=30",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h30_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h30_160m_seed2",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=30",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-H-410m",
+    "name": "it3_diloco_h30_410m_seed0",
+    "config": "configs/it3_410m.yaml",
+    "tokens": 2000000000,
+    "model": "410m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h30_410m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=30",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h300_160m_seed0",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h300_160m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=300",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h300_160m_seed1",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h300_160m_seed1",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=300",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E1/E5-H",
+    "name": "it3_diloco_h300_160m_seed2",
+    "config": "configs/it3_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h300_160m_seed2",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=300",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-H-410m",
+    "name": "it3_diloco_h300_410m_seed0",
+    "config": "configs/it3_410m.yaml",
+    "tokens": 2000000000,
+    "model": "410m",
+    "priority": 3,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h300_410m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=300",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-60m",
+    "name": "it3_diloco_60m_seed0",
+    "config": "configs/it3_60m.yaml",
+    "tokens": 1000000000,
+    "model": "60m",
+    "priority": 4,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_60m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-60m",
+    "name": "it3_diloco_60m_seed1",
+    "config": "configs/it3_60m.yaml",
+    "tokens": 1000000000,
+    "model": "60m",
+    "priority": 4,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_60m_seed1",
+      "distribution.method=diloco",
+      "runtime.seed=1",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-60m",
+    "name": "it3_diloco_60m_seed2",
+    "config": "configs/it3_60m.yaml",
+    "tokens": 1000000000,
+    "model": "60m",
+    "priority": 4,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_60m_seed2",
+      "distribution.method=diloco",
+      "runtime.seed=2",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-60m",
+    "name": "it3_diloco_h30_60m_seed0",
+    "config": "configs/it3_60m.yaml",
+    "tokens": 1000000000,
+    "model": "60m",
+    "priority": 4,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h30_60m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=30",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E5-60m",
+    "name": "it3_diloco_h300_60m_seed0",
+    "config": "configs/it3_60m.yaml",
+    "tokens": 1000000000,
+    "model": "60m",
+    "priority": 4,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_h300_60m_seed0",
+      "distribution.method=diloco",
+      "distribution.H_inner_steps=300",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}"
+    ]
+  },
+  {
+    "stage": 3,
+    "exp": "E7-corpus2",
+    "name": "it3_diloco_fwedu_160m_seed0",
+    "config": "configs/it3_fwedu_160m.yaml",
+    "tokens": 2000000000,
+    "model": "160m",
+    "priority": 5,
+    "kind": "train",
+    "args": [
+      "--override",
+      "run_name=it3_diloco_fwedu_160m_seed0",
+      "distribution.method=diloco",
+      "runtime.seed=0",
+      "inner_optimizer.lr={T1:diloco:lr}",
+      "outer_optimizer.outer_lr={T2:diloco:outer_lr}",
+      "outer_optimizer.momentum={T2:diloco:momentum}",
+      "--log_geometry"
+    ]
+  }
+]

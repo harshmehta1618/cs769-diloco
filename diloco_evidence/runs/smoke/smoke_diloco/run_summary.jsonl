@@ -1,0 +1,14 @@
+{"run": "smoke_diloco", "step": 1, "total_tokens": 1280, "wall_time": 1792187194.0880263, "train_loss": 5.558782577514648, "comm_bytes_total": 474112}
+{"run": "smoke_diloco", "step": 2, "total_tokens": 2560, "wall_time": 1792187194.1565928, "train_loss": 5.555609226226807, "comm_bytes_total": 948224}
+{"run": "smoke_diloco", "step": 3, "total_tokens": 3840, "wall_time": 1792187194.2236514, "train_loss": 5.569889068603516, "comm_bytes_total": 1422336}
+{"run": "smoke_diloco", "step": 4, "total_tokens": 5120, "wall_time": 1792187194.2888904, "train_loss": 5.587827682495117, "comm_bytes_total": 1896448}
+{"run": "smoke_diloco", "step": 5, "total_tokens": 6400, "wall_time": 1792187194.3538206, "train_loss": 5.558535575866699, "comm_bytes_total": 2370560}
+{"run": "smoke_diloco", "step": 5, "total_tokens": 6400, "wall_time": 1792187194.35963, "final_val_loss": 5.571802139282227, "final_val_ppl": 262.9074684500259, "final_val_tokens": 512}
+{"run": "smoke_diloco", "step": 1, "total_tokens": 1280, "wall_time": 1794424394.6699774, "train_loss": 5.566245079040527, "comm_bytes_total": 474112}
+{"run": "smoke_diloco", "step": 2, "total_tokens": 2560, "wall_time": 1794424402.8834767, "train_loss": 5.569183826446533, "comm_bytes_total": 948224}
+{"run": "smoke_diloco", "step": 3, "total_tokens": 3840, "wall_time": 1794424410.120342, "train_loss": 5.569496154785156, "comm_bytes_total": 1422336}
+{"run": "smoke_diloco", "step": 3, "total_tokens": 3840, "wall_time": 1794424410.9447422, "val_loss": 5.571548938751221, "val_ppl": 262.84090856626347, "val_tokens": 512}
+{"run": "smoke_diloco", "step": 4, "total_tokens": 5120, "wall_time": 1794424422.2756505, "train_loss": 5.568606853485107, "comm_bytes_total": 1896448}
+{"run": "smoke_diloco", "step": 5, "total_tokens": 6400, "wall_time": 1794424430.5090394, "train_loss": 5.554972171783447, "comm_bytes_total": 2370560}
+{"run": "smoke_diloco", "step": 5, "total_tokens": 6400, "wall_time": 1794424431.2420454, "val_loss": 5.56128990650177, "val_ppl": 260.15819973605585, "val_tokens": 512}
+{"run": "smoke_diloco", "step": 5, "total_tokens": 6400, "wall_time": 1794424432.2038937, "final_val_loss": 5.567328095436096, "final_val_ppl": 261.73383630726056, "final_val_tokens": 512}

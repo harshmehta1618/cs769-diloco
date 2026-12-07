@@ -1,0 +1,10 @@
+job=386794 host=cn14-dgx gpus=0 start=Sunday 15 November 2026 07:23:19 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 386794 on cn14-dgx gpus=['0'] deadline=Mon Nov 16 07:23:19 2026
+[386794/gpu0] START it3_diloco_h30_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_60m_seed0/train_386794_gpu0.log
+[386794/gpu0] PAUSE it3_diloco_h30_60m_seed0 (checkpointed before time limit)
+9 claimable runs remain -> topping up pools
+386882
+ensure_pools: submit dgx -> rc=0
+end=Sunday 15 November 2026 07:39:07 AM IST

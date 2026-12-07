@@ -1,0 +1,32 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_60m_seed1 distribution.method=diloco runtime.seed=1 inner_optimizer.lr=0.00015 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9
+07:39:24 | INFO    | train | Run: it3_diloco_60m_seed1  |  method: diloco  |  M=4 H=100 outer=nesterov
+07:39:24 | INFO    | train | Token budget: 1,000,000,000
+07:39:24 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+07:39:24 | INFO    | train | Precision: bf16 (torch.autocast)
+07:39:25 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+07:39:36 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:45:32 | INFO    | it3_diloco_60m_seed1 | step=10  tok=131,072,000  train_loss=5.7597  comm_bytes_total=2059038720  outer_update_norm=45.3168  avg_pg_norm=13.8566  inner_gn_mean=0.5427  inner_gn_max=2.0138  inner_clip_frac=0.0150  outer_update_ratio=3.2704
+07:51:23 | INFO    | it3_diloco_60m_seed1 | step=20  tok=262,144,000  train_loss=5.1709  comm_bytes_total=4118077440  outer_update_norm=33.2564  avg_pg_norm=10.3780  inner_gn_mean=0.8243  inner_gn_max=3.7994  inner_clip_frac=0.0675  outer_update_ratio=3.2045
+07:51:32 | INFO    | it3_diloco_60m_seed1 | step=20  tok=262,144,000  val_loss=5.0960  val_ppl=163.3630  val_tokens=5013504  max_attn_logit=306.2367
+07:57:25 | INFO    | it3_diloco_60m_seed1 | step=30  tok=393,216,000  train_loss=4.8100  comm_bytes_total=6177116160  outer_update_norm=30.8221  avg_pg_norm=9.3742  inner_gn_mean=1.0820  inner_gn_max=4.0005  inner_clip_frac=0.5700  outer_update_ratio=3.2880
+08:03:26 | INFO    | it3_diloco_60m_seed1 | step=40  tok=524,288,000  train_loss=4.6051  comm_bytes_total=8236154880  outer_update_norm=27.7827  avg_pg_norm=7.1001  inner_gn_mean=1.2103  inner_gn_max=4.1677  inner_clip_frac=0.9250  outer_update_ratio=3.9130
+08:09:18 | INFO    | it3_diloco_60m_seed1 | step=50  tok=655,360,000  train_loss=4.4942  comm_bytes_total=10295193600  outer_update_norm=21.5735  avg_pg_norm=4.3796  inner_gn_mean=1.2467  inner_gn_max=3.6666  inner_clip_frac=0.9750  outer_update_ratio=4.9259
+08:09:27 | INFO    | it3_diloco_60m_seed1 | step=50  tok=655,360,000  val_loss=4.4599  val_ppl=86.4798  val_tokens=5013504  max_attn_logit=8404.8232
+08:10:01 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_60m_seed1/checkpoints/step_00000051  (TokenCounter(668,467,200/1,000,000,000 tokens, 66.8%))
+08:15:20 | INFO    | it3_diloco_60m_seed1 | step=60  tok=786,432,000  train_loss=4.4766  comm_bytes_total=12354232320  outer_update_norm=14.1489  avg_pg_norm=2.0452  inner_gn_mean=2.1649  inner_gn_max=6.0057  inner_clip_frac=1.0000  outer_update_ratio=6.9181
+08:21:21 | INFO    | it3_diloco_60m_seed1 | step=70  tok=917,504,000  train_loss=4.5620  comm_bytes_total=14413271040  outer_update_norm=9.3667  avg_pg_norm=1.5069  inner_gn_mean=26.8214  inner_gn_max=84.1404  inner_clip_frac=1.0000  outer_update_ratio=6.2159
+08:25:25 | INFO    | it3_diloco_60m_seed1 | Run summary saved -> runs/it3_diloco_60m_seed1/run_summary.csv
+08:25:25 | INFO    | train | Session throughput: 364,755 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+08:25:26 | INFO    | train | ============================================================
+08:25:26 | INFO    | train | Training complete.
+08:25:26 | INFO    | train |   status: done
+08:25:26 | INFO    | train |   method: diloco
+08:25:26 | INFO    | train |   M_workers: 4
+08:25:26 | INFO    | train |   H_inner_steps: 100
+08:25:26 | INFO    | train |   outer_opt_type: nesterov
+08:25:26 | INFO    | train |   total_tokens: 1002700800
+08:25:26 | INFO    | train |   comm_bytes: 15854598144
+08:25:26 | INFO    | train |   final_val_loss: 4.559507401160944
+08:25:26 | INFO    | train |   final_val_ppl: 95.53640711380365
+08:25:26 | INFO    | train |   final_val_tokens: 5013504
+08:25:26 | INFO    | train | ============================================================

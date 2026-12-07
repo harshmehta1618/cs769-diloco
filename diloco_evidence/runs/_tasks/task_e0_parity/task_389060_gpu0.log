@@ -1,0 +1,16 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u tests/test_harness_parity.py
+{
+  "dev1_vs_dev2": {
+    "max_abs_diff": 0.00019550323486328125,
+    "mean_abs_diff": 4.959821701049805e-05,
+    "final_loss_dev1": 7.237668991088867,
+    "final_loss_dev2": 7.237731456756592
+  },
+  "dev1_vs_dev4": {
+    "max_abs_diff": 0.00018787384033203125,
+    "mean_abs_diff": 4.926681518554687e-05,
+    "final_loss_dev1": 7.237668991088867,
+    "final_loss_dev4": 7.237729549407959
+  },
+  "pass": true
+}

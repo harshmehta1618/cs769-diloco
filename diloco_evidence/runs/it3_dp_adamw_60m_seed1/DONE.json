@@ -1,0 +1,10 @@
+{
+  "status": "done",
+  "method": "dp_adamw",
+  "global_batch": 128,
+  "total_tokens": 1000079360,
+  "comm_bytes": 0,
+  "final_val_loss": 3.655028081407734,
+  "final_val_ppl": 38.66860696883396,
+  "final_val_tokens": 5013504
+}

@@ -1,0 +1,44 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_clone_periodic_avg_160m_seed0 distribution.method=clone_periodic_avg runtime.seed=0 inner_optimizer.lr=0.0006 --log_geometry
+16:29:46 | INFO    | train | Run: it3_clone_periodic_avg_160m_seed0  |  method: clone_periodic_avg  |  M=4 H=100 outer=avg
+16:29:46 | INFO    | train | Token budget: 2,000,000,000
+16:29:47 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+16:29:47 | INFO    | train | Precision: bf16 (torch.autocast)
+16:29:50 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+16:31:03 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+16:43:13 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=10  tok=131,072,000  train_loss=5.6920  comm_bytes_total=4977592320  pg_cosine_sim=0.9997  pg_norm_mean=60.7556  pg_norm_std=0.0171  worker_param_dist_mean=1.5501  worker_param_dist_max=1.6168  pg_ref_angle=0.0179
+16:55:00 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=20  tok=262,144,000  train_loss=4.9767  comm_bytes_total=9955184640  pg_cosine_sim=0.9673  pg_norm_mean=57.5851  pg_norm_std=0.0708  worker_param_dist_mean=14.6500  worker_param_dist_max=16.6502  pg_ref_angle=0.0190
+17:00:59 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_periodic_avg_160m_seed0/checkpoints/step_00000025  (TokenCounter(327,680,000/2,000,000,000 tokens, 16.4%))
+17:06:43 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=30  tok=393,216,000  train_loss=4.6551  comm_bytes_total=14932776960  pg_cosine_sim=0.9685  pg_norm_mean=56.9690  pg_norm_std=0.0502  worker_param_dist_mean=14.2978  worker_param_dist_max=14.8239  pg_ref_angle=0.0156
+17:18:37 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=40  tok=524,288,000  train_loss=4.4754  comm_bytes_total=19910369280  pg_cosine_sim=0.9733  pg_norm_mean=53.7489  pg_norm_std=0.0814  worker_param_dist_mean=12.3696  worker_param_dist_max=14.3920  pg_ref_angle=0.0150
+17:30:18 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=50  tok=655,360,000  train_loss=4.3759  comm_bytes_total=24887961600  pg_cosine_sim=0.9841  pg_norm_mean=49.6720  pg_norm_std=0.1084  worker_param_dist_mean=8.8458  worker_param_dist_max=9.8388  pg_ref_angle=0.0129
+17:31:27 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_periodic_avg_160m_seed0/checkpoints/step_00000051  (TokenCounter(668,467,200/2,000,000,000 tokens, 33.4%))
+17:42:03 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=60  tok=786,432,000  train_loss=4.2873  comm_bytes_total=29865553920  pg_cosine_sim=0.9903  pg_norm_mean=43.8927  pg_norm_std=0.1441  worker_param_dist_mean=6.1002  worker_param_dist_max=6.7048  pg_ref_angle=0.0147
+17:53:58 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=70  tok=917,504,000  train_loss=4.2335  comm_bytes_total=34843146240  pg_cosine_sim=0.9926  pg_norm_mean=38.3352  pg_norm_std=0.1527  worker_param_dist_mean=4.6554  worker_param_dist_max=4.9421  pg_ref_angle=0.0136
+18:02:14 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_periodic_avg_160m_seed0/checkpoints/step_00000077  (TokenCounter(1,009,254,400/2,000,000,000 tokens, 50.5%))
+18:05:38 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=80  tok=1,048,576,000  train_loss=4.1768  comm_bytes_total=39820738560  pg_cosine_sim=0.9940  pg_norm_mean=32.0441  pg_norm_std=0.1560  worker_param_dist_mean=3.5109  worker_param_dist_max=3.8246  pg_ref_angle=0.0131
+18:17:15 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=90  tok=1,179,648,000  train_loss=4.1288  comm_bytes_total=44798330880  pg_cosine_sim=0.9957  pg_norm_mean=25.4406  pg_norm_std=0.1535  worker_param_dist_mean=2.3853  worker_param_dist_max=2.4527  pg_ref_angle=0.0116
+18:29:10 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=100  tok=1,310,720,000  train_loss=4.0722  comm_bytes_total=49775923200  pg_cosine_sim=0.9958  pg_norm_mean=18.9233  pg_norm_std=0.1490  worker_param_dist_mean=1.7486  worker_param_dist_max=1.8394  pg_ref_angle=0.0134
+18:29:27 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=100  tok=1,310,720,000  val_loss=4.0357  val_ppl=56.5843  val_tokens=5013504
+18:33:02 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_periodic_avg_160m_seed0/checkpoints/step_00000103  (TokenCounter(1,350,041,600/2,000,000,000 tokens, 67.5%))
+18:41:15 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=110  tok=1,441,792,000  train_loss=4.0453  comm_bytes_total=54753515520  pg_cosine_sim=0.9964  pg_norm_mean=13.1915  pg_norm_std=0.1349  worker_param_dist_mean=1.1462  worker_param_dist_max=1.1902  pg_ref_angle=0.0120
+18:52:53 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=120  tok=1,572,864,000  train_loss=4.0087  comm_bytes_total=59731107840  pg_cosine_sim=0.9966  pg_norm_mean=8.2401  pg_norm_std=0.1183  worker_param_dist_mean=0.7013  worker_param_dist_max=0.7580  pg_ref_angle=0.0109
+19:03:23 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_periodic_avg_160m_seed0/checkpoints/step_00000129  (TokenCounter(1,690,828,800/2,000,000,000 tokens, 84.5%))
+19:04:35 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=130  tok=1,703,936,000  train_loss=3.9882  comm_bytes_total=64708700160  pg_cosine_sim=0.9967  pg_norm_mean=7.0500  pg_norm_std=0.0005  worker_param_dist_mean=0.5701  worker_param_dist_max=0.5796  pg_ref_angle=0.0102
+19:04:50 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=130  tok=1,703,936,000  val_loss=3.9656  val_ppl=52.7509  val_tokens=5013504
+19:17:59 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=140  tok=1,835,008,000  train_loss=3.9907  comm_bytes_total=69686292480  pg_cosine_sim=0.9963  pg_norm_mean=7.2150  pg_norm_std=0.0012  worker_param_dist_mean=0.6164  worker_param_dist_max=0.6406  pg_ref_angle=0.0115
+19:29:55 | INFO    | it3_clone_periodic_avg_160m_seed0 | step=150  tok=1,966,080,000  train_loss=3.9804  comm_bytes_total=74663884800  pg_cosine_sim=0.9960  pg_norm_mean=7.2026  pg_norm_std=0.0007  worker_param_dist_mean=0.6472  worker_param_dist_max=0.6959  pg_ref_angle=0.0092
+19:33:35 | INFO    | it3_clone_periodic_avg_160m_seed0 | Run summary saved -> runs/it3_clone_periodic_avg_160m_seed0/run_summary.csv
+19:33:35 | INFO    | train | Session throughput: 182,816 tok/s  |  peak GPU mem: 34.1 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+19:33:36 | INFO    | train | ============================================================
+19:33:36 | INFO    | train | Training complete.
+19:33:36 | INFO    | train |   status: done
+19:33:36 | INFO    | train |   method: clone_periodic_avg
+19:33:36 | INFO    | train |   M_workers: 4
+19:33:36 | INFO    | train |   H_inner_steps: 100
+19:33:36 | INFO    | train |   outer_opt_type: avg
+19:33:36 | INFO    | train |   total_tokens: 2002124800
+19:33:36 | INFO    | train |   comm_bytes: 76157162496
+19:33:36 | INFO    | train |   final_val_loss: 3.954217398088742
+19:33:36 | INFO    | train |   final_val_ppl: 52.15486147445988
+19:33:36 | INFO    | train |   final_val_tokens: 5013504
+19:33:36 | INFO    | train | ============================================================

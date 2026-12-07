@@ -1,0 +1,6 @@
+{"run": "e2_diloco", "step": 1, "total_tokens": 2621440, "wall_time": 1794425485.590768, "train_loss": 10.965120315551758, "comm_bytes_total": 497759232}
+{"run": "e2_diloco", "step": 2, "total_tokens": 5242880, "wall_time": 1794425512.1833208, "train_loss": 10.935362815856934, "comm_bytes_total": 995518464}
+{"run": "e2_diloco", "step": 3, "total_tokens": 7864320, "wall_time": 1794425538.8126554, "train_loss": 10.887405395507812, "comm_bytes_total": 1493277696}
+{"run": "e2_diloco", "step": 4, "total_tokens": 10485760, "wall_time": 1794425565.3535652, "train_loss": 10.849798202514648, "comm_bytes_total": 1991036928}
+{"run": "e2_diloco", "step": 5, "total_tokens": 12451840, "wall_time": 1794425585.2698343, "train_loss": 10.847646713256836, "comm_bytes_total": 2488796160}
+{"run": "e2_diloco", "step": 5, "total_tokens": 12451840, "wall_time": 1794425587.0573118, "final_val_loss": 10.85067617893219, "final_val_ppl": 51569.009447135504, "final_val_tokens": 524288}

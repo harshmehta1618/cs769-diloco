@@ -1,0 +1,21 @@
+job=385652 host=cn17-dgx gpus=0 start=Saturday 14 November 2026 11:47:37 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 385652 on cn17-dgx gpus=['0'] deadline=Sun Nov 15 23:47:37 2026
+[385652/gpu0] START it3_clone_diloco_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0/train_385652_gpu0.log
+[385652/gpu0] DONE  it3_clone_diloco_160m_seed0
+2026-11-15 02:52:20 clone_diloco@160m: diverged at lr=0.00015 but no lower grid LR exists; leaving as is
+[385652/gpu0] START it3_dp_adamw_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_60m_seed0/train_385652_gpu0.log
+[385652/gpu0] DONE  it3_dp_adamw_60m_seed0
+[385652/gpu0] START it3_dp_adamw_60m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_60m_seed1/train_385652_gpu0.log
+[385652/gpu0] DONE  it3_dp_adamw_60m_seed1
+[385652/gpu0] START it3_dp_adamw_60m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_dp_adamw_60m_seed2/train_385652_gpu0.log
+[385652/gpu0] DONE  it3_dp_adamw_60m_seed2
+[385652/gpu0] START it3_snoo_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_60m_seed0/train_385652_gpu0.log
+[385652/gpu0] PAUSE it3_snoo_60m_seed0 (checkpointed before time limit)
+17 claimable runs remain -> topping up pools
+386553
+ensure_pools: submit l40 -> rc=0
+386554
+ensure_pools: submit dgx -> rc=0
+end=Sunday 15 November 2026 05:35:25 AM IST

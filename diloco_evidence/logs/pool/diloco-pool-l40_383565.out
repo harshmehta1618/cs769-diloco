@@ -1,0 +1,10 @@
+job=383565 host=cn44-l40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 08:37:18 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 383565 on cn44-l40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 08:37:18 2026
+[383565/gpu0] START t2_snoo_olr0.5_mom0.6 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_snoo_olr0.5_mom0.6/train_383565_gpu0.log
+[383565/gpu0] DONE  t2_snoo_olr0.5_mom0.6
+[383565/gpu0] START t2_diloco_olr0.7_mom0.6 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.7_mom0.6/train_383565_gpu0.log
+[383565/gpu0] DONE  t2_diloco_olr0.7_mom0.6
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Fri Nov 13 12:56:55 IST 2026

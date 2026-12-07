@@ -1,0 +1,21 @@
+job=384667 host=cn41-l40.prajna.iitb.ac.in gpus=0 start=Sat Nov 14 08:42:48 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 384667 on cn41-l40.prajna.iitb.ac.in gpus=['0'] deadline=Sun Nov 15 08:42:48 2026
+2026-11-14 08:42:55 archived it3_diloco_160m_seed1 -> runs/_fallback_archive/it3_diloco_160m_seed1__lr0.0003
+2026-11-14 08:42:55 archived it3_diloco_160m_seed0 -> runs/_fallback_archive/it3_diloco_160m_seed0__lr0.0003
+2026-11-14 08:42:55 archived it3_diloco_160m_seed2 -> runs/_fallback_archive/it3_diloco_160m_seed2__lr0.0003
+2026-11-14 08:42:55 archived it3_diloco_mom0_160m_seed0 -> runs/_fallback_archive/it3_diloco_mom0_160m_seed0__lr0.0003
+2026-11-14 08:42:55 archived it3_diloco_mom0_160m_seed1 -> runs/_fallback_archive/it3_diloco_mom0_160m_seed1__lr0.0003
+[384667/gpu0] START it3_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed1/train_384667_gpu0.log
+[384667/gpu0] DONE  it3_diloco_160m_seed1
+[384667/gpu0] START it3_diloco_mom0_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed0/train_384667_gpu0.log
+[384667/gpu0] DONE  it3_diloco_mom0_160m_seed0
+[384667/gpu0] START it3_diloco_skew_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_skew_160m_seed0/train_384667_gpu0.log
+[384667/gpu0] DONE  it3_diloco_skew_160m_seed0
+[384667/gpu0] START it3_clone_diloco_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0/train_384667_gpu0.log
+[384667/gpu0] PAUSE it3_clone_diloco_160m_seed0 (checkpointed before time limit)
+25 claimable runs remain -> topping up pools
+385119
+ensure_pools: submit l40 -> rc=0
+end=Sat Nov 14 19:10:56 IST 2026

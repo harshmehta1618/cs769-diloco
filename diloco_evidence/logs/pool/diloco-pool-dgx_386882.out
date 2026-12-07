@@ -1,0 +1,10 @@
+job=386882 host=cn18-dgx gpus=0 start=Sunday 15 November 2026 07:39:21 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 386882 on cn18-dgx gpus=['0'] deadline=Mon Nov 16 07:39:21 2026
+[386882/gpu0] START it3_diloco_h30_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_60m_seed0/train_386882_gpu0.log
+[386882/gpu0] DONE  it3_diloco_h30_60m_seed0
+[386882/gpu0] START it3_periodic_avg_fwedu_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_fwedu_160m_seed0/train_386882_gpu0.log
+[386882/gpu0] DONE  it3_periodic_avg_fwedu_160m_seed0
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Sunday 15 November 2026 11:28:12 AM IST

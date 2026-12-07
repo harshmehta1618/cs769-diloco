@@ -1,0 +1,22 @@
+job=384819 host=cn29-a40.prajna.iitb.ac.in gpus=0 start=Sat Nov 14 13:01:57 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 384819 on cn29-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sun Nov 15 13:01:57 2026
+[384819/gpu0] START it3_snoo_h30_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h30_160m_seed0/train_384819_gpu0.log
+[384819/gpu0] DONE  it3_snoo_h30_160m_seed0
+[384819/gpu0] START it3_snoo_h30_410m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h30_410m_seed0/train_384819_gpu0.log
+[384819/gpu0] PAUSE it3_snoo_h30_410m_seed0 (checkpointed before time limit)
+1 claimable runs remain -> topping up pools
+388443
+ensure_pools: submit a40 -> rc=0
+388444
+ensure_pools: submit a40 -> rc=0
+388445
+ensure_pools: submit dgx -> rc=0
+388446
+ensure_pools: submit dgx -> rc=0
+388447
+ensure_pools: submit dgx -> rc=0
+388448
+ensure_pools: submit dgx -> rc=0
+end=Sun Nov 15 12:57:14 IST 2026

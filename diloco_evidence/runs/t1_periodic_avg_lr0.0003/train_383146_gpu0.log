@@ -1,0 +1,31 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m_tune.yaml --override run_name=t1_periodic_avg_lr0.0003 distribution.method=periodic_avg inner_optimizer.lr=0.0003 runtime.seed=0
+22:02:06 | INFO    | train | Run: t1_periodic_avg_lr0.0003  |  method: periodic_avg  |  M=4 H=100 outer=avg
+22:02:06 | INFO    | train | Token budget: 1,000,000,000
+22:02:07 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+22:02:07 | INFO    | train | Precision: bf16 (torch.autocast)
+22:02:10 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+22:03:05 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+22:14:55 | INFO    | t1_periodic_avg_lr0.0003 | step=10  tok=131,072,000  train_loss=5.6301  comm_bytes_total=4977592320
+22:26:29 | INFO    | t1_periodic_avg_lr0.0003 | step=20  tok=262,144,000  train_loss=4.9156  comm_bytes_total=9955184640
+22:33:33 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0003/checkpoints/step_00000026  (TokenCounter(340,787,200/1,000,000,000 tokens, 34.1%))
+22:38:07 | INFO    | t1_periodic_avg_lr0.0003 | step=30  tok=393,216,000  train_loss=4.5888  comm_bytes_total=14932776960
+22:49:57 | INFO    | t1_periodic_avg_lr0.0003 | step=40  tok=524,288,000  train_loss=4.4169  comm_bytes_total=19910369280
+23:01:32 | INFO    | t1_periodic_avg_lr0.0003 | step=50  tok=655,360,000  train_loss=4.3132  comm_bytes_total=24887961600
+23:03:49 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0003/checkpoints/step_00000052  (TokenCounter(681,574,400/1,000,000,000 tokens, 68.2%))
+23:13:08 | INFO    | t1_periodic_avg_lr0.0003 | step=60  tok=786,432,000  train_loss=4.2489  comm_bytes_total=29865553920
+23:25:04 | INFO    | t1_periodic_avg_lr0.0003 | step=70  tok=917,504,000  train_loss=4.2238  comm_bytes_total=34843146240
+23:32:56 | INFO    | t1_periodic_avg_lr0.0003 | Run summary saved -> runs/t1_periodic_avg_lr0.0003/run_summary.csv
+23:32:56 | INFO    | train | Session throughput: 186,019 tok/s  |  peak GPU mem: 25.3 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+23:32:57 | INFO    | train | ============================================================
+23:32:57 | INFO    | train | Training complete.
+23:32:57 | INFO    | train |   status: done
+23:32:57 | INFO    | train |   method: periodic_avg
+23:32:57 | INFO    | train |   M_workers: 4
+23:32:57 | INFO    | train |   H_inner_steps: 100
+23:32:57 | INFO    | train |   outer_opt_type: avg
+23:32:57 | INFO    | train |   total_tokens: 1002700800
+23:32:57 | INFO    | train |   comm_bytes: 38327460864
+23:32:57 | INFO    | train |   final_val_loss: 4.188721278134515
+23:32:57 | INFO    | train |   final_val_ppl: 65.93842012889844
+23:32:57 | INFO    | train |   final_val_tokens: 5013504
+23:32:57 | INFO    | train | ============================================================

@@ -1,0 +1,6 @@
+{"run": "m410_dl", "step": 1, "total_tokens": 1310720, "wall_time": 1794495603.6801906, "train_loss": 10.040853500366211, "comm_bytes_total": 1419292672}
+{"run": "m410_dl", "step": 2, "total_tokens": 2621440, "wall_time": 1794495628.7365484, "train_loss": 9.312906265258789, "comm_bytes_total": 2838585344}
+{"run": "m410_dl", "step": 3, "total_tokens": 3932160, "wall_time": 1794495654.0364902, "train_loss": 8.937950134277344, "comm_bytes_total": 4257878016}
+{"run": "m410_dl", "step": 4, "total_tokens": 5242880, "wall_time": 1794495679.3695745, "train_loss": 8.524293899536133, "comm_bytes_total": 5677170688}
+{"run": "m410_dl", "step": 5, "total_tokens": 6225920, "wall_time": 1794495698.3880582, "train_loss": 7.987672328948975, "comm_bytes_total": 7096463360}
+{"run": "m410_dl", "step": 5, "total_tokens": 6225920, "wall_time": 1794495702.3149347, "final_val_loss": 7.59371954202652, "final_val_ppl": 1985.6856359618796, "final_val_tokens": 524288}

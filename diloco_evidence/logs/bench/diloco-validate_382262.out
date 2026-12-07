@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/tests/test_resume.py", line 83, in <module>
+    main()
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/tests/test_resume.py", line 71, in main
+    assert run(cfg, f"{method}_split") == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+01:19:23 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+01:23:21 | INFO    | train | Session throughput: 17,198 tok/s  |  peak GPU mem: 3.4 GiB  |  TokenCounter(4,096,000/4,000,000 tokens, 102.4%)
+01:23:21 | INFO    | train |   final_val_loss: 6.777980670150446

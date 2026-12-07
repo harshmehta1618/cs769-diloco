@@ -1,0 +1,41 @@
+05:45:10 | INFO    | train | Run: e2_diloco_160m_seed1  |  method: diloco  |  M=4 H=100 outer=nesterov
+05:45:10 | INFO    | train | Token budget: 2,000,000,000
+05:45:11 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+05:45:11 | INFO    | train | Precision: bf16 (torch.autocast)
+05:45:14 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+05:46:20 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+05:57:40 | INFO    | e2_diloco_160m_seed1 | step=10  tok=131,072,000  train_loss=5.4891  comm_bytes_total=4977592320
+06:09:09 | INFO    | e2_diloco_160m_seed1 | step=20  tok=262,144,000  train_loss=4.7515  comm_bytes_total=9955184640
+06:15:55 | INFO    | trainer | Checkpoint saved -> runs/e2_diloco_160m_seed1/checkpoints/step_00000026  (TokenCounter(340,787,200/2,000,000,000 tokens, 17.0%))
+06:20:23 | INFO    | e2_diloco_160m_seed1 | step=30  tok=393,216,000  train_loss=4.4503  comm_bytes_total=14932776960
+06:31:51 | INFO    | e2_diloco_160m_seed1 | step=40  tok=524,288,000  train_loss=4.2955  comm_bytes_total=19910369280
+06:43:34 | INFO    | e2_diloco_160m_seed1 | step=50  tok=655,360,000  train_loss=4.3148  comm_bytes_total=24887961600
+06:46:58 | INFO    | trainer | Checkpoint saved -> runs/e2_diloco_160m_seed1/checkpoints/step_00000053  (TokenCounter(694,681,600/2,000,000,000 tokens, 34.7%))
+06:54:48 | INFO    | e2_diloco_160m_seed1 | step=60  tok=786,432,000  train_loss=4.6664  comm_bytes_total=29865553920
+07:06:16 | INFO    | e2_diloco_160m_seed1 | step=70  tok=917,504,000  train_loss=5.0306  comm_bytes_total=34843146240
+07:17:40 | INFO    | e2_diloco_160m_seed1 | step=80  tok=1,048,576,000  train_loss=6.6815  comm_bytes_total=39820738560
+07:17:43 | INFO    | trainer | Checkpoint saved -> runs/e2_diloco_160m_seed1/checkpoints/step_00000080  (TokenCounter(1,048,576,000/2,000,000,000 tokens, 52.4%))
+07:28:52 | INFO    | e2_diloco_160m_seed1 | step=90  tok=1,179,648,000  train_loss=6.1800  comm_bytes_total=44798330880
+07:40:19 | INFO    | e2_diloco_160m_seed1 | step=100  tok=1,310,720,000  train_loss=5.6845  comm_bytes_total=49775923200
+07:48:23 | INFO    | trainer | Checkpoint saved -> runs/e2_diloco_160m_seed1/checkpoints/step_00000107  (TokenCounter(1,402,470,400/2,000,000,000 tokens, 70.1%))
+07:51:43 | INFO    | e2_diloco_160m_seed1 | step=110  tok=1,441,792,000  train_loss=5.4717  comm_bytes_total=54753515520
+08:02:51 | INFO    | e2_diloco_160m_seed1 | step=120  tok=1,572,864,000  train_loss=5.5152  comm_bytes_total=59731107840
+08:14:17 | INFO    | e2_diloco_160m_seed1 | step=130  tok=1,703,936,000  train_loss=5.4385  comm_bytes_total=64708700160
+08:18:48 | INFO    | trainer | Checkpoint saved -> runs/e2_diloco_160m_seed1/checkpoints/step_00000134  (TokenCounter(1,756,364,800/2,000,000,000 tokens, 87.8%))
+08:25:57 | INFO    | e2_diloco_160m_seed1 | step=140  tok=1,835,008,000  train_loss=5.4561  comm_bytes_total=69686292480
+08:37:07 | INFO    | e2_diloco_160m_seed1 | step=150  tok=1,966,080,000  train_loss=5.4969  comm_bytes_total=74663884800
+08:40:42 | INFO    | e2_diloco_160m_seed1 | Run summary saved -> runs/e2_diloco_160m_seed1/run_summary.csv
+08:40:42 | INFO    | train | Session throughput: 191,385 tok/s  |  peak GPU mem: 25.7 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+08:40:43 | INFO    | train | ============================================================
+08:40:43 | INFO    | train | Training complete.
+08:40:43 | INFO    | train |   status: done
+08:40:43 | INFO    | train |   method: diloco
+08:40:43 | INFO    | train |   M_workers: 4
+08:40:43 | INFO    | train |   H_inner_steps: 100
+08:40:43 | INFO    | train |   outer_opt_type: nesterov
+08:40:43 | INFO    | train |   total_tokens: 2002124800
+08:40:43 | INFO    | train |   comm_bytes: 76157162496
+08:40:43 | INFO    | train |   final_val_loss: 5.489824909010744
+08:40:43 | INFO    | train |   final_val_ppl: 242.2147935171561
+08:40:43 | INFO    | train |   final_val_tokens: 5013504
+08:40:43 | INFO    | train | ============================================================

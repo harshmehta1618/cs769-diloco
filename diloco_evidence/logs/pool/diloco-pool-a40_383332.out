@@ -1,0 +1,29 @@
+job=383332 host=cn38-a40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 01:23:34 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 383332 on cn38-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 01:23:34 2026
+[383332/gpu0] START t1_diloco_lr0.00015 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t1_diloco_lr0.00015/train_383332_gpu0.log
+[383332/gpu0] DONE  t1_diloco_lr0.00015
+EXTEND stage 1 grid: t1_dp_adamw_lr0.0048
+383458
+ensure_pools: submit a40 -> rc=0
+383459
+ensure_pools: submit a40 -> rc=0
+383460
+ensure_pools: submit l40 -> rc=0
+383461
+ensure_pools: submit l40 -> rc=0
+383462
+ensure_pools: submit l40 -> rc=0
+383463
+ensure_pools: submit l40 -> rc=0
+383464
+ensure_pools: submit dgx -> rc=0
+383465
+ensure_pools: submit dgx -> rc=0
+383466
+ensure_pools: submit dgx -> rc=0
+383467
+ensure_pools: submit dgx -> rc=0
+1 claimable runs remain -> topping up pools
+end=Fri Nov 13 05:01:19 IST 2026

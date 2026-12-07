@@ -1,0 +1,16 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_60m_seed0 distribution.method=diloco runtime.seed=0 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=1 outer_optimizer.momentum=0.9
+06:25:34 | INFO    | train | Run: it3_diloco_60m_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+06:25:34 | INFO    | train | Token budget: 1,000,000,000
+06:25:35 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+06:25:35 | INFO    | train | Precision: bf16 (torch.autocast)
+06:25:36 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+06:26:42 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:32:42 | INFO    | it3_diloco_60m_seed0 | step=10  tok=131,072,000  train_loss=5.5241  comm_bytes_total=2059038720  outer_update_norm=84.8404  avg_pg_norm=23.8410  inner_gn_mean=0.5198  inner_gn_max=2.1509  inner_clip_frac=0.0300  outer_update_ratio=3.5586
+06:38:31 | INFO    | it3_diloco_60m_seed0 | step=20  tok=262,144,000  train_loss=4.9650  comm_bytes_total=4118077440  outer_update_norm=78.4771  avg_pg_norm=21.2322  inner_gn_mean=0.7311  inner_gn_max=4.0232  inner_clip_frac=0.0600  outer_update_ratio=3.6961
+06:38:40 | INFO    | it3_diloco_60m_seed0 | step=20  tok=262,144,000  val_loss=4.8920  val_ppl=133.2204  val_tokens=5013504  max_attn_logit=384.0842
+06:44:29 | INFO    | it3_diloco_60m_seed0 | step=30  tok=393,216,000  train_loss=4.6552  comm_bytes_total=6177116160  outer_update_norm=83.8562  avg_pg_norm=19.3233  inner_gn_mean=0.9723  inner_gn_max=6.2178  inner_clip_frac=0.1600  outer_update_ratio=4.3396
+06:48:42 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+06:48:42 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+06:49:13 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_60m_seed0/checkpoints/step_00000038  (TokenCounter(498,073,600/1,000,000,000 tokens, 49.8%))
+06:49:13 | INFO    | train | Session throughput: 368,720 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(498,073,600/1,000,000,000 tokens, 49.8%)
+06:49:13 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

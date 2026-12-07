@@ -1,0 +1,9 @@
+{"run": "e4_m8", "step": 1, "total_tokens": 1310720, "wall_time": 1794425883.2954292, "train_loss": 10.98565673828125, "comm_bytes_total": 496186368}
+{"run": "e4_m8", "step": 2, "total_tokens": 2621440, "wall_time": 1794425901.6598496, "train_loss": 10.98440170288086, "comm_bytes_total": 992372736}
+{"run": "e4_m8", "step": 2, "total_tokens": 2621440, "wall_time": 1794425904.732279, "val_loss": 10.90662851641255, "val_ppl": 54536.665527043246, "val_tokens": 507904}
+{"run": "e4_m8", "step": 3, "total_tokens": 3932160, "wall_time": 1794425923.112574, "train_loss": 10.951971054077148, "comm_bytes_total": 1488559104}
+{"run": "e4_m8", "step": 4, "total_tokens": 5242880, "wall_time": 1794425941.4914844, "train_loss": 10.897607803344727, "comm_bytes_total": 1984745472}
+{"run": "e4_m8", "step": 4, "total_tokens": 5242880, "wall_time": 1794425944.5224245, "val_loss": 10.875354889900454, "val_ppl": 52857.499873217566, "val_tokens": 507904}
+{"run": "e4_m8", "step": 5, "total_tokens": 6062080, "wall_time": 1794425956.1809905, "train_loss": 10.875984191894531, "comm_bytes_total": 2480931840}
+{"run": "e4_m8", "step": 5, "total_tokens": 6062080, "wall_time": 1794425959.215129, "val_loss": 10.877516469647807, "val_ppl": 52971.87914986748, "val_tokens": 507904}
+{"run": "e4_m8", "step": 5, "total_tokens": 6062080, "wall_time": 1794425962.2487347, "final_val_loss": 10.878001305364794, "final_val_ppl": 52997.568035816774, "final_val_tokens": 507904}

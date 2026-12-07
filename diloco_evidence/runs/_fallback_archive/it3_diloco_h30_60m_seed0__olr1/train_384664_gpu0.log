@@ -1,0 +1,14 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_h30_60m_seed0 distribution.method=diloco distribution.H_inner_steps=30 runtime.seed=0 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=1 outer_optimizer.momentum=0.9
+06:41:54 | INFO    | train | Run: it3_diloco_h30_60m_seed0  |  method: diloco  |  M=4 H=30 outer=nesterov
+06:41:54 | INFO    | train | Token budget: 1,000,000,000
+06:41:55 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+06:41:55 | INFO    | train | Precision: bf16 (torch.autocast)
+06:41:56 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+06:42:08 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:43:54 | INFO    | it3_diloco_h30_60m_seed0 | step=10  tok=39,321,600  train_loss=6.3587  comm_bytes_total=2059038720  outer_update_norm=59.6352  avg_pg_norm=16.6919  inner_gn_mean=0.5368  inner_gn_max=1.8018  inner_clip_frac=0.0833  outer_update_ratio=3.5727
+06:45:45 | INFO    | it3_diloco_h30_60m_seed0 | step=20  tok=78,643,200  train_loss=5.9573  comm_bytes_total=4118077440  outer_update_norm=60.5453  avg_pg_norm=16.5133  inner_gn_mean=0.4284  inner_gn_max=1.1485  inner_clip_frac=0.0250  outer_update_ratio=3.6665
+06:47:35 | INFO    | it3_diloco_h30_60m_seed0 | step=30  tok=117,964,800  train_loss=5.6877  comm_bytes_total=6177116160  outer_update_norm=62.1209  avg_pg_norm=16.0896  inner_gn_mean=0.5318  inner_gn_max=1.8458  inner_clip_frac=0.0333  outer_update_ratio=3.8609
+06:48:42 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+06:48:47 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_h30_60m_seed0/checkpoints/step_00000037  (TokenCounter(145,489,920/1,000,000,000 tokens, 14.5%))
+06:48:47 | INFO    | train | Session throughput: 364,953 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(145,489,920/1,000,000,000 tokens, 14.5%)
+06:48:47 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

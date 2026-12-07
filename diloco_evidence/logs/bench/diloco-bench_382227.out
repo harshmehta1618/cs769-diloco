@@ -1,0 +1,19 @@
+name, memory.total [MiB], driver_version
+NVIDIA L40S, 46068 MiB, 570.86.15
+[e2_dp] 00:58:30 | WARNING | trainer | torch.compile failed (BackendCompilerFailed: backend='inductor' raised:
+[e2_dp] RuntimeError: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at https://github.com/openai/triton
+[e2_dp]     torch._dynamo.config.suppress_errors = True
+[e2_dp] 01:00:38 | INFO    | train | Session throughput: 93,829 tok/s  |  peak GPU mem: 30.8 GiB  |  TokenCounter(12,058,624/12,000,000 tokens, 100.5%)
+[e2_diloco] 01:00:58 | WARNING | trainer | torch.compile failed (BackendCompilerFailed: backend='inductor' raised:
+[e2_diloco] RuntimeError: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at https://github.com/openai/triton
+[e2_diloco]     torch._dynamo.config.suppress_errors = True
+[e2_diloco] 01:03:07 | INFO    | train | Session throughput: 96,844 tok/s  |  peak GPU mem: 31.8 GiB  |  TokenCounter(12,451,840/12,000,000 tokens, 103.8%)
+[e3_diloco] 01:03:19 | WARNING | trainer | torch.compile failed (BackendCompilerFailed: backend='inductor' raised:
+[e3_diloco] RuntimeError: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at https://github.com/openai/triton
+[e3_diloco]     torch._dynamo.config.suppress_errors = True
+[e3_diloco] 01:04:28 | INFO    | train | Session throughput: 89,267 tok/s  |  peak GPU mem: 10.2 GiB  |  TokenCounter(6,144,000/6,000,000 tokens, 102.4%)
+[e4_m8] 01:04:56 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+[e4_m8] 01:06:02 | INFO    | train | Session throughput: 92,948 tok/s  |  peak GPU mem: 8.7 GiB  |  TokenCounter(6,062,080/6,000,000 tokens, 101.0%)
+[e1_diloco] 01:06:21 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+[e1_diloco] 01:07:12 | INFO    | train | Session throughput: 119,547 tok/s  |  peak GPU mem: 3.4 GiB  |  TokenCounter(6,144,000/6,000,000 tokens, 102.4%)
+[e2_dp_eager] 01:08:21 | INFO    | train | Session throughput: 96,833 tok/s  |  peak GPU mem: 30.8 GiB  |  TokenCounter(6,029,312/6,000,000 tokens, 100.5%)

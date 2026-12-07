@@ -1,0 +1,30 @@
+06:58:39 | INFO    | train | Run: e4_periodic_avg_m1_seed0  |  method: periodic_avg  |  M=1 H=100 outer=avg
+06:58:39 | INFO    | train | Token budget: 100,000,000
+06:58:40 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+06:58:40 | INFO    | train | Precision: bf16 (torch.autocast)
+06:58:42 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+06:59:18 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:01:50 | INFO    | e4_periodic_avg_m1_seed0 | step=20  tok=16,384,000  train_loss=5.9484  comm_bytes_total=9923727360
+07:01:58 | INFO    | e4_periodic_avg_m1_seed0 | step=20  tok=16,384,000  val_loss=5.9125  val_ppl=369.6271  val_tokens=2007040
+07:04:17 | INFO    | e4_periodic_avg_m1_seed0 | step=40  tok=32,768,000  train_loss=5.5597  comm_bytes_total=19847454720
+07:04:23 | INFO    | e4_periodic_avg_m1_seed0 | step=40  tok=32,768,000  val_loss=5.4935  val_ppl=243.1122  val_tokens=2007040
+07:06:46 | INFO    | e4_periodic_avg_m1_seed0 | step=60  tok=49,152,000  train_loss=5.2518  comm_bytes_total=29771182080
+07:09:09 | INFO    | e4_periodic_avg_m1_seed0 | step=80  tok=65,536,000  train_loss=5.0536  comm_bytes_total=39694909440
+07:11:32 | INFO    | e4_periodic_avg_m1_seed0 | step=100  tok=81,920,000  train_loss=4.9583  comm_bytes_total=49618636800
+07:13:58 | INFO    | e4_periodic_avg_m1_seed0 | step=120  tok=98,304,000  train_loss=4.9316  comm_bytes_total=59542364160
+07:14:05 | INFO    | e4_periodic_avg_m1_seed0 | step=120  tok=98,304,000  val_loss=4.9243  val_ppl=137.5972  val_tokens=2007040
+07:14:33 | INFO    | e4_periodic_avg_m1_seed0 | Run summary saved -> runs/e4_periodic_avg_m1_seed0/run_summary.csv
+07:14:33 | INFO    | train | Session throughput: 110,147 tok/s  |  peak GPU mem: 8.3 GiB  |  TokenCounter(100,761,600/100,000,000 tokens, 100.8%)
+07:14:34 | INFO    | train | ============================================================
+07:14:34 | INFO    | train | Training complete.
+07:14:34 | INFO    | train |   status: done
+07:14:34 | INFO    | train |   method: periodic_avg
+07:14:34 | INFO    | train |   M_workers: 1
+07:14:34 | INFO    | train |   H_inner_steps: 100
+07:14:34 | INFO    | train |   outer_opt_type: avg
+07:14:34 | INFO    | train |   total_tokens: 100761600
+07:14:34 | INFO    | train |   comm_bytes: 61030923264
+07:14:34 | INFO    | train |   final_val_loss: 4.921774823325021
+07:14:34 | INFO    | train |   final_val_ppl: 137.24598452662175
+07:14:34 | INFO    | train |   final_val_tokens: 2007040
+07:14:34 | INFO    | train | ============================================================

@@ -1,0 +1,6 @@
+job=388446 host=cn18-dgx gpus=0 start=Sunday 15 November 2026 01:00:00 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 388446 on cn18-dgx gpus=['0'] deadline=Mon Nov 16 13:00:00 2026
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Sunday 15 November 2026 01:00:01 PM IST

@@ -1,0 +1,8 @@
+job=388447 host=cn18-dgx gpus=0 start=Sunday 15 November 2026 01:00:30 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 388447 on cn18-dgx gpus=['0'] deadline=Mon Nov 16 13:00:30 2026
+[388447/gpu0] START s1_diloco_qkz_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s1_diloco_qkz_160m_seed0/train_388447_gpu0.log
+[388447/gpu0] DONE  s1_diloco_qkz_160m_seed0
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Sunday 15 November 2026 01:31:16 PM IST

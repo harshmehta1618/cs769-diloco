@@ -1,0 +1,6 @@
+job=388450 host=cn40-l40.prajna.iitb.ac.in gpus=0 start=Sun Nov 15 13:00:30 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 388450 on cn40-l40.prajna.iitb.ac.in gpus=['0'] deadline=Mon Nov 16 13:00:30 2026
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Sun Nov 15 13:00:35 IST 2026

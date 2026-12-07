@@ -1,0 +1,18 @@
+job=383847 host=cn19-dgx gpus=0 start=Friday 13 November 2026 01:18:46 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383847 on cn19-dgx gpus=['0'] deadline=Sat Nov 14 13:18:46 2026
+[383847/gpu0] START it3_snoo_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_160m_seed2/train_383847_gpu0.log
+[383847/gpu0] DONE  it3_snoo_160m_seed2
+[383847/gpu0] START it3_clone_periodic_avg_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed0/train_383847_gpu0.log
+[383847/gpu0] DONE  it3_clone_periodic_avg_160m_seed0
+[383847/gpu0] START it3_snoo_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_410m_seed2/train_383847_gpu0.log
+[383847/gpu0] DONE  it3_snoo_410m_seed2
+[383847/gpu0] START it3_sw_adamw_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed1/train_383847_gpu0.log
+[383847/gpu0] DONE  it3_sw_adamw_160m_seed1
+[383847/gpu0] START it3_diloco_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_160m_seed2/train_383847_gpu0.log
+[383847/gpu0] PAUSE it3_diloco_160m_seed2 (checkpointed before time limit)
+43 claimable runs remain -> topping up pools
+384663
+ensure_pools: submit dgx -> rc=0
+end=Saturday 14 November 2026 08:42:31 AM IST

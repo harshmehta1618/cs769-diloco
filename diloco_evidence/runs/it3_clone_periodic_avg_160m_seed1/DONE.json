@@ -1,0 +1,12 @@
+{
+  "status": "done",
+  "method": "clone_periodic_avg",
+  "M_workers": 4,
+  "H_inner_steps": 100,
+  "outer_opt_type": "avg",
+  "total_tokens": 2002124800,
+  "comm_bytes": 76157162496,
+  "final_val_loss": 3.950129053951089,
+  "final_val_ppl": 51.94206973163108,
+  "final_val_tokens": 5013504
+}

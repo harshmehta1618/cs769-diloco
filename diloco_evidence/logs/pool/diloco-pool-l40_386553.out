@@ -1,0 +1,12 @@
+job=386553 host=cn42-l40.prajna.iitb.ac.in gpus=0 start=Sun Nov 15 05:59:40 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 386553 on cn42-l40.prajna.iitb.ac.in gpus=['0'] deadline=Mon Nov 16 05:59:40 2026
+[386553/gpu0] START it3_snoo_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h300_60m_seed0/train_386553_gpu0.log
+[386553/gpu0] DONE  it3_snoo_h300_60m_seed0
+[386553/gpu0] START it3_diloco_60m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_60m_seed2/train_386553_gpu0.log
+[386553/gpu0] PAUSE it3_diloco_60m_seed2 (checkpointed before time limit)
+9 claimable runs remain -> topping up pools
+386889
+ensure_pools: submit l40 -> rc=0
+end=Sun Nov 15 07:39:38 IST 2026

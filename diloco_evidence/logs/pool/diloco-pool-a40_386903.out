@@ -1,0 +1,19 @@
+job=386903 host=cn23-a40.prajna.iitb.ac.in gpus=0 start=Sun Nov 15 07:42:51 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 386903 on cn23-a40.prajna.iitb.ac.in gpus=['0'] deadline=Mon Nov 16 07:42:51 2026
+2026-11-15 07:42:54 archived it3_diloco_h300_60m_seed0 -> runs/_fallback_archive/it3_diloco_h300_60m_seed0__lr0.0003
+[386903/gpu0] START it3_diloco_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_60m_seed0/train_386903_gpu0.log
+[386903/gpu0] DONE  it3_diloco_h300_60m_seed0
+[386903/gpu0] START s1_diloco_mom08_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s1_diloco_mom08_160m_seed0/train_386903_gpu0.log
+[386903/gpu0] DONE  s1_diloco_mom08_160m_seed0
+[386903/gpu0] START it3_snoo_60m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_60m_seed2/train_386903_gpu0.log
+[386903/gpu0] DONE  it3_snoo_60m_seed2
+[386903/gpu0] START s2_dp_adamw_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_160m_seed1/train_386903_gpu0.log
+[386903/gpu0] DONE  s2_dp_adamw_160m_seed1
+[386903/gpu0] START s2_periodic_avg_410m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_410m_seed1/train_386903_gpu0.log
+[386903/gpu0] PAUSE s2_periodic_avg_410m_seed1 (checkpointed before time limit)
+17 claimable runs remain -> topping up pools
+393579
+ensure_pools: submit a40 -> rc=0
+end=Mon Nov 16 07:34:54 IST 2026

@@ -1,0 +1,20 @@
+job=400105 host=cn43-l40.prajna.iitb.ac.in gpus=0 start=Tue Nov 17 07:21:53 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 400105 on cn43-l40.prajna.iitb.ac.in gpus=['0'] deadline=Wed Nov 18 07:21:53 2026
+[400105/gpu0] START task_grad_noise_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_grad_noise_final
+[400105/gpu0] START task_downstream_0_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_0_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_downstream_0_final
+[400105/gpu0] START task_downstream_1_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_1_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_downstream_1_final
+[400105/gpu0] START task_downstream_2_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_2_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_downstream_2_final
+[400105/gpu0] START task_downstream_3_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_3_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_downstream_3_final
+[400105/gpu0] START task_downstream_4_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_4_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_downstream_4_final
+[400105/gpu0] START task_report_final -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_report_final/task_400105_gpu0.log
+[400105/gpu0] DONE  task_report_final
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tue Nov 17 08:37:26 IST 2026

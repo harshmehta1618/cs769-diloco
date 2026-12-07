@@ -1,0 +1,25 @@
+01:23:29 | INFO    | train | Run: e1_pilot_snoo_seed0  |  method: snoo  |  M=1 H=100 outer=nesterov
+01:23:29 | INFO    | train | Token budget: 20,000,000
+01:23:31 | INFO    | train | Device: cuda (NVIDIA A40)
+01:23:31 | INFO    | train | Precision: bf16 (torch.autocast)
+01:23:32 | INFO    | train | Model: 60m | params=51,082,752 | n_layers=8 d_model=512 n_heads=8
+01:23:47 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+01:25:50 | INFO    | e1_pilot_snoo_seed0 | step=20  tok=8,192,000  train_loss=6.5293  comm_bytes_total=4086620160
+01:25:54 | INFO    | e1_pilot_snoo_seed0 | step=20  tok=8,192,000  val_loss=6.5900  val_ppl=727.7453  val_tokens=1003520
+01:27:54 | INFO    | e1_pilot_snoo_seed0 | step=40  tok=16,384,000  train_loss=6.4230  comm_bytes_total=8173240320
+01:27:58 | INFO    | e1_pilot_snoo_seed0 | step=40  tok=16,384,000  val_loss=6.4762  val_ppl=649.4938  val_tokens=1003520
+01:29:00 | INFO    | e1_pilot_snoo_seed0 | Run summary saved -> runs/e1_pilot_snoo_seed0/run_summary.csv
+01:29:00 | INFO    | train | Session throughput: 64,090 tok/s  |  peak GPU mem: 3.4 GiB  |  TokenCounter(20,070,400/20,000,000 tokens, 100.4%)
+01:29:00 | INFO    | train | ============================================================
+01:29:00 | INFO    | train | Training complete.
+01:29:00 | INFO    | train |   status: done
+01:29:00 | INFO    | train |   method: snoo
+01:29:00 | INFO    | train |   M_workers: 1
+01:29:00 | INFO    | train |   H_inner_steps: 100
+01:29:00 | INFO    | train |   outer_opt_type: nesterov
+01:29:00 | INFO    | train |   total_tokens: 20070400
+01:29:00 | INFO    | train |   comm_bytes: 10012219392
+01:29:00 | INFO    | train |   final_val_loss: 6.389009551612698
+01:29:00 | INFO    | train |   final_val_ppl: 595.2667066672142
+01:29:00 | INFO    | train |   final_val_tokens: 1003520
+01:29:00 | INFO    | train | ============================================================

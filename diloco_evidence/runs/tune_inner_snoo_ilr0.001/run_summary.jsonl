@@ -1,0 +1,4 @@
+{"run": "tune_inner_snoo_ilr0.001", "step": 1, "total_tokens": 819200, "wall_time": 1792189433.2281911, "train_loss": 10.92132568359375, "comm_bytes_total": 204331008}
+{"run": "tune_inner_snoo_ilr0.001", "step": 2, "total_tokens": 1638400, "wall_time": 1792189442.7793014, "train_loss": 10.904464721679688, "comm_bytes_total": 408662016}
+{"run": "tune_inner_snoo_ilr0.001", "step": 3, "total_tokens": 2048000, "wall_time": 1792189447.6320322, "train_loss": 10.8782958984375, "comm_bytes_total": 612993024}
+{"run": "tune_inner_snoo_ilr0.001", "step": 3, "total_tokens": 2048000, "wall_time": 1792189448.1027405, "final_val_loss": 10.883356323242188, "final_val_ppl": 53282.13220319041, "final_val_tokens": 102400}

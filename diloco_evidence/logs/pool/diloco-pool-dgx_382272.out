@@ -1,0 +1,10 @@
+job=382272 host=cn15-dgx gpus=0 start=Thursday 12 November 2026 02:46:32 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 382272 on cn15-dgx gpus=['0'] deadline=Fri Nov 13 02:46:32 2026
+[382272/gpu0] START e2_snoo_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e2_snoo_160m_seed2/train_382272_gpu0.log
+[382272/gpu0] DONE  e2_snoo_160m_seed2
+[382272/gpu0] START e2_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e2_diloco_160m_seed1/train_382272_gpu0.log
+[382272/gpu0] DONE  e2_diloco_160m_seed1
+pool exiting; 2 unfinished runs, 0 unclaimed
+end=Thursday 12 November 2026 08:41:04 AM IST

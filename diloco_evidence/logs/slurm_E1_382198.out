@@ -1,0 +1,3 @@
+HOST=cn35-a40.prajna.iitb.ac.in
+CUDA_VISIBLE_DEVICES=0
+Python 3.6.8

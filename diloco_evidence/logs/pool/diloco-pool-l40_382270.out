@@ -1,0 +1,18 @@
+job=382270 host=cn42-l40.prajna.iitb.ac.in gpus=0 start=Thu Nov 12 01:29:53 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 382270 on cn42-l40.prajna.iitb.ac.in gpus=['0'] deadline=Fri Nov 13 01:29:53 2026
+[382270/gpu0] START e2_sw_adamw_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e2_sw_adamw_160m_seed2/train_382270_gpu0.log
+[382270/gpu0] DONE  e2_sw_adamw_160m_seed2
+[382270/gpu0] START e3_diloco_h100_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e3_diloco_h100_seed0/train_382270_gpu0.log
+[382270/gpu0] DONE  e3_diloco_h100_seed0
+[382270/gpu0] START e3_diloco_h500_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e3_diloco_h500_seed0/train_382270_gpu0.log
+[382270/gpu0] DONE  e3_diloco_h500_seed0
+[382270/gpu0] START e4_diloco_m4_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e4_diloco_m4_seed0/train_382270_gpu0.log
+[382270/gpu0] DONE  e4_diloco_m4_seed0
+[382270/gpu0] START e3_periodic_avg_h500_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e3_periodic_avg_h500_seed0/train_382270_gpu0.log
+[382270/gpu0] DONE  e3_periodic_avg_h500_seed0
+[382270/gpu0] START e4_periodic_avg_m4_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e4_periodic_avg_m4_seed0/train_382270_gpu0.log
+[382270/gpu0] DONE  e4_periodic_avg_m4_seed0
+pool exiting; 8 unfinished runs, 0 unclaimed
+end=Thu Nov 12 07:20:15 IST 2026

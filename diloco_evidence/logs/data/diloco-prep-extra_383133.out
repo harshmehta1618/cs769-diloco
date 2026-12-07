@@ -1,0 +1,1 @@
+{'tokenizer': 'gpt2', 'dtype': 'uint16', 'train_tokens': 2100000000, 'val_tokens': 20000000, 'source': 'HuggingFaceFW/fineweb-edu sample/10BT', 'files': ['000_00000.parquet', '001_00000.parquet', '002_00000.parquet']}

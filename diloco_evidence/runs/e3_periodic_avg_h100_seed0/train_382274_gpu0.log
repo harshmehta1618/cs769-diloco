@@ -1,0 +1,23 @@
+06:44:06 | INFO    | train | Run: e3_periodic_avg_h100_seed0  |  method: periodic_avg  |  M=4 H=100 outer=avg
+06:44:06 | INFO    | train | Token budget: 100,000,000
+06:44:06 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+06:44:06 | INFO    | train | Precision: bf16 (torch.autocast)
+06:44:09 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+06:44:45 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:53:12 | INFO    | e3_periodic_avg_h100_seed0 | step=20  tok=65,536,000  train_loss=5.9305  comm_bytes_total=9923727360  pg_cosine_sim=0.4857  pg_norm_mean=25.3619  pg_norm_std=0.7853  worker_param_dist_mean=25.7474  worker_param_dist_max=26.6339  pg_ref_angle=nan
+06:53:18 | INFO    | e3_periodic_avg_h100_seed0 | step=20  tok=65,536,000  val_loss=5.8726  val_ppl=355.1667  val_tokens=2007040
+06:58:01 | INFO    | e3_periodic_avg_h100_seed0 | Run summary saved -> runs/e3_periodic_avg_h100_seed0/run_summary.csv
+06:58:01 | INFO    | train | Session throughput: 126,667 tok/s  |  peak GPU mem: 11.5 GiB  |  TokenCounter(100,761,600/100,000,000 tokens, 100.8%)
+06:58:02 | INFO    | train | ============================================================
+06:58:02 | INFO    | train | Training complete.
+06:58:02 | INFO    | train |   status: done
+06:58:02 | INFO    | train |   method: periodic_avg
+06:58:02 | INFO    | train |   M_workers: 4
+06:58:02 | INFO    | train |   H_inner_steps: 100
+06:58:02 | INFO    | train |   outer_opt_type: avg
+06:58:02 | INFO    | train |   total_tokens: 100761600
+06:58:02 | INFO    | train |   comm_bytes: 15381777408
+06:58:02 | INFO    | train |   final_val_loss: 5.7403566107458
+06:58:02 | INFO    | train |   final_val_ppl: 311.1753596745571
+06:58:02 | INFO    | train |   final_val_tokens: 2007040
+06:58:02 | INFO    | train | ============================================================

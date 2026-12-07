@@ -1,0 +1,14 @@
+job=382273 host=cn11-dgx gpus=0 start=Thursday 12 November 2026 03:20:48 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 382273 on cn11-dgx gpus=['0'] deadline=Fri Nov 13 03:20:48 2026
+[382273/gpu0] START e2_periodic_avg_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e2_periodic_avg_160m_seed0/train_382273_gpu0.log
+[382273/gpu0] DONE  e2_periodic_avg_160m_seed0
+[382273/gpu0] START e4_diloco_m1_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e4_diloco_m1_seed0/train_382273_gpu0.log
+[382273/gpu0] DONE  e4_diloco_m1_seed0
+[382273/gpu0] START e3_periodic_avg_h50_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e3_periodic_avg_h50_seed0/train_382273_gpu0.log
+[382273/gpu0] DONE  e3_periodic_avg_h50_seed0
+[382273/gpu0] START e4_periodic_avg_m2_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e4_periodic_avg_m2_seed0/train_382273_gpu0.log
+[382273/gpu0] DONE  e4_periodic_avg_m2_seed0
+pool exiting; 9 unfinished runs, 0 unclaimed
+end=Thursday 12 November 2026 07:19:39 AM IST

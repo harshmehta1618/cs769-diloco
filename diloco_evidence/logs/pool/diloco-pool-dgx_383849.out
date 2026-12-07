@@ -1,0 +1,14 @@
+job=383849 host=cn15-dgx gpus=0 start=Friday 13 November 2026 01:51:06 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383849 on cn15-dgx gpus=['0'] deadline=Sat Nov 14 13:51:06 2026
+[383849/gpu0] START it3_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_160m_seed1/train_383849_gpu0.log
+[383849/gpu0] DONE  it3_periodic_avg_160m_seed1
+[383849/gpu0] START it3_clone_periodic_avg_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_periodic_avg_160m_seed2/train_383849_gpu0.log
+[383849/gpu0] DONE  it3_clone_periodic_avg_160m_seed2
+[383849/gpu0] START it3_snoo_gb128_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed0/train_383849_gpu0.log
+[383849/gpu0] PAUSE it3_snoo_gb128_160m_seed0 (checkpointed before time limit)
+25 claimable runs remain -> topping up pools
+384377
+ensure_pools: submit dgx -> rc=0
+end=Friday 13 November 2026 11:31:28 PM IST

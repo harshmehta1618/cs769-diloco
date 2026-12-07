@@ -1,0 +1,26 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_fwedu_160m.yaml --override run_name=s2_periodic_avg_fwedu_160m_seed0 distribution.method=periodic_avg runtime.seed=0 inner_optimizer.lr=0.0006 model.qk_norm=true model.z_loss=0.0001 distribution.micro_batch_size=16
+07:23:51 | INFO    | train | Run: s2_periodic_avg_fwedu_160m_seed0  |  method: periodic_avg  |  M=4 H=100 outer=avg
+07:23:51 | INFO    | train | Token budget: 2,000,000,000
+07:23:52 | INFO    | train | Device: cuda (NVIDIA A40)
+07:23:52 | INFO    | train | Precision: bf16 (torch.autocast)
+07:23:55 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+07:25:23 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:25:25 | INFO    | trainer | RESUMED from runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000139  step=139  TokenCounter(1,821,900,800/2,000,000,000 tokens, 91.1%)
+07:28:35 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=140  tok=1,835,008,000  train_loss=3.6789  comm_bytes_total=69688012800  outer_update_norm=5.4959  avg_pg_norm=5.4959  inner_gn_mean=0.9211  inner_gn_max=1.2382  inner_clip_frac=0.0150  outer_update_ratio=1.0000
+07:57:26 | INFO    | trainer | Checkpoint saved -> runs/s2_periodic_avg_fwedu_160m_seed0/checkpoints/step_00000149  (TokenCounter(1,952,972,800/2,000,000,000 tokens, 97.6%))
+08:00:29 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | step=150  tok=1,966,080,000  train_loss=3.6725  comm_bytes_total=74665728000  outer_update_norm=5.4213  avg_pg_norm=5.4213  inner_gn_mean=0.9513  inner_gn_max=1.2988  inner_clip_frac=0.0875  outer_update_ratio=1.0000
+08:10:30 | INFO    | s2_periodic_avg_fwedu_160m_seed0 | Run summary saved -> runs/s2_periodic_avg_fwedu_160m_seed0/run_summary.csv
+08:10:30 | INFO    | train | Session throughput: 66,628 tok/s  |  peak GPU mem: 17.6 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+08:10:31 | INFO    | train | ============================================================
+08:10:31 | INFO    | train | Training complete.
+08:10:31 | INFO    | train |   status: done
+08:10:31 | INFO    | train |   method: periodic_avg
+08:10:31 | INFO    | train |   M_workers: 4
+08:10:31 | INFO    | train |   H_inner_steps: 100
+08:10:31 | INFO    | train |   outer_opt_type: avg
+08:10:31 | INFO    | train |   total_tokens: 2002124800
+08:10:31 | INFO    | train |   comm_bytes: 76159042560
+08:10:31 | INFO    | train |   final_val_loss: 3.690763342614267
+08:10:31 | INFO    | train |   final_val_ppl: 40.075426565325124
+08:10:31 | INFO    | train |   final_val_tokens: 5013504
+08:10:31 | INFO    | train | ============================================================

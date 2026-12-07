@@ -1,0 +1,3 @@
+{"run": "e1_pilot_60m", "step": 1, "total_tokens": 2048, "wall_time": 1792187245.9756992, "train_loss": 10.93896484375, "comm_bytes_total": 204068864}
+{"run": "e1_pilot_60m", "step": 1, "total_tokens": 2048, "wall_time": 1792187245.9815717, "val_loss": 10.946044921875, "val_ppl": 56729.23253647169, "val_tokens": 512}
+{"run": "e1_pilot_60m", "step": 1, "total_tokens": 2048, "wall_time": 1792187246.5543013, "final_val_loss": 10.94189453125, "final_val_ppl": 56494.27198789862, "final_val_tokens": 512}

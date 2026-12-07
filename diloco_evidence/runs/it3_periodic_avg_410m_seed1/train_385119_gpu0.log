@@ -1,0 +1,8 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_410m.yaml --override run_name=it3_periodic_avg_410m_seed1 distribution.method=periodic_avg runtime.seed=1 inner_optimizer.lr=0.0006
+19:21:31 | INFO    | train | Run: it3_periodic_avg_410m_seed1  |  method: periodic_avg  |  M=4 H=100 outer=avg
+19:21:31 | INFO    | train | Token budget: 2,000,000,000
+19:21:36 | WARNING | train | CUDA requested but not available — falling back to CPU.
+19:21:36 | INFO    | train | Precision: bf16 (torch.autocast)
+19:21:39 | INFO    | train | Model: 410m | params=354,823,168 | n_layers=24 d_model=1024 n_heads=16
+19:21:47 | INFO    | trainer | RESUMED from runs/it3_periodic_avg_410m_seed1/checkpoints/step_00000123  step=123  TokenCounter(1,612,185,600/2,000,000,000 tokens, 80.6%)
+04:36:43 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.

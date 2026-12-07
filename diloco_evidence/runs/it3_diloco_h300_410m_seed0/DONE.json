@@ -1,0 +1,12 @@
+{
+  "status": "done",
+  "method": "diloco",
+  "M_workers": 4,
+  "H_inner_steps": 300,
+  "outer_opt_type": "nesterov",
+  "total_tokens": 2005401600,
+  "comm_bytes": 72383926272,
+  "final_val_loss": 3.6349380094241472,
+  "final_val_ppl": 37.89950341227887,
+  "final_val_tokens": 5013504
+}

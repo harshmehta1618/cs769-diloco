@@ -1,0 +1,12 @@
+job=383842 host=cn24-a40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 13:09:16 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 383842 on cn24-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 13:09:16 2026
+[383842/gpu0] START it3_sw_adamw_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_sw_adamw_160m_seed0/train_383842_gpu0.log
+[383842/gpu0] DONE  it3_sw_adamw_160m_seed0
+[383842/gpu0] START it3_snoo_gb128_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed1/train_383842_gpu0.log
+[383842/gpu0] PAUSE it3_snoo_gb128_160m_seed1 (checkpointed before time limit)
+25 claimable runs remain -> topping up pools
+384378
+ensure_pools: submit a40 -> rc=0
+end=Fri Nov 13 23:32:01 IST 2026

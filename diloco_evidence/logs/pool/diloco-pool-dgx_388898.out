@@ -1,0 +1,14 @@
+job=388898 host=cn19-dgx gpus=0 start=Sunday 15 November 2026 06:14:20 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 388898 on cn19-dgx gpus=['0'] deadline=Mon Nov 16 06:14:20 2026
+[388898/gpu0] START s2_sw_adamw_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_sw_adamw_160m_seed0/train_388898_gpu0.log
+[388898/gpu0] DONE  s2_sw_adamw_160m_seed0
+[388898/gpu0] START s2_sw_adamw_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_sw_adamw_160m_seed2/train_388898_gpu0.log
+[388898/gpu0] DONE  s2_sw_adamw_160m_seed2
+[388898/gpu0] START s2_periodic_avg_410m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_410m_seed0/train_388898_gpu0.log
+[388898/gpu0] PAUSE s2_periodic_avg_410m_seed0 (checkpointed before time limit)
+17 claimable runs remain -> topping up pools
+393090
+ensure_pools: submit dgx -> rc=0
+end=Monday 16 November 2026 06:10:02 AM IST

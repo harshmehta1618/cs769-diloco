@@ -1,0 +1,8 @@
+job=398533 host=cn42-l40.prajna.iitb.ac.in gpus=0 start=Tue Nov 17 04:48:58 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 398533 on cn42-l40.prajna.iitb.ac.in gpus=['0'] deadline=Wed Nov 18 04:48:58 2026
+[398533/gpu0] START s2_diloco_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_h300_60m_seed0/train_398533_gpu0.log
+[398533/gpu0] DONE  s2_diloco_h300_60m_seed0
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tue Nov 17 06:00:09 IST 2026

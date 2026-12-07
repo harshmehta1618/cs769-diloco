@@ -1,0 +1,5 @@
+{"run": "m60_dp", "step": 10, "total_tokens": 1310720, "wall_time": 1794495880.353706, "train_loss": 10.173669815063477, "lr": 1.9660799999999996e-05, "grad_norm": 2.773071527481079}
+{"run": "m60_dp", "step": 20, "total_tokens": 2621440, "wall_time": 1794495885.211214, "train_loss": 9.846723556518555, "lr": 3.932159999999999e-05, "grad_norm": 1.9628418684005737}
+{"run": "m60_dp", "step": 30, "total_tokens": 3932160, "wall_time": 1794495890.0744145, "train_loss": 9.464086532592773, "lr": 5.898239999999999e-05, "grad_norm": 1.8553450107574463}
+{"run": "m60_dp", "step": 40, "total_tokens": 5242880, "wall_time": 1794495894.940945, "train_loss": 9.01356029510498, "lr": 7.864319999999999e-05, "grad_norm": 1.665348768234253}
+{"run": "m60_dp", "step": 46, "total_tokens": 6029312, "wall_time": 1794495898.9359841, "final_val_loss": 8.726159989833832, "final_val_ppl": 6162.020400426791, "final_val_tokens": 524288}

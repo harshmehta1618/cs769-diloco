@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DiLoCo Project Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        h1 {
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        h2 {
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 5px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 15px 0;
+            width: 100%;
+            font-size: 13px;
+        }
+        th {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        b {
+            font-weight: 600;
+        }
+        @media print {
+            body {
+                max-width: 100%;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1 style="font-size:28px; margin-top:20px; margin-bottom:10px;">Where Does the Free Lunch Come From? — Project Report</h1>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Generated 2026-11-17 08:39 from logged run summaries by <code style="background:#f0f0f0; padding:2px 4px; font-family:monospace;">analysis/make_report.py</code>. Values marked "pending" are not finished yet; rerun the script to refresh.</i></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">Summary</h2>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Question.</b> DiLoCo trains on M = 4 workers that synchronise only every H = 100 steps (about 100× less communication than data-parallel training). It bundles several ingredients: local steps, an outer Nesterov step, several workers, different data per worker, and a larger effective batch. This project asks <b>which ingredient is responsible for its quality</b>, by comparing seven methods that each differ from the next by one ingredient, with everything else held fixed (model, data, tokens, schedule, evaluation, tuning budget).</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Setup.</b> GPT-style decoder (160M parameters for the main comparison; 60M and 410M as scale checks), C4 English (GPT-2 tokenizer), 2B training tokens per run (1B at 60M), sequence length 1024, 32 sequences per worker step, M = 4, H = 100, 3 seeds per configuration, final validation loss on a fixed 5M-token held-out set. Methods: DP-AdamW (batch 4 × 32 every step), SW-AdamW (one worker, batch 32), SNOO (one worker + outer Nesterov step every H), PeriodicAvg (4 workers, plain averaging every H), DiLoCo (4 workers + outer Nesterov), and the two <i>Clone</i> controls where all workers see identical data.</p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">How the project evolved</h3>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Stage</th>
+<th style="padding:8px; text-align:left;">What we did</th>
+<th style="padding:8px; text-align:left;">What happened</th>
+<th style="padding:8px; text-align:left;">What we changed next</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Iteration 1</td>
+<td style="padding:8px; text-align:left;">Pipeline check on synthetic tokens</td>
+<td style="padding:8px; text-align:left;">Harness worked; numbers meaningless</td>
+<td style="padding:8px; text-align:left;">Moved to real C4 data</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Iteration 2</td>
+<td style="padding:8px; text-align:left;">Real C4, every method at inner LR 3e-4, DiLoCo&#39;s published outer setting (LR 0.7, momentum 0.9), untuned</td>
+<td style="padding:8px; text-align:left;">DP, SW, PeriodicAvg stable; SNOO and DiLoCo **diverged** after 0.6–1B tokens</td>
+<td style="padding:8px; text-align:left;">Tune every method fairly before comparing</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Iteration 3, **Recipe A**</td>
+<td style="padding:8px; text-align:left;">Per-method tuning at 1B tokens (inner LR grid with edge extension; 3×3 outer grid for SNOO/DiLoCo), then 2B-token final runs, standard GPT-2 model</td>
+<td style="padding:8px; text-align:left;">Tuned LRs diverged on the longer schedule; a predeclared fallback lowered LRs until runs were stable</td>
+<td style="padding:8px; text-align:left;">Diagnose the instability; add standard stabilisers</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Iteration 3, **Recipe B**</td>
+<td style="padding:8px; text-align:left;">Same comparison, QK-LayerNorm + z-loss in **every** method, each back at its originally tuned LR</td>
+<td style="padding:8px; text-align:left;">All runs stable, low seed variance</td>
+<td style="padding:8px; text-align:left;">— (final results)</td>
+</tr>
+</table>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">Recipe A — what we did and what went wrong</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Tuning chose inner LRs of DP 0.0024, SW 0.0012, SNOO 0.0006, PeriodicAvg 0.0006, DiLoCo 0.0003; outer settings SNOO 0.3/0.9 and DiLoCo 1.0/0.9 (after an edge re-check beyond the 3×3 grid). These were selected on 1B-token runs; the final runs are 2B tokens, so the cosine schedule keeps the LR near its peak twice as long. On that schedule several methods diverged:</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">- SW-AdamW (1 of 3 seeds) and SNOO (2 of 3) at their tuned LRs; DiLoCo at outer LR 1.0, then again at 0.7; Clone-DiLoCo twice.</p>
+<p style="margin:5px 0; line-height:1.6;">- A predeclared rule (a run diverges if its validation loss rises > 0.25 above its running minimum) then stepped the affected method down its own tuning grid and redid all its runs. Diverged runs were archived, not discarded.</p>
+<p style="margin:5px 0; line-height:1.6;">- End state: SW at 0.0006, SNOO / DiLoCo / Clone-DiLoCo at 0.00015, while DP (0.0024) and PeriodicAvg (0.0006) kept their tuned LRs.</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Recipe A, 160M</th>
+<th style="padding:8px; text-align:left;">DP-AdamW</th>
+<th style="padding:8px; text-align:left;">SW-AdamW</th>
+<th style="padding:8px; text-align:left;">SNOO</th>
+<th style="padding:8px; text-align:left;">PeriodicAvg</th>
+<th style="padding:8px; text-align:left;">DiLoCo</th>
+<th style="padding:8px; text-align:left;">Clone-DiLoCo</th>
+<th style="padding:8px; text-align:left;">Clone-PeriodicAvg</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">final val loss</td>
+<td style="padding:8px; text-align:left;">3.363 ± 0.002</td>
+<td style="padding:8px; text-align:left;">3.524 ± 0.043</td>
+<td style="padding:8px; text-align:left;">3.687 ± 0.006</td>
+<td style="padding:8px; text-align:left;">3.848 ± 0.001</td>
+<td style="padding:8px; text-align:left;">4.014 ± 0.136</td>
+<td style="padding:8px; text-align:left;">4.457 ± 0.080</td>
+<td style="padding:8px; text-align:left;">3.951 ± 0.003</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">inner LR used</td>
+<td style="padding:8px; text-align:left;">0.0024</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Taken at face value, Recipe A says DiLoCo is the <i>worst</i> multi-worker method apart from its clone, with a large seed spread (sd 0.136). But the methods were no longer at comparable distances from their tuned settings: the fallback had cut DiLoCo's and SNOO's LRs by 2–4×, so Recipe A mixes the effect of the method with the effect of an LR it was forced into. At 60M every DiLoCo seed diverged even after the fallback, and at 160M all H = 300 runs diverged.</p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">Diagnosis and the stabiliser probe</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">The failing runs did not spike; their loss crept up over ~30M tokens while the outer-momentum buffer grew, i.e. the outer step over-extrapolated. Contributing factors: a small per-worker batch (32 sequences, 16× smaller than the DiLoCo paper), a plain GPT-2 block with no QK-LayerNorm or z-loss (the two standard fixes for attention- and output-logit growth, Wortsman et al. 2023), and the 1B → 2B schedule change. We re-ran the diverged configurations (160M, seed 0, original LRs) with one stabiliser each:</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Configuration that diverged in Recipe A</th>
+<th style="padding:8px; text-align:left;">+ QK-norm + z-loss</th>
+<th style="padding:8px; text-align:left;">+ keep inner Adam state</th>
+<th style="padding:8px; text-align:left;">+ outer momentum 0.8</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO, inner 6e-4, outer 0.3/0.9</td>
+<td style="padding:8px; text-align:left;">3.650 (stable)</td>
+<td style="padding:8px; text-align:left;">5.945 (diverged)</td>
+<td style="padding:8px; text-align:left;">3.698 (stable)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo, inner 3e-4, outer 0.7/0.9</td>
+<td style="padding:8px; text-align:left;">3.737 (stable)</td>
+<td style="padding:8px; text-align:left;">6.772 (diverged)</td>
+<td style="padding:8px; text-align:left;">3.817 (stable)</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">QK-norm + z-loss is the only fix that works for both methods and needs no change to the method itself, so it became Recipe B.</p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">Recipe B — what we changed</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">- Added <b>QK-LayerNorm and z-loss (coefficient 1e-4) to every method</b>, so the model is the same for all seven.</p>
+<p style="margin:5px 0; line-height:1.6;">- Every method runs at the <b>inner LR tuning originally chose</b> for it (no fallback). Outer settings: SNOO 0.3/0.9; DiLoCo and Clone-DiLoCo 0.7/0.9 (the 3×3-grid choice; 1.0 sat on the grid edge next to an unstable trial and diverged in Recipe A).</p>
+<p style="margin:5px 0; line-height:1.6;">- Everything else identical to Recipe A: data, order, tokens, schedule, seeds, evaluation.</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">160M, 3 seeds</th>
+<th style="padding:8px; text-align:left;">DP-AdamW</th>
+<th style="padding:8px; text-align:left;">SW-AdamW</th>
+<th style="padding:8px; text-align:left;">SNOO</th>
+<th style="padding:8px; text-align:left;">PeriodicAvg</th>
+<th style="padding:8px; text-align:left;">DiLoCo</th>
+<th style="padding:8px; text-align:left;">Clone-DiLoCo</th>
+<th style="padding:8px; text-align:left;">Clone-PeriodicAvg</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Recipe A</td>
+<td style="padding:8px; text-align:left;">3.363</td>
+<td style="padding:8px; text-align:left;">3.524</td>
+<td style="padding:8px; text-align:left;">3.687</td>
+<td style="padding:8px; text-align:left;">3.848</td>
+<td style="padding:8px; text-align:left;">4.014</td>
+<td style="padding:8px; text-align:left;">4.457</td>
+<td style="padding:8px; text-align:left;">3.951</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">**Recipe B**</td>
+<td style="padding:8px; text-align:left;">**3.338** ± 0.007</td>
+<td style="padding:8px; text-align:left;">**3.484** ± 0.007</td>
+<td style="padding:8px; text-align:left;">**3.662** ± 0.010</td>
+<td style="padding:8px; text-align:left;">**3.878** ± 0.004</td>
+<td style="padding:8px; text-align:left;">**3.731** ± 0.007</td>
+<td style="padding:8px; text-align:left;">**3.929** ± 0.003</td>
+<td style="padding:8px; text-align:left;">**4.006** ± 0.003</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">change B − A</td>
+<td style="padding:8px; text-align:left;">-0.025</td>
+<td style="padding:8px; text-align:left;">-0.039</td>
+<td style="padding:8px; text-align:left;">-0.025</td>
+<td style="padding:8px; text-align:left;">+0.030</td>
+<td style="padding:8px; text-align:left;">-0.283</td>
+<td style="padding:8px; text-align:left;">-0.528</td>
+<td style="padding:8px; text-align:left;">+0.055</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">diverged seeds, A / B</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+<td style="padding:8px; text-align:left;">1 / 0</td>
+<td style="padding:8px; text-align:left;">3 / 0</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Across the 21 finished Recipe-B core runs, no seed diverged and the seed standard deviation is at most 0.010 (Recipe A DiLoCo: 0.136). DiLoCo gains the most (-0.283), confirming that much of its Recipe-A deficit came from the forced LR cut, not from the method.</p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">What gives the &quot;free lunch&quot; (Recipe B, 160M, paired over 3 seeds)</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">1. <b>Communication is the lunch; loss is not free.</b> DiLoCo and PeriodicAvg communicate about 100× fewer bytes than DP-AdamW (one exchange per 100 steps), but at the same token budget DiLoCo is +0.393 behind DP-AdamW, +0.246 behind SW-AdamW and +0.068 behind SNOO.</p>
+<p style="margin:5px 0; line-height:1.6;">2. <b>The outer Nesterov step only helps when there are several workers.</b> With one worker it hurts (SNOO − SW = +0.178); with four it helps (DiLoCo − PeriodicAvg = -0.148). The interaction (-0.325) is the largest effect in the factorial: the outer step's value lies in combining several trajectories.</p>
+<p style="margin:5px 0; line-height:1.6;">3. <b>Momentum is the part of the outer step that matters.</b> DiLoCo with outer momentum 0 reaches 4.008 (n=3), worse even than plain averaging (3.878).</p>
+<p style="margin:5px 0; line-height:1.6;">4. <b>Data diversity helps.</b> Giving workers different data improves DiLoCo by -0.198 and PeriodicAvg by -0.128 versus clones that see identical data.</p>
+<p style="margin:5px 0; line-height:1.6;">5. <b>Effective batch size explains part of the DP advantage.</b> SNOO with DP's global batch (4 × 32) reaches 3.493 (n=2) versus 3.662 at batch 32.</p>
+<p style="margin:5px 0; line-height:1.6;">6. <b>Scale (410M) keeps the same order.</b> DP 3.215, SNOO 3.504, DiLoCo 3.587, PeriodicAvg 3.723; DiLoCo's gap to DP is +0.372 at 410M versus +0.393 at 160M.</p>
+<p style="margin:5px 0; line-height:1.6;">7. <b>A second corpus (FineWeb-Edu, Recipe A, 1 seed) gives the same ranking:</b> DP-AdamW < SW-AdamW < SNOO < PeriodicAvg < DiLoCo.</p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">Caveats</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">- Learning rates were tuned without the stabilisers and at 1B tokens; we did not re-tune for Recipe B.</p>
+<p style="margin:5px 0; line-height:1.6;">- Per-worker batch is 32 sequences (DiLoCo paper: 512). Small batches make the outer step noisier and may be why DiLoCo trails single-worker baselines here; the published result is not contradicted at its own batch size.</p>
+<p style="margin:5px 0; line-height:1.6;">- Models up to 410M and a single 2B-token pass; 3 seeds give coarse bootstrap intervals.</p>
+<p style="margin:5px 0; line-height:1.6;">- Some variants (batch-matched SNOO, momentum 0, skew/shuffle, H sweep) have fewer seeds or are still running; cells marked <i>pending</i> fill in when the report is regenerated.</p>
+<p style="margin:5px 0; line-height:1.6;">- Recipe A's fallback rule was declared after the first divergences were seen, but before any DiLoCo-family final run.</p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">1. Iterations</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Iteration</th>
+<th style="padding:8px; text-align:left;">What ran</th>
+<th style="padding:8px; text-align:left;">Outcome</th>
+<th style="padding:8px; text-align:left;">Status</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">1 — harness &amp; tuning on synthetic tokens</td>
+<td style="padding:8px; text-align:left;">E0 harness, 16 outer + 12 inner LR tuning runs (60M)</td>
+<td style="padding:8px; text-align:left;">final val loss 10.909 ≈ ln(50257)=10.825: uniform random tokens carry no signal, so the tuning heat-map is uninformative</td>
+<td style="padding:8px; text-align:left;">superseded</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">2 — first real-data campaign (C4)</td>
+<td style="padding:8px; text-align:left;">E1 pilot (60M, 20M tok), E2 (5 methods × 3 seeds, 160M, 2B tok), H / M sweeps and Clone-DiLoCo at 100M tok; outer Nesterov at the untuned DiLoCo default (0.7, 0.9)</td>
+<td style="padding:8px; text-align:left;">DP 3.497, SW 3.488, PeriodicAvg 3.937 stable; SNOO 5.670 ± 1.737 and DiLoCo 6.186 ± 0.721 diverge mid-training (Fig. I2)</td>
+<td style="padding:8px; text-align:left;">kept as evidence of outer-HP sensitivity</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">3 — tuned campaign</td>
+<td style="padding:8px; text-align:left;">equal 3-point inner-LR grid for every method, 3×3 outer grid for SNOO/DiLoCo, frozen by a predeclared rule, then the full plan matrix</td>
+<td style="padding:8px; text-align:left;">see §3–§9</td>
+<td style="padding:8px; text-align:left;">tuning frozen</td>
+</tr>
+</table>
+<p></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Fig. I2 — Iteration 2 learning curves. DP-AdamW and PeriodicAvg improve monotonically; every Nesterov-outer run reaches its best loss early and then degrades; one SNOO seed survives.</i></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">1b. Plan coverage</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Plan item</th>
+<th style="padding:8px; text-align:left;">What was run</th>
+<th style="padding:8px; text-align:left;">Done / started</th>
+<th style="padding:8px; text-align:left;">Deviation from plan</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E0 harness parity, resume, throughput</td>
+<td style="padding:8px; text-align:left;">1/2/4-device gradient-sum parity; GPU resume test; tok/s &amp; MFU</td>
+<td style="padding:8px; text-align:left;">3 / 3</td>
+<td style="padding:8px; text-align:left;">workers simulated on one GPU (gradient sum ≡ all-reduce); no physical multi-GPU DDP</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E1 reproduce free lunch, H ∈ {30,100,300}, 3 seeds</td>
+<td style="padding:8px; text-align:left;">DP vs DiLoCo at 160M, H 30/100/300 × 3 seeds</td>
+<td style="padding:8px; text-align:left;">6 / 6</td>
+<td style="padding:8px; text-align:left;">—</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E2 attribution (DP, SW, SNOO, PeriodicAvg, DiLoCo) + μ=0 bridge</td>
+<td style="padding:8px; text-align:left;">+ Clone-DiLoCo, Clone-PeriodicAvg; 3 seeds</td>
+<td style="padding:8px; text-align:left;">44 / 44</td>
+<td style="padding:8px; text-align:left;">—</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E2b 410M confirmation</td>
+<td style="padding:8px; text-align:left;">DP, SNOO, PeriodicAvg, DiLoCo × 3 seeds</td>
+<td style="padding:8px; text-align:left;">16 / 16</td>
+<td style="padding:8px; text-align:left;">2B tokens instead of 6–10B (compute)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E3 worker diversity clone / IID / skew (+ shuffle)</td>
+<td style="padding:8px; text-align:left;">DiLoCo clone, IID, source-skew ×3 seeds, shuffle ×1; geometry + sync-gradient angle</td>
+<td style="padding:8px; text-align:left;">4 / 4</td>
+<td style="padding:8px; text-align:left;">skew = disjoint websites (C4 has no domain labels)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E4 global-batch matched + gradient-noise proxy</td>
+<td style="padding:8px; text-align:left;">SNOO at 128 seq/step × 3 seeds; grad-norm variance at snapshots</td>
+<td style="padding:8px; text-align:left;">3 / 3</td>
+<td style="padding:8px; text-align:left;">—</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E5 scale × H (60M/160M/410M)</td>
+<td style="padding:8px; text-align:left;">DP/SNOO/DiLoCo 3 seeds at H=100; SNOO/DiLoCo H 30/300 1 seed</td>
+<td style="padding:8px; text-align:left;">13 / 13</td>
+<td style="padding:8px; text-align:left;">60M at 1B tokens</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E6 communication Pareto + bandwidth replay</td>
+<td style="padding:8px; text-align:left;">logged payload bytes; analytic ring all-reduce replay at 1–100 Gbit/s</td>
+<td style="padding:8px; text-align:left;">3 / 3</td>
+<td style="padding:8px; text-align:left;">wall-clock is simulated</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E7 seeds, outer-HP heat-map, LR fairness, 2nd corpus</td>
+<td style="padding:8px; text-align:left;">3 seeds; 3×3 outer grid at 160M; equal 3-point inner-LR grid; FineWeb-Edu</td>
+<td style="padding:8px; text-align:left;">5 / 5</td>
+<td style="padding:8px; text-align:left;">heat-map at 160M only (plan: also medium)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">E8 1B (optional)</td>
+<td style="padding:8px; text-align:left;">not run</td>
+<td style="padding:8px; text-align:left;">0 / 0</td>
+<td style="padding:8px; text-align:left;">skipped: plan prioritises seeds at 100–410M over 1B</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Downstream HellaSwag / PIQA / ARC-Easy</td>
+<td style="padding:8px; text-align:left;">own zero-shot scorer (lm-eval formats), all final models</td>
+<td style="padding:8px; text-align:left;">73 / 73</td>
+<td style="padding:8px; text-align:left;">lm-eval not usable offline</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">2. Controls held constant (Table 1)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Control</th>
+<th style="padding:8px; text-align:left;">Value (all methods)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Model family</td>
+<td style="padding:8px; text-align:left;">GPT-2-style pre-LN decoder, tied embeddings, GELU MLP; 60M / 160M / 410M presets</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Tokenizer / corpus</td>
+<td style="padding:8px; text-align:left;">GPT-2 BPE; C4-en (2.15B-token pool, official validation split held out); FineWeb-Edu sample-10BT for the second-corpus replication</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Sequence length / local batch</td>
+<td style="padding:8px; text-align:left;">1024 tokens / 32 sequences per worker step</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Workers / sync interval</td>
+<td style="padding:8px; text-align:left;">M = 4, H = 100 (unless the factor under study)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Token budget</td>
+<td style="padding:8px; text-align:left;">2B (160M, 410M), 1B (60M and tuning); every method stops at the same token count</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Schedule</td>
+<td style="padding:8px; text-align:left;">linear warmup over 2% of the budget, cosine to 10% of peak, keyed on the global token counter</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Optimizer</td>
+<td style="padding:8px; text-align:left;">AdamW β=(0.9, 0.95), ε=1e-8, wd 0.1 on ≥2-D weights, clip 1.0, fused kernel; inner-optimizer state reset after each sync</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Precision</td>
+<td style="padding:8px; text-align:left;">bf16 autocast, fp32 master weights and outer state</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Data order</td>
+<td style="padding:8px; text-align:left;">seeded permutation shared by all methods with the same seed; worker w of M reads windows w::M (IID)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Evaluation</td>
+<td style="padding:8px; text-align:left;">fixed 5M-token held-out set, every 100M tokens; primary endpoint = loss at the final budget</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Tuning budget</td>
+<td style="padding:8px; text-align:left;">3 inner-LR trials per method family; SNOO/DiLoCo additionally a 3×3 outer grid (9)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Global batch (Protocol A)</td>
+<td style="padding:8px; text-align:left;">DP-AdamW 128 seq/step = M×32; SW-AdamW and SNOO 32; PeriodicAvg/DiLoCo 4×32 averaged</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Global batch (Protocol B)</td>
+<td style="padding:8px; text-align:left;">SNOO with 4-step accumulation = 128 seq/step (matches DP)</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">3. Hyper-parameter tuning (iteration 3, 160M, 1B tokens, seed 0)</h2>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Selection rule (declared before tuning): lowest final validation loss among <i>stable</i> trials (final ≤ best-seen + 0.02); otherwise lowest final.</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Grid-edge rule (declared before freezing): if a method's best LR is on the edge of its grid, the grid is extended one factor-2 step outward (at most twice) and the rule re-applied.</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">0.00015</th>
+<th style="padding:8px; text-align:left;">0.0003</th>
+<th style="padding:8px; text-align:left;">0.0006</th>
+<th style="padding:8px; text-align:left;">0.0012</th>
+<th style="padding:8px; text-align:left;">0.0024</th>
+<th style="padding:8px; text-align:left;">0.0048</th>
+<th style="padding:8px; text-align:left;">selected inner LR</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">3.696</td>
+<td style="padding:8px; text-align:left;">3.581</td>
+<td style="padding:8px; text-align:left;">3.499</td>
+<td style="padding:8px; text-align:left;">3.473</td>
+<td style="padding:8px; text-align:left;">3.818 (unstable)</td>
+<td style="padding:8px; text-align:left;">**0.0024**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">3.641</td>
+<td style="padding:8px; text-align:left;">3.601</td>
+<td style="padding:8px; text-align:left;">3.595</td>
+<td style="padding:8px; text-align:left;">3.760</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">**0.0012**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">3.850</td>
+<td style="padding:8px; text-align:left;">3.801</td>
+<td style="padding:8px; text-align:left;">3.850</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">**0.0006**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">4.189</td>
+<td style="padding:8px; text-align:left;">4.169</td>
+<td style="padding:8px; text-align:left;">4.219</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">**0.0006**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.229</td>
+<td style="padding:8px; text-align:left;">4.101</td>
+<td style="padding:8px; text-align:left;">4.224</td>
+<td style="padding:8px; text-align:left;">4.348</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">**0.0003**</td>
+</tr>
+</table>
+<p></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>SNOO: selected outer LR 0.3, momentum 0.9 (final 3.772).</i></p>
+<p></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>DiLoCo: selected outer LR 1, momentum 0.9 (final 4.004).</i></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Edge re-check (added after the 3×3 grid froze, before any dependent final run started): the 3×3 choice 0.7/0.9 was on the upper outer-LR edge, so t2<i>diloco</i>olr0.85<i>mom0.9, t2</i>diloco<i>olr1</i>mom0.9 were run and the same selection rule re-applied over all trials — the choice changed.</i></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>SNOO's selection (outer LR 0.3, lower edge) was not re-checked: its final runs had already started; its stable grid points span only ≈0.06 in final loss, so the sensitivity is small (limitation).</i></p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">3b. Stability fallback (declared after the first final runs, before any DiLoCo-family final run)</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">The inner LRs above were tuned on 1B-token runs (seed 0). On the 2B-token final schedule the LR stays near its peak for longer, and some single-worker runs diverged. Rule, applied identically to every method: a final run <i>diverged</i> if its val loss ever exceeded its running minimum by > 0.25 nats; if any canonical seed of a (method, size) cell diverged, that cell drops to the next-lower LR of the method's own tuning grid and <b>all</b> its runs at that size are redone. For DiLoCo and Clone-DiLoCo (outer LR 1.0 selected at the edge of the extended grid, next to an unstable 0.85 trial) the first step is instead a return to the 3×3-grid choice, outer LR 0.7, with the inner LR unchanged. A cell that reaches the bottom of its grid has the grid extended one factor-2 step downward (the stage-1 edge rule; applied to SNOO@160M). Superseded runs are kept (robustness finding below).</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Cell</th>
+<th style="padding:8px; text-align:left;">LR change</th>
+<th style="padding:8px; text-align:left;">triggered by</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW @ 160m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0012 → **0.0006**</td>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed1</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO @ 160m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0006 → **0.0003**</td>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed0, it3_snoo_160m_seed2</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO @ 160m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0003 → **0.00015**</td>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed2</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo @ 160m</td>
+<td style="padding:8px; text-align:left;">outer LR 1 → **0.7**</td>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed2</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo @ 160m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0003 → **0.00015**</td>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed0, it3_diloco_160m_seed2</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo @ 160m</td>
+<td style="padding:8px; text-align:left;">outer LR 1 → **0.7**</td>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo @ 160m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0003 → **0.00015**</td>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO @ 60m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0006 → **0.0003**</td>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO @ 60m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0003 → **0.00015**</td>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0, it3_snoo_60m_seed1, it3_snoo_60m_seed2</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo @ 60m</td>
+<td style="padding:8px; text-align:left;">outer LR 1 → **0.7**</td>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo @ 60m</td>
+<td style="padding:8px; text-align:left;">inner LR 0.0003 → **0.00015**</td>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed1</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Superseded runs (original tuned LR) — divergence at the 1B-tuned LR is itself a result: the stability margin of each method under a longer schedule.</i></p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Run (LR)</th>
+<th style="padding:8px; text-align:left;">final val loss</th>
+<th style="padding:8px; text-align:left;">min val loss</th>
+<th style="padding:8px; text-align:left;">diverged</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.616</td>
+<td style="padding:8px; text-align:left;">4.366</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0__olr1)</td>
+<td style="padding:8px; text-align:left;">5.381</td>
+<td style="padding:8px; text-align:left;">4.973</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed1__olr1)</td>
+<td style="padding:8px; text-align:left;">5.869</td>
+<td style="padding:8px; text-align:left;">5.869</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed2__olr1)</td>
+<td style="padding:8px; text-align:left;">5.847</td>
+<td style="padding:8px; text-align:left;">5.847</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.489</td>
+<td style="padding:8px; text-align:left;">4.079</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed0__olr1)</td>
+<td style="padding:8px; text-align:left;">3.991</td>
+<td style="padding:8px; text-align:left;">3.991</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed1 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.022</td>
+<td style="padding:8px; text-align:left;">4.022</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed1__olr1)</td>
+<td style="padding:8px; text-align:left;">4.223</td>
+<td style="padding:8px; text-align:left;">4.223</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed2 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.688</td>
+<td style="padding:8px; text-align:left;">4.086</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed2__olr1)</td>
+<td style="padding:8px; text-align:left;">4.866</td>
+<td style="padding:8px; text-align:left;">4.336</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.247</td>
+<td style="padding:8px; text-align:left;">4.247</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed0__olr1)</td>
+<td style="padding:8px; text-align:left;">5.512</td>
+<td style="padding:8px; text-align:left;">4.602</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed1 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">5.077</td>
+<td style="padding:8px; text-align:left;">4.330</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed1__olr1)</td>
+<td style="padding:8px; text-align:left;">5.061</td>
+<td style="padding:8px; text-align:left;">5.061</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed2 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.581</td>
+<td style="padding:8px; text-align:left;">4.581</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed2__olr1)</td>
+<td style="padding:8px; text-align:left;">5.069</td>
+<td style="padding:8px; text-align:left;">5.069</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">6.230</td>
+<td style="padding:8px; text-align:left;">6.230</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">5.075</td>
+<td style="padding:8px; text-align:left;">5.075</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_60m_seed0__olr1)</td>
+<td style="padding:8px; text-align:left;">5.737</td>
+<td style="padding:8px; text-align:left;">5.737</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.184</td>
+<td style="padding:8px; text-align:left;">4.184</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed1 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.285</td>
+<td style="padding:8px; text-align:left;">4.285</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">3.677</td>
+<td style="padding:8px; text-align:left;">3.677</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed0 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">5.468</td>
+<td style="padding:8px; text-align:left;">4.301</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed1 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">3.666</td>
+<td style="padding:8px; text-align:left;">3.666</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed1 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">3.901</td>
+<td style="padding:8px; text-align:left;">3.877</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed2 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">5.616</td>
+<td style="padding:8px; text-align:left;">4.307</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed2 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">5.165</td>
+<td style="padding:8px; text-align:left;">4.298</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">6.220</td>
+<td style="padding:8px; text-align:left;">4.489</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">5.010</td>
+<td style="padding:8px; text-align:left;">4.467</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed1 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">6.613</td>
+<td style="padding:8px; text-align:left;">4.390</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed2 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">5.967</td>
+<td style="padding:8px; text-align:left;">4.278</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">3.644</td>
+<td style="padding:8px; text-align:left;">3.644</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed0 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">4.151</td>
+<td style="padding:8px; text-align:left;">3.893</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed1 (lr 0.0006)</td>
+<td style="padding:8px; text-align:left;">4.229</td>
+<td style="padding:8px; text-align:left;">4.229</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">6.513</td>
+<td style="padding:8px; text-align:left;">4.264</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_60m_seed0 (lr 0.0003)</td>
+<td style="padding:8px; text-align:left;">4.255</td>
+<td style="padding:8px; text-align:left;">4.248</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed0 (lr 0.0012)</td>
+<td style="padding:8px; text-align:left;">3.516</td>
+<td style="padding:8px; text-align:left;">3.516</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed1 (lr 0.0012)</td>
+<td style="padding:8px; text-align:left;">5.824</td>
+<td style="padding:8px; text-align:left;">3.921</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed2 (lr 0.0012)</td>
+<td style="padding:8px; text-align:left;">3.621</td>
+<td style="padding:8px; text-align:left;">3.612</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+</table>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">3c. Stability appendix: does a standard stabiliser rescue the diverged configurations?</h3>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">The originally tuned configurations that diverged at 2B tokens (160M, seed 0) were re-run unchanged except for <b>one</b> stabiliser each. The 'baseline' rows are the archived diverged runs (same seed, same data order, no stabiliser). This is a side experiment: it does not feed the main comparison.</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">Configuration</th>
+<th style="padding:8px; text-align:left;">Variant</th>
+<th style="padding:8px; text-align:left;">Final val loss</th>
+<th style="padding:8px; text-align:left;">Best val loss</th>
+<th style="padding:8px; text-align:left;">Diverged (&gt;0.25 above running min)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">inner LR 6e-4, outer 0.3 / 0.9</td>
+<td style="padding:8px; text-align:left;">baseline (no stabiliser; archived, may be partial)</td>
+<td style="padding:8px; text-align:left;">5.468</td>
+<td style="padding:8px; text-align:left;">4.301</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">inner LR 6e-4, outer 0.3 / 0.9</td>
+<td style="padding:8px; text-align:left;">QK-norm + z-loss 1e-4</td>
+<td style="padding:8px; text-align:left;">3.650</td>
+<td style="padding:8px; text-align:left;">3.650</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">inner LR 6e-4, outer 0.3 / 0.9</td>
+<td style="padding:8px; text-align:left;">inner Adam state kept across syncs</td>
+<td style="padding:8px; text-align:left;">5.945</td>
+<td style="padding:8px; text-align:left;">4.113</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">inner LR 6e-4, outer 0.3 / 0.9</td>
+<td style="padding:8px; text-align:left;">outer momentum 0.8</td>
+<td style="padding:8px; text-align:left;">3.698</td>
+<td style="padding:8px; text-align:left;">3.698</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">inner LR 3e-4, outer 0.7 / 0.9</td>
+<td style="padding:8px; text-align:left;">baseline (no stabiliser; archived, may be partial)</td>
+<td style="padding:8px; text-align:left;">4.489</td>
+<td style="padding:8px; text-align:left;">4.079</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">inner LR 3e-4, outer 0.7 / 0.9</td>
+<td style="padding:8px; text-align:left;">QK-norm + z-loss 1e-4</td>
+<td style="padding:8px; text-align:left;">3.737</td>
+<td style="padding:8px; text-align:left;">3.737</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">inner LR 3e-4, outer 0.7 / 0.9</td>
+<td style="padding:8px; text-align:left;">inner Adam state kept across syncs</td>
+<td style="padding:8px; text-align:left;">6.772</td>
+<td style="padding:8px; text-align:left;">4.020</td>
+<td style="padding:8px; text-align:left;">yes</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">inner LR 3e-4, outer 0.7 / 0.9</td>
+<td style="padding:8px; text-align:left;">outer momentum 0.8</td>
+<td style="padding:8px; text-align:left;">3.817</td>
+<td style="padding:8px; text-align:left;">3.817</td>
+<td style="padding:8px; text-align:left;">no</td>
+</tr>
+</table>
+<p></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">4. Main causal decomposition — E2 (160M, 2B tokens, 3 seeds) — Recipe A (standard GPT-2 recipe; LRs after the predeclared stability fallback)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">Final val loss (mean ± sd)</th>
+<th style="padding:8px; text-align:left;">Δ vs DP (paired mean)</th>
+<th style="padding:8px; text-align:left;">95% CI</th>
+<th style="padding:8px; text-align:left;">comm. bytes</th>
+<th style="padding:8px; text-align:left;">bytes / token</th>
+<th style="padding:8px; text-align:left;">diverged seeds</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">3.3632 ± 0.0022 (n=3)</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">7.61e+12</td>
+<td style="padding:8px; text-align:left;">3803.9</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">3.5238 ± 0.0432 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.1606</td>
+<td style="padding:8px; text-align:left;">[0.1294, 0.2076]</td>
+<td style="padding:8px; text-align:left;">0</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.6872 ± 0.0057 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.3240</td>
+<td style="padding:8px; text-align:left;">[0.3179, 0.3282]</td>
+<td style="padding:8px; text-align:left;">0</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">3.8485 ± 0.0008 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.4853</td>
+<td style="padding:8px; text-align:left;">[0.4835, 0.4887]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.0140 ± 0.1362 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.6508</td>
+<td style="padding:8px; text-align:left;">[0.5331, 0.7981]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">1</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.4568 ± 0.0804 (n=3)</td>
+<td style="padding:8px; text-align:left;">1.0937</td>
+<td style="padding:8px; text-align:left;">[1.0215, 1.1782]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">3</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">3.9506 ± 0.0034 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.5875</td>
+<td style="padding:8px; text-align:left;">[0.5826, 0.5903]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Communication = payload bytes logged at every synchronisation (fp32 parameters, per worker); DP-AdamW = one all-reduce of the same payload per optimizer step; SW-AdamW and SNOO need none.</i></p>
+<p></p>
+<p></p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">4.1 Factorial attribution (2 × 2: outer Nesterov × multi-worker), per-seed paired</h3>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Effect</th>
+<th style="padding:8px; text-align:left;">Definition</th>
+<th style="padding:8px; text-align:left;">Mean</th>
+<th style="padding:8px; text-align:left;">95% CI</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(A) outer Nesterov</td>
+<td style="padding:8px; text-align:left;">½[(SNOO−SW) + (DiLoCo−PeriodicAvg)]</td>
+<td style="padding:8px; text-align:left;">0.1644</td>
+<td style="padding:8px; text-align:left;">[0.1206, 0.2436]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(B) multi-worker trajectories</td>
+<td style="padding:8px; text-align:left;">½[(PeriodicAvg−SW) + (DiLoCo−SNOO)]</td>
+<td style="padding:8px; text-align:left;">0.3257</td>
+<td style="padding:8px; text-align:left;">[0.2832, 0.4096]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(C) interaction</td>
+<td style="padding:8px; text-align:left;">(DiLoCo−PeriodicAvg) − (SNOO−SW)</td>
+<td style="padding:8px; text-align:left;">0.0020</td>
+<td style="padding:8px; text-align:left;">[-0.1523, 0.1413]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Data diversity under DiLoCo</td>
+<td style="padding:8px; text-align:left;">DiLoCo − Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">-0.4429</td>
+<td style="padding:8px; text-align:left;">[-0.4884, -0.3801]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Data diversity under PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">PeriodicAvg − Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">-0.1021</td>
+<td style="padding:8px; text-align:left;">[-0.1065, -0.0991]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO recovery fraction</td>
+<td style="padding:8px; text-align:left;">(DP−SNOO)/(DP−DiLoCo); only if</td>
+<td style="padding:8px; text-align:left;">DP−DiLoCo</td>
+<td style="padding:8px; text-align:left;">&gt;1e-3</td>
+<td style="padding:8px; text-align:left;">0.5128</td>
+<td style="padding:8px; text-align:left;">[0.3983, 0.6117]</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Negative loss deltas mean the factor <i>helps</i>. With 3 seeds the bootstrap CI is coarse; differences whose CI spans 0 should not be described as effects (plan §8).</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Bridge (DiLoCo with outer momentum 0, tuned outer LR):</b> 4.2221 ± 0.0033 — between PeriodicAvg (3.8485) and DiLoCo (4.0140) isolates momentum from the outer step size.</p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">4R. Recipe B — the same comparison with QK-LayerNorm + z-loss (1e-4) in every method, each at its originally tuned inner LR</h2>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Recipe A's fallback left the methods at unequal distances from their tuned LRs (SNOO/DiLoCo/Clone-DiLoCo at 1.5e-4 vs. DP-AdamW 2.4e-3, PeriodicAvg 6e-4). Recipe B adds the two standard stabilisers to <b>all</b> methods so each can run at the LR tuning chose for it. Outer settings: SNOO 0.3/0.9, DiLoCo 0.7/0.9 (3×3-grid choice). No fallback is applied in Recipe B; divergences are reported. LRs were tuned without the stabilisers (caveat).</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">inner LR (A)</th>
+<th style="padding:8px; text-align:left;">Recipe A loss (mean ± sd)</th>
+<th style="padding:8px; text-align:left;">inner LR (B)</th>
+<th style="padding:8px; text-align:left;">Recipe B loss (mean ± sd)</th>
+<th style="padding:8px; text-align:left;">B − A</th>
+<th style="padding:8px; text-align:left;">diverged seeds (B)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">0.0024</td>
+<td style="padding:8px; text-align:left;">3.3632 ± 0.0022 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0024</td>
+<td style="padding:8px; text-align:left;">3.3379 ± 0.0071 (n=3)</td>
+<td style="padding:8px; text-align:left;">-0.0252</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">3.5238 ± 0.0432 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0012</td>
+<td style="padding:8px; text-align:left;">3.4844 ± 0.0070 (n=3)</td>
+<td style="padding:8px; text-align:left;">-0.0394</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">3.6872 ± 0.0057 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">3.6622 ± 0.0099 (n=3)</td>
+<td style="padding:8px; text-align:left;">-0.0250</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">3.8485 ± 0.0008 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">3.8782 ± 0.0035 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0297</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">4.0140 ± 0.1362 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0003</td>
+<td style="padding:8px; text-align:left;">3.7307 ± 0.0067 (n=3)</td>
+<td style="padding:8px; text-align:left;">-0.2833</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">0.00015</td>
+<td style="padding:8px; text-align:left;">4.4568 ± 0.0804 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0003</td>
+<td style="padding:8px; text-align:left;">3.9290 ± 0.0028 (n=3)</td>
+<td style="padding:8px; text-align:left;">-0.5279</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">3.9506 ± 0.0034 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0006</td>
+<td style="padding:8px; text-align:left;">4.0057 ± 0.0030 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.0551</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+</table>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">4R.1 Recipe B — full table, attribution and factorial decomposition</h3>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">Final val loss (mean ± sd)</th>
+<th style="padding:8px; text-align:left;">Δ vs DP (paired mean)</th>
+<th style="padding:8px; text-align:left;">95% CI</th>
+<th style="padding:8px; text-align:left;">comm. bytes</th>
+<th style="padding:8px; text-align:left;">bytes / token</th>
+<th style="padding:8px; text-align:left;">diverged seeds</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">3.3379 ± 0.0071 (n=3)</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">7.61e+12</td>
+<td style="padding:8px; text-align:left;">3804.0</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">3.4844 ± 0.0070 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.1465</td>
+<td style="padding:8px; text-align:left;">[0.1409, 0.1541]</td>
+<td style="padding:8px; text-align:left;">0</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.6622 ± 0.0099 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.3243</td>
+<td style="padding:8px; text-align:left;">[0.3155, 0.3328]</td>
+<td style="padding:8px; text-align:left;">0</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">3.8782 ± 0.0035 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.5402</td>
+<td style="padding:8px; text-align:left;">[0.5339, 0.5448]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">3.7307 ± 0.0067 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.3927</td>
+<td style="padding:8px; text-align:left;">[0.3779, 0.4014]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">3.9290 ± 0.0028 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.5911</td>
+<td style="padding:8px; text-align:left;">[0.5847, 0.5985]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">4.0057 ± 0.0030 (n=3)</td>
+<td style="padding:8px; text-align:left;">0.6678</td>
+<td style="padding:8px; text-align:left;">[0.6577, 0.6733]</td>
+<td style="padding:8px; text-align:left;">7.62e+10</td>
+<td style="padding:8px; text-align:left;">38.1</td>
+<td style="padding:8px; text-align:left;">0</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Communication = payload bytes logged at every synchronisation (fp32 parameters, per worker); DP-AdamW = one all-reduce of the same payload per optimizer step; SW-AdamW and SNOO need none.</i></p>
+<p></p>
+<p></p>
+<p></p>
+<h3 style="font-size:16px; margin-top:12px; margin-bottom:6px;">4.1 Factorial attribution (2 × 2: outer Nesterov × multi-worker), per-seed paired</h3>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Effect</th>
+<th style="padding:8px; text-align:left;">Definition</th>
+<th style="padding:8px; text-align:left;">Mean</th>
+<th style="padding:8px; text-align:left;">95% CI</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(A) outer Nesterov</td>
+<td style="padding:8px; text-align:left;">½[(SNOO−SW) + (DiLoCo−PeriodicAvg)]</td>
+<td style="padding:8px; text-align:left;">0.0152</td>
+<td style="padding:8px; text-align:left;">[0.0121, 0.0178]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(B) multi-worker trajectories</td>
+<td style="padding:8px; text-align:left;">½[(PeriodicAvg−SW) + (DiLoCo−SNOO)]</td>
+<td style="padding:8px; text-align:left;">0.2311</td>
+<td style="padding:8px; text-align:left;">[0.2214, 0.2449]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">(C) interaction</td>
+<td style="padding:8px; text-align:left;">(DiLoCo−PeriodicAvg) − (SNOO−SW)</td>
+<td style="padding:8px; text-align:left;">-0.3253</td>
+<td style="padding:8px; text-align:left;">[-0.3361, -0.3180]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Data diversity under DiLoCo</td>
+<td style="padding:8px; text-align:left;">DiLoCo − Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">-0.1983</td>
+<td style="padding:8px; text-align:left;">[-0.2068, -0.1886]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Data diversity under PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">PeriodicAvg − Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">-0.1275</td>
+<td style="padding:8px; text-align:left;">[-0.1303, -0.1238]</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO recovery fraction</td>
+<td style="padding:8px; text-align:left;">(DP−SNOO)/(DP−DiLoCo); only if</td>
+<td style="padding:8px; text-align:left;">DP−DiLoCo</td>
+<td style="padding:8px; text-align:left;">&gt;1e-3</td>
+<td style="padding:8px; text-align:left;">0.8264</td>
+<td style="padding:8px; text-align:left;">[0.7859, 0.8590]</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Negative loss deltas mean the factor <i>helps</i>. With 3 seeds the bootstrap CI is coarse; differences whose CI spans 0 should not be described as effects (plan §8).</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Bridge (DiLoCo with outer momentum 0, tuned outer LR):</b> 4.0076 ± 0.0014 — between PeriodicAvg (3.8782) and DiLoCo (3.7307) isolates momentum from the outer step size.</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Recipe B variants:</i> SNOO @ global batch 128: 3.4926 ± 0.0039; DiLoCo source-skew: 3.7301 ± 0.0023; DiLoCo shuffle: 3.7273; DiLoCo H=300: 3.7411.</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">410M, Recipe B</th>
+<th style="padding:8px; text-align:left;">Final val loss (mean ± sd)</th>
+<th style="padding:8px; text-align:left;">Recipe A (410M)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">3.2150 ± 0.0111 (n=3)</td>
+<td style="padding:8px; text-align:left;">3.2041 ± 0.0057 (n=3)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.5039 ± 0.0029 (n=3)</td>
+<td style="padding:8px; text-align:left;">3.4975 ± 0.0061 (n=3)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">3.7225 ± 0.0058 (n=3)</td>
+<td style="padding:8px; text-align:left;">3.7288 ± 0.0149 (n=3)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">3.5866 ± 0.0056 (n=3)</td>
+<td style="padding:8px; text-align:left;">3.5469 ± 0.0031 (n=3)</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">5. Worker diversity — E3 (DiLoCo, 160M, 2B)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Data partition</th>
+<th style="padding:8px; text-align:left;">Seeds</th>
+<th style="padding:8px; text-align:left;">Final val loss</th>
+<th style="padding:8px; text-align:left;">Note</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone (identical stream)</td>
+<td style="padding:8px; text-align:left;">3</td>
+<td style="padding:8px; text-align:left;">4.4568 ± 0.0804</td>
+<td style="padding:8px; text-align:left;">no data diversity</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">IID disjoint shards</td>
+<td style="padding:8px; text-align:left;">3</td>
+<td style="padding:8px; text-align:left;">4.0140 ± 0.1362</td>
+<td style="padding:8px; text-align:left;">default</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Shuffle (independent full-corpus shuffles)</td>
+<td style="padding:8px; text-align:left;">1</td>
+<td style="padding:8px; text-align:left;">3.8392 ± 0.0000</td>
+<td style="padding:8px; text-align:left;">plan&#39;s Shuffle-Control</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Source-skewed (disjoint websites)</td>
+<td style="padding:8px; text-align:left;">3</td>
+<td style="padding:8px; text-align:left;">3.9397 ± 0.1093</td>
+<td style="padding:8px; text-align:left;">non-IID; see skew_meta.json</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Skew shards (md5(hostname) mod 4, same documents as the IID pool): w0: 534M tok, 484,263 hosts, H=11.75 nats; w1: 534M tok, 484,515 hosts, H=11.75 nats; w2: 534M tok, 484,844 hosts, H=11.78 nats; w3: 534M tok, 483,888 hosts, H=11.64 nats</p>
+<p></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">6. Batch / gradient-noise control — E4</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Comparison</th>
+<th style="padding:8px; text-align:left;">Protocol A (token-matched)</th>
+<th style="padding:8px; text-align:left;">Protocol B (global batch 128)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW (128/step)</td>
+<td style="padding:8px; text-align:left;">3.3632</td>
+<td style="padding:8px; text-align:left;">3.3632</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.6872 (32/step)</td>
+<td style="padding:8px; text-align:left;">3.7091 (128/step)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW (32/step)</td>
+<td style="padding:8px; text-align:left;">3.5238</td>
+<td style="padding:8px; text-align:left;">—</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo / PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">4.0140 / 3.8485 (4×32 averaged)</td>
+<td style="padding:8px; text-align:left;">same</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Gradient-noise proxy (variance of per-microbatch gradient norms on a fixed held-out probe, seed 0):</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">0.5B</th>
+<th style="padding:8px; text-align:left;">1.0B</th>
+<th style="padding:8px; text-align:left;">1.5B</th>
+<th style="padding:8px; text-align:left;">2.0B</th>
+<th style="padding:8px; text-align:left;">2.0B</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">6.46e-05</td>
+<td style="padding:8px; text-align:left;">8.64e-05</td>
+<td style="padding:8px; text-align:left;">6.13e-05</td>
+<td style="padding:8px; text-align:left;">8.17e-05</td>
+<td style="padding:8px; text-align:left;">8.11e-05</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">0.000353</td>
+<td style="padding:8px; text-align:left;">0.000654</td>
+<td style="padding:8px; text-align:left;">0.000503</td>
+<td style="padding:8px; text-align:left;">0.00127</td>
+<td style="padding:8px; text-align:left;">0.00128</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">0.000613</td>
+<td style="padding:8px; text-align:left;">0.00993</td>
+<td style="padding:8px; text-align:left;">0.022</td>
+<td style="padding:8px; text-align:left;">0.0105</td>
+<td style="padding:8px; text-align:left;">0.0106</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.000427</td>
+<td style="padding:8px; text-align:left;">0.000201</td>
+<td style="padding:8px; text-align:left;">0.000214</td>
+<td style="padding:8px; text-align:left;">0.000981</td>
+<td style="padding:8px; text-align:left;">0.000979</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">0.0017</td>
+<td style="padding:8px; text-align:left;">1.65</td>
+<td style="padding:8px; text-align:left;">322</td>
+<td style="padding:8px; text-align:left;">855</td>
+<td style="padding:8px; text-align:left;">821</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">0.00501</td>
+<td style="padding:8px; text-align:left;">0.0436</td>
+<td style="padding:8px; text-align:left;">140</td>
+<td style="padding:8px; text-align:left;">7.47e+04</td>
+<td style="padding:8px; text-align:left;">7.54e+04</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.00166</td>
+<td style="padding:8px; text-align:left;">0.000558</td>
+<td style="padding:8px; text-align:left;">0.000571</td>
+<td style="padding:8px; text-align:left;">0.000974</td>
+<td style="padding:8px; text-align:left;">0.000979</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">snoo_gb128</td>
+<td style="padding:8px; text-align:left;">0.000209</td>
+<td style="padding:8px; text-align:left;">0.000306</td>
+<td style="padding:8px; text-align:left;">0.000962</td>
+<td style="padding:8px; text-align:left;">0.00142</td>
+<td style="padding:8px; text-align:left;">0.00142</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">7. Scale × H — E1/E5</h2>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Cells show final val loss (mean ± sd over seeds) and, in brackets, the number of seeds whose val loss rose > 0.25 above its running minimum (diverged). Recipe A LRs are the post-fallback ones; Recipe B = QK-norm + z-loss at the originally tuned LRs.</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Recipe A</b></p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Scale</th>
+<th style="padding:8px; text-align:left;">DP-AdamW</th>
+<th style="padding:8px; text-align:left;">SNOO</th>
+<th style="padding:8px; text-align:left;">PeriodicAvg</th>
+<th style="padding:8px; text-align:left;">DiLoCo</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">3.6535 ± 0.003 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">4.0916 ± 0.032 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">4.8706 ± 0.271 (n=3, div 3)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">3.3632 ± 0.002 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.6872 ± 0.006 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.8485 ± 0.001 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">4.0140 ± 0.136 (n=3, div 1)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">3.2041 ± 0.006 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.4975 ± 0.006 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.7288 ± 0.015 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.5469 ± 0.003 (n=3, div 0)</td>
+</tr>
+</table>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Scale</th>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">H=30</th>
+<th style="padding:8px; text-align:left;">H=100</th>
+<th style="padding:8px; text-align:left;">H=300</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">4.3280</td>
+<td style="padding:8px; text-align:left;">4.0948</td>
+<td style="padding:8px; text-align:left;">4.0408</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.6388</td>
+<td style="padding:8px; text-align:left;">4.9956 (div)</td>
+<td style="padding:8px; text-align:left;">5.1214 (div)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.9649</td>
+<td style="padding:8px; text-align:left;">3.6817</td>
+<td style="padding:8px; text-align:left;">6.5643 (div)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">3.9272</td>
+<td style="padding:8px; text-align:left;">4.1620</td>
+<td style="padding:8px; text-align:left;">5.4168 (div)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.7838</td>
+<td style="padding:8px; text-align:left;">3.4993</td>
+<td style="padding:8px; text-align:left;">3.4017</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">3.6646</td>
+<td style="padding:8px; text-align:left;">3.5504</td>
+<td style="padding:8px; text-align:left;">3.6349</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">160M DiLoCo with 3 seeds (Recipe A): H=30 3.9829 ± 0.0964, H=100 4.0140, H=300 4.8367 ± 0.5034 (all three H=300 seeds diverged).</p>
+<p></p>
+<p></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><b>Recipe B</b></p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Scale</th>
+<th style="padding:8px; text-align:left;">DP-AdamW</th>
+<th style="padding:8px; text-align:left;">SNOO</th>
+<th style="padding:8px; text-align:left;">PeriodicAvg</th>
+<th style="padding:8px; text-align:left;">DiLoCo</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">3.6278 ± 0.003 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.9424 ± 0.006 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">—</td>
+<td style="padding:8px; text-align:left;">4.2225 ± 0.007 (n=3, div 0)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">3.3379 ± 0.007 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.6622 ± 0.010 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.8782 ± 0.004 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.7307 ± 0.007 (n=3, div 0)</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">3.2150 ± 0.011 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.5039 ± 0.003 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.7225 ± 0.006 (n=3, div 0)</td>
+<td style="padding:8px; text-align:left;">3.5866 ± 0.006 (n=3, div 0)</td>
+</tr>
+</table>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Scale</th>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">H=30</th>
+<th style="padding:8px; text-align:left;">H=100</th>
+<th style="padding:8px; text-align:left;">H=300</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">4.1722</td>
+<td style="padding:8px; text-align:left;">3.9482</td>
+<td style="padding:8px; text-align:left;">3.8741</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.3104</td>
+<td style="padding:8px; text-align:left;">4.2193</td>
+<td style="padding:8px; text-align:left;">4.1818</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">not run</td>
+<td style="padding:8px; text-align:left;">3.6512</td>
+<td style="padding:8px; text-align:left;">not run</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">160m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">not run</td>
+<td style="padding:8px; text-align:left;">3.7372</td>
+<td style="padding:8px; text-align:left;">3.7411</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">not run</td>
+<td style="padding:8px; text-align:left;">3.5023</td>
+<td style="padding:8px; text-align:left;">not run</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">not run</td>
+<td style="padding:8px; text-align:left;">3.5923</td>
+<td style="padding:8px; text-align:left;">not run</td>
+</tr>
+</table>
+<p></p>
+<p></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">8. Communication–quality frontier — E6</h2>
+<p></p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Simulated wall-clock for 2B tokens on <b>4 workers</b>, measured per-GPU compute throughput, ring all-reduce time 2(M−1)/M × payload / bandwidth, no compute/communication overlap (<i>simulation, not measured</i>):</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">compute (h)</th>
+<th style="padding:8px; text-align:left;">1 Gbit/s</th>
+<th style="padding:8px; text-align:left;">10 Gbit/s</th>
+<th style="padding:8px; text-align:left;">25 Gbit/s</th>
+<th style="padding:8px; text-align:left;">100 Gbit/s</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">1.1</td>
+<td style="padding:8px; text-align:left;">26.4</td>
+<td style="padding:8px; text-align:left;">3.6</td>
+<td style="padding:8px; text-align:left;">2.1</td>
+<td style="padding:8px; text-align:left;">1.3</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">1.0</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">1.1</td>
+<td style="padding:8px; text-align:left;">1.4</td>
+<td style="padding:8px; text-align:left;">1.2</td>
+<td style="padding:8px; text-align:left;">1.1</td>
+<td style="padding:8px; text-align:left;">1.1</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-DiLoCo</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">1.0</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">Clone-PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">1.0</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+<td style="padding:8px; text-align:left;">0.8</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">9. Robustness — second corpus (FineWeb-Edu, 160M, 2B, seed 0)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Method</th>
+<th style="padding:8px; text-align:left;">C4 (seed 0)</th>
+<th style="padding:8px; text-align:left;">FineWeb-Edu</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DP-AdamW</td>
+<td style="padding:8px; text-align:left;">3.3639</td>
+<td style="padding:8px; text-align:left;">3.2068</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SW-AdamW</td>
+<td style="padding:8px; text-align:left;">3.5087</td>
+<td style="padding:8px; text-align:left;">3.3468</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">SNOO</td>
+<td style="padding:8px; text-align:left;">3.6817</td>
+<td style="padding:8px; text-align:left;">3.5418</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">PeriodicAvg</td>
+<td style="padding:8px; text-align:left;">3.8477</td>
+<td style="padding:8px; text-align:left;">3.6987</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">DiLoCo</td>
+<td style="padding:8px; text-align:left;">4.1620</td>
+<td style="padding:8px; text-align:left;">3.7883</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">10. Downstream zero-shot (Table 4)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Run</th>
+<th style="padding:8px; text-align:left;">HellaSwag acc_norm</th>
+<th style="padding:8px; text-align:left;">PIQA acc_norm</th>
+<th style="padding:8px; text-align:left;">ARC-Easy acc_norm</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.263</td>
+<td style="padding:8px; text-align:left;">0.567</td>
+<td style="padding:8px; text-align:left;">0.294</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.263</td>
+<td style="padding:8px; text-align:left;">0.551</td>
+<td style="padding:8px; text-align:left;">0.295</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+<td style="padding:8px; text-align:left;">0.554</td>
+<td style="padding:8px; text-align:left;">0.299</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.268</td>
+<td style="padding:8px; text-align:left;">0.596</td>
+<td style="padding:8px; text-align:left;">0.316</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.267</td>
+<td style="padding:8px; text-align:left;">0.597</td>
+<td style="padding:8px; text-align:left;">0.316</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+<td style="padding:8px; text-align:left;">0.583</td>
+<td style="padding:8px; text-align:left;">0.322</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+<td style="padding:8px; text-align:left;">0.563</td>
+<td style="padding:8px; text-align:left;">0.298</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.270</td>
+<td style="padding:8px; text-align:left;">0.582</td>
+<td style="padding:8px; text-align:left;">0.319</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.267</td>
+<td style="padding:8px; text-align:left;">0.587</td>
+<td style="padding:8px; text-align:left;">0.330</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.289</td>
+<td style="padding:8px; text-align:left;">0.614</td>
+<td style="padding:8px; text-align:left;">0.334</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed1</td>
+<td style="padding:8px; text-align:left;">0.292</td>
+<td style="padding:8px; text-align:left;">0.615</td>
+<td style="padding:8px; text-align:left;">0.343</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed2</td>
+<td style="padding:8px; text-align:left;">0.288</td>
+<td style="padding:8px; text-align:left;">0.620</td>
+<td style="padding:8px; text-align:left;">0.335</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.260</td>
+<td style="padding:8px; text-align:left;">0.547</td>
+<td style="padding:8px; text-align:left;">0.290</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed1</td>
+<td style="padding:8px; text-align:left;">0.259</td>
+<td style="padding:8px; text-align:left;">0.539</td>
+<td style="padding:8px; text-align:left;">0.304</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed2</td>
+<td style="padding:8px; text-align:left;">0.262</td>
+<td style="padding:8px; text-align:left;">0.529</td>
+<td style="padding:8px; text-align:left;">0.298</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+<td style="padding:8px; text-align:left;">0.573</td>
+<td style="padding:8px; text-align:left;">0.370</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.255</td>
+<td style="padding:8px; text-align:left;">0.518</td>
+<td style="padding:8px; text-align:left;">0.279</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.271</td>
+<td style="padding:8px; text-align:left;">0.578</td>
+<td style="padding:8px; text-align:left;">0.316</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.262</td>
+<td style="padding:8px; text-align:left;">0.572</td>
+<td style="padding:8px; text-align:left;">0.301</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.280</td>
+<td style="padding:8px; text-align:left;">0.603</td>
+<td style="padding:8px; text-align:left;">0.335</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.259</td>
+<td style="padding:8px; text-align:left;">0.531</td>
+<td style="padding:8px; text-align:left;">0.297</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.272</td>
+<td style="padding:8px; text-align:left;">0.590</td>
+<td style="padding:8px; text-align:left;">0.315</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.270</td>
+<td style="padding:8px; text-align:left;">0.585</td>
+<td style="padding:8px; text-align:left;">0.315</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.268</td>
+<td style="padding:8px; text-align:left;">0.577</td>
+<td style="padding:8px; text-align:left;">0.308</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.284</td>
+<td style="padding:8px; text-align:left;">0.601</td>
+<td style="padding:8px; text-align:left;">0.312</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.257</td>
+<td style="padding:8px; text-align:left;">0.550</td>
+<td style="padding:8px; text-align:left;">0.289</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.260</td>
+<td style="padding:8px; text-align:left;">0.575</td>
+<td style="padding:8px; text-align:left;">0.299</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.262</td>
+<td style="padding:8px; text-align:left;">0.567</td>
+<td style="padding:8px; text-align:left;">0.300</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.262</td>
+<td style="padding:8px; text-align:left;">0.569</td>
+<td style="padding:8px; text-align:left;">0.302</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_shuffle_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.275</td>
+<td style="padding:8px; text-align:left;">0.594</td>
+<td style="padding:8px; text-align:left;">0.322</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.269</td>
+<td style="padding:8px; text-align:left;">0.583</td>
+<td style="padding:8px; text-align:left;">0.320</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.271</td>
+<td style="padding:8px; text-align:left;">0.601</td>
+<td style="padding:8px; text-align:left;">0.324</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.269</td>
+<td style="padding:8px; text-align:left;">0.590</td>
+<td style="padding:8px; text-align:left;">0.320</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.297</td>
+<td style="padding:8px; text-align:left;">0.633</td>
+<td style="padding:8px; text-align:left;">0.370</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.303</td>
+<td style="padding:8px; text-align:left;">0.631</td>
+<td style="padding:8px; text-align:left;">0.370</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.300</td>
+<td style="padding:8px; text-align:left;">0.633</td>
+<td style="padding:8px; text-align:left;">0.378</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.324</td>
+<td style="padding:8px; text-align:left;">0.647</td>
+<td style="padding:8px; text-align:left;">0.382</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed1</td>
+<td style="padding:8px; text-align:left;">0.332</td>
+<td style="padding:8px; text-align:left;">0.655</td>
+<td style="padding:8px; text-align:left;">0.385</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed2</td>
+<td style="padding:8px; text-align:left;">0.330</td>
+<td style="padding:8px; text-align:left;">0.653</td>
+<td style="padding:8px; text-align:left;">0.383</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.278</td>
+<td style="padding:8px; text-align:left;">0.598</td>
+<td style="padding:8px; text-align:left;">0.359</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed1</td>
+<td style="padding:8px; text-align:left;">0.274</td>
+<td style="padding:8px; text-align:left;">0.600</td>
+<td style="padding:8px; text-align:left;">0.354</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed2</td>
+<td style="padding:8px; text-align:left;">0.281</td>
+<td style="padding:8px; text-align:left;">0.607</td>
+<td style="padding:8px; text-align:left;">0.354</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.308</td>
+<td style="padding:8px; text-align:left;">0.617</td>
+<td style="padding:8px; text-align:left;">0.457</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.272</td>
+<td style="padding:8px; text-align:left;">0.593</td>
+<td style="padding:8px; text-align:left;">0.331</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.273</td>
+<td style="padding:8px; text-align:left;">0.600</td>
+<td style="padding:8px; text-align:left;">0.336</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.270</td>
+<td style="padding:8px; text-align:left;">0.606</td>
+<td style="padding:8px; text-align:left;">0.335</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.273</td>
+<td style="padding:8px; text-align:left;">0.597</td>
+<td style="padding:8px; text-align:left;">0.333</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed1</td>
+<td style="padding:8px; text-align:left;">0.276</td>
+<td style="padding:8px; text-align:left;">0.601</td>
+<td style="padding:8px; text-align:left;">0.324</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed2</td>
+<td style="padding:8px; text-align:left;">0.280</td>
+<td style="padding:8px; text-align:left;">0.596</td>
+<td style="padding:8px; text-align:left;">0.326</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.269</td>
+<td style="padding:8px; text-align:left;">0.583</td>
+<td style="padding:8px; text-align:left;">0.398</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.282</td>
+<td style="padding:8px; text-align:left;">0.618</td>
+<td style="padding:8px; text-align:left;">0.322</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.281</td>
+<td style="padding:8px; text-align:left;">0.607</td>
+<td style="padding:8px; text-align:left;">0.330</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.279</td>
+<td style="padding:8px; text-align:left;">0.612</td>
+<td style="padding:8px; text-align:left;">0.337</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.301</td>
+<td style="padding:8px; text-align:left;">0.622</td>
+<td style="padding:8px; text-align:left;">0.336</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed1</td>
+<td style="padding:8px; text-align:left;">0.305</td>
+<td style="padding:8px; text-align:left;">0.620</td>
+<td style="padding:8px; text-align:left;">0.349</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed2</td>
+<td style="padding:8px; text-align:left;">0.303</td>
+<td style="padding:8px; text-align:left;">0.624</td>
+<td style="padding:8px; text-align:left;">0.346</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.267</td>
+<td style="padding:8px; text-align:left;">0.576</td>
+<td style="padding:8px; text-align:left;">0.300</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed1</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+<td style="padding:8px; text-align:left;">0.582</td>
+<td style="padding:8px; text-align:left;">0.321</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed2</td>
+<td style="padding:8px; text-align:left;">0.262</td>
+<td style="padding:8px; text-align:left;">0.578</td>
+<td style="padding:8px; text-align:left;">0.315</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.284</td>
+<td style="padding:8px; text-align:left;">0.578</td>
+<td style="padding:8px; text-align:left;">0.390</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.275</td>
+<td style="padding:8px; text-align:left;">0.608</td>
+<td style="padding:8px; text-align:left;">0.348</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.278</td>
+<td style="padding:8px; text-align:left;">0.603</td>
+<td style="padding:8px; text-align:left;">0.346</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.271</td>
+<td style="padding:8px; text-align:left;">0.598</td>
+<td style="padding:8px; text-align:left;">0.345</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.255</td>
+<td style="padding:8px; text-align:left;">0.516</td>
+<td style="padding:8px; text-align:left;">0.266</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.310</td>
+<td style="padding:8px; text-align:left;">0.634</td>
+<td style="padding:8px; text-align:left;">0.362</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.269</td>
+<td style="padding:8px; text-align:left;">0.578</td>
+<td style="padding:8px; text-align:left;">0.319</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.280</td>
+<td style="padding:8px; text-align:left;">0.595</td>
+<td style="padding:8px; text-align:left;">0.320</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_410m_seed0</td>
+<td style="padding:8px; text-align:left;">0.286</td>
+<td style="padding:8px; text-align:left;">0.602</td>
+<td style="padding:8px; text-align:left;">0.315</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">0.265</td>
+<td style="padding:8px; text-align:left;">0.561</td>
+<td style="padding:8px; text-align:left;">0.293</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.290</td>
+<td style="padding:8px; text-align:left;">0.613</td>
+<td style="padding:8px; text-align:left;">0.359</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">0.295</td>
+<td style="padding:8px; text-align:left;">0.625</td>
+<td style="padding:8px; text-align:left;">0.355</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">0.289</td>
+<td style="padding:8px; text-align:left;">0.617</td>
+<td style="padding:8px; text-align:left;">0.359</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">0.296</td>
+<td style="padding:8px; text-align:left;">0.597</td>
+<td style="padding:8px; text-align:left;">0.446</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;"><i>Chance: HellaSwag 0.25, PIQA 0.50, ARC-Easy 0.25. At ≤410M / 2B tokens differences are small; loss remains the primary endpoint.</i></p>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">11. Harness &amp; systems — E0</h2>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Same global batch split over 1 / 2 / 4 devices (gradient sum = all-reduce), 200 steps, 160M: dev1<i>vs</i>dev2: max |Δloss| 0.0002, dev1<i>vs</i>dev4: max |Δloss| 0.0002 → <b>PASS</b>.</p>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Checkpoint/resume equivalence (<code style="background:#f0f0f0; padding:2px 4px; font-family:monospace;">tests/test_resume.py</code>, GPU): DiLoCo, DP-AdamW and PeriodicAvg stopped and resumed 4× give bit-identical final parameters (max |Δθ| = 0).</p>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">GPU</th>
+<th style="padding:8px; text-align:left;">model</th>
+<th style="padding:8px; text-align:left;">method</th>
+<th style="padding:8px; text-align:left;">tok/s</th>
+<th style="padding:8px; text-align:left;">MFU</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">clone_diloco_160m</td>
+<td style="padding:8px; text-align:left;">183,420</td>
+<td style="padding:8px; text-align:left;">20.9%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">clone_diloco_160m</td>
+<td style="padding:8px; text-align:left;">75,702</td>
+<td style="padding:8px; text-align:left;">18.0%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">diloco_160m</td>
+<td style="padding:8px; text-align:left;">122,298</td>
+<td style="padding:8px; text-align:left;">12.0%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">diloco_410m</td>
+<td style="padding:8px; text-align:left;">61,180</td>
+<td style="padding:8px; text-align:left;">47.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">diloco_60m</td>
+<td style="padding:8px; text-align:left;">149,356</td>
+<td style="padding:8px; text-align:left;">35.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">diloco_60m</td>
+<td style="padding:8px; text-align:left;">364,755</td>
+<td style="padding:8px; text-align:left;">41.7%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">diloco_h300_410m</td>
+<td style="padding:8px; text-align:left;">48,939</td>
+<td style="padding:8px; text-align:left;">32.8%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">dp_adamw_160m</td>
+<td style="padding:8px; text-align:left;">128,284</td>
+<td style="padding:8px; text-align:left;">12.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">dp_adamw_410m</td>
+<td style="padding:8px; text-align:left;">51,454</td>
+<td style="padding:8px; text-align:left;">34.5%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">dp_adamw_60m</td>
+<td style="padding:8px; text-align:left;">360,117</td>
+<td style="padding:8px; text-align:left;">41.1%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">periodic_avg_160m</td>
+<td style="padding:8px; text-align:left;">179,943</td>
+<td style="padding:8px; text-align:left;">20.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">periodic_avg_410m</td>
+<td style="padding:8px; text-align:left;">64,798</td>
+<td style="padding:8px; text-align:left;">50.4%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">periodic_avg_410m</td>
+<td style="padding:8px; text-align:left;">49,268</td>
+<td style="padding:8px; text-align:left;">33.0%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">periodic_avg_410m</td>
+<td style="padding:8px; text-align:left;">26,967</td>
+<td style="padding:8px; text-align:left;">43.7%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">snoo_160m</td>
+<td style="padding:8px; text-align:left;">69,894</td>
+<td style="padding:8px; text-align:left;">16.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">snoo_160m</td>
+<td style="padding:8px; text-align:left;">174,319</td>
+<td style="padding:8px; text-align:left;">19.9%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">snoo_410m</td>
+<td style="padding:8px; text-align:left;">48,690</td>
+<td style="padding:8px; text-align:left;">32.6%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">snoo_410m</td>
+<td style="padding:8px; text-align:left;">64,551</td>
+<td style="padding:8px; text-align:left;">50.2%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA L40S</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">snoo_60m</td>
+<td style="padding:8px; text-align:left;">244,158</td>
+<td style="padding:8px; text-align:left;">24.0%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">410m</td>
+<td style="padding:8px; text-align:left;">snoo_h30_410m</td>
+<td style="padding:8px; text-align:left;">27,015</td>
+<td style="padding:8px; text-align:left;">43.8%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A40</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">sw_adamw_160m</td>
+<td style="padding:8px; text-align:left;">74,977</td>
+<td style="padding:8px; text-align:left;">17.8%</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">NVIDIA A100-SXM4-80GB</td>
+<td style="padding:8px; text-align:left;">60m</td>
+<td style="padding:8px; text-align:left;">sw_adamw_160m</td>
+<td style="padding:8px; text-align:left;">188,507</td>
+<td style="padding:8px; text-align:left;">21.5%</td>
+</tr>
+</table>
+<p></p>
+<h2 style="font-size:22px; margin-top:15px; margin-bottom:8px;">Appendix C — every run (failed / diverged included)</h2>
+<p></p>
+<table border="1" style="border-collapse:collapse; margin:10px 0; width:100%;">
+<tr>
+<th style="padding:8px; text-align:left;">Run</th>
+<th style="padding:8px; text-align:left;">final val loss</th>
+<th style="padding:8px; text-align:left;">best val loss</th>
+<th style="padding:8px; text-align:left;">diverged (final &gt; best + 0.02)</th>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e1_pilot_diloco_seed0</td>
+<td style="padding:8px; text-align:left;">6.4577</td>
+<td style="padding:8px; text-align:left;">6.4430</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e1_pilot_dp_adamw_seed0</td>
+<td style="padding:8px; text-align:left;">5.3281</td>
+<td style="padding:8px; text-align:left;">5.3281</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e1_pilot_snoo_seed0</td>
+<td style="padding:8px; text-align:left;">6.3890</td>
+<td style="padding:8px; text-align:left;">6.3890</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">6.1389</td>
+<td style="padding:8px; text-align:left;">4.1455</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">5.4898</td>
+<td style="padding:8px; text-align:left;">4.1608</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">6.9293</td>
+<td style="padding:8px; text-align:left;">4.1386</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_dp_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4903</td>
+<td style="padding:8px; text-align:left;">3.4903</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_dp_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.4926</td>
+<td style="padding:8px; text-align:left;">3.4926</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_dp_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5071</td>
+<td style="padding:8px; text-align:left;">3.5071</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9351</td>
+<td style="padding:8px; text-align:left;">3.9351</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.9308</td>
+<td style="padding:8px; text-align:left;">3.9308</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9443</td>
+<td style="padding:8px; text-align:left;">3.9443</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_snoo_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7121</td>
+<td style="padding:8px; text-align:left;">3.7113</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_snoo_160m_seed1</td>
+<td style="padding:8px; text-align:left;">7.0253</td>
+<td style="padding:8px; text-align:left;">4.0285</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_snoo_160m_seed2</td>
+<td style="padding:8px; text-align:left;">6.2733</td>
+<td style="padding:8px; text-align:left;">4.2978</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_sw_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4820</td>
+<td style="padding:8px; text-align:left;">3.4820</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_sw_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.4729</td>
+<td style="padding:8px; text-align:left;">3.4729</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e2_sw_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5077</td>
+<td style="padding:8px; text-align:left;">3.5077</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_diloco_h100_seed0</td>
+<td style="padding:8px; text-align:left;">6.0616</td>
+<td style="padding:8px; text-align:left;">6.0616</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_diloco_h200_seed0</td>
+<td style="padding:8px; text-align:left;">5.7718</td>
+<td style="padding:8px; text-align:left;">5.7718</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_diloco_h500_seed0</td>
+<td style="padding:8px; text-align:left;">5.5455</td>
+<td style="padding:8px; text-align:left;">5.5455</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_diloco_h50_seed0</td>
+<td style="padding:8px; text-align:left;">6.4125</td>
+<td style="padding:8px; text-align:left;">6.4115</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_periodic_avg_h100_seed0</td>
+<td style="padding:8px; text-align:left;">5.7404</td>
+<td style="padding:8px; text-align:left;">5.7404</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_periodic_avg_h200_seed0</td>
+<td style="padding:8px; text-align:left;">5.5975</td>
+<td style="padding:8px; text-align:left;">5.5975</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_periodic_avg_h500_seed0</td>
+<td style="padding:8px; text-align:left;">5.4769</td>
+<td style="padding:8px; text-align:left;">5.4769</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e3_periodic_avg_h50_seed0</td>
+<td style="padding:8px; text-align:left;">5.9488</td>
+<td style="padding:8px; text-align:left;">5.9397</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_diloco_m1_seed0</td>
+<td style="padding:8px; text-align:left;">6.3291</td>
+<td style="padding:8px; text-align:left;">6.3087</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_diloco_m2_seed0</td>
+<td style="padding:8px; text-align:left;">6.1265</td>
+<td style="padding:8px; text-align:left;">6.1265</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_diloco_m4_seed0</td>
+<td style="padding:8px; text-align:left;">6.0297</td>
+<td style="padding:8px; text-align:left;">6.0297</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_diloco_m8_seed0</td>
+<td style="padding:8px; text-align:left;">6.2118</td>
+<td style="padding:8px; text-align:left;">6.2118</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_periodic_avg_m1_seed0</td>
+<td style="padding:8px; text-align:left;">4.9218</td>
+<td style="padding:8px; text-align:left;">4.9218</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_periodic_avg_m2_seed0</td>
+<td style="padding:8px; text-align:left;">5.2705</td>
+<td style="padding:8px; text-align:left;">5.2624</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_periodic_avg_m4_seed0</td>
+<td style="padding:8px; text-align:left;">5.7104</td>
+<td style="padding:8px; text-align:left;">5.7104</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e4_periodic_avg_m8_seed0</td>
+<td style="padding:8px; text-align:left;">6.1266</td>
+<td style="padding:8px; text-align:left;">6.1266</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">e5_clone_diloco_seed0</td>
+<td style="padding:8px; text-align:left;">6.2802</td>
+<td style="padding:8px; text-align:left;">6.2802</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.5420</td>
+<td style="padding:8px; text-align:left;">4.2778</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">4.3822</td>
+<td style="padding:8px; text-align:left;">4.2084</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.4463</td>
+<td style="padding:8px; text-align:left;">4.2220</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9542</td>
+<td style="padding:8px; text-align:left;">3.9542</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.9501</td>
+<td style="padding:8px; text-align:left;">3.9501</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_clone_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9475</td>
+<td style="padding:8px; text-align:left;">3.9475</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.1620</td>
+<td style="padding:8px; text-align:left;">4.1059</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.8938</td>
+<td style="padding:8px; text-align:left;">3.8938</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9861</td>
+<td style="padding:8px; text-align:left;">3.9675</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.5504</td>
+<td style="padding:8px; text-align:left;">3.5504</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.5459</td>
+<td style="padding:8px; text-align:left;">3.5459</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5444</td>
+<td style="padding:8px; text-align:left;">3.5444</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.9956</td>
+<td style="padding:8px; text-align:left;">4.6264</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed1</td>
+<td style="padding:8px; text-align:left;">4.5595</td>
+<td style="padding:8px; text-align:left;">4.4469</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_60m_seed2</td>
+<td style="padding:8px; text-align:left;">5.0568</td>
+<td style="padding:8px; text-align:left;">4.5977</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7883</td>
+<td style="padding:8px; text-align:left;">3.7845</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed0</td>
+<td style="padding:8px; text-align:left;">5.4168</td>
+<td style="padding:8px; text-align:left;">4.0173</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed1</td>
+<td style="padding:8px; text-align:left;">4.5788</td>
+<td style="padding:8px; text-align:left;">3.8797</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.5145</td>
+<td style="padding:8px; text-align:left;">4.0447</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6349</td>
+<td style="padding:8px; text-align:left;">3.6349</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">5.1214</td>
+<td style="padding:8px; text-align:left;">4.5003</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9272</td>
+<td style="padding:8px; text-align:left;">3.9272</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.9273</td>
+<td style="padding:8px; text-align:left;">3.9271</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.0943</td>
+<td style="padding:8px; text-align:left;">4.0600</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6646</td>
+<td style="padding:8px; text-align:left;">3.6646</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.6388</td>
+<td style="padding:8px; text-align:left;">4.4670</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.2258</td>
+<td style="padding:8px; text-align:left;">4.2258</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed1</td>
+<td style="padding:8px; text-align:left;">4.2200</td>
+<td style="padding:8px; text-align:left;">4.2200</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_mom0_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.2204</td>
+<td style="padding:8px; text-align:left;">4.2204</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_shuffle_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.8392</td>
+<td style="padding:8px; text-align:left;">3.8392</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.0404</td>
+<td style="padding:8px; text-align:left;">3.8795</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.8235</td>
+<td style="padding:8px; text-align:left;">3.8235</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_diloco_skew_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9553</td>
+<td style="padding:8px; text-align:left;">3.9270</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.3639</td>
+<td style="padding:8px; text-align:left;">3.3639</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.3607</td>
+<td style="padding:8px; text-align:left;">3.3607</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.3650</td>
+<td style="padding:8px; text-align:left;">3.3650</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.2106</td>
+<td style="padding:8px; text-align:left;">3.2106</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.1999</td>
+<td style="padding:8px; text-align:left;">3.1999</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.2019</td>
+<td style="padding:8px; text-align:left;">3.2019</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6560</td>
+<td style="padding:8px; text-align:left;">3.6560</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed1</td>
+<td style="padding:8px; text-align:left;">3.6550</td>
+<td style="padding:8px; text-align:left;">3.6550</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_60m_seed2</td>
+<td style="padding:8px; text-align:left;">3.6496</td>
+<td style="padding:8px; text-align:left;">3.6496</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_dp_adamw_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.2068</td>
+<td style="padding:8px; text-align:left;">3.2068</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.8477</td>
+<td style="padding:8px; text-align:left;">3.8477</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.8493</td>
+<td style="padding:8px; text-align:left;">3.8493</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.8485</td>
+<td style="padding:8px; text-align:left;">3.8485</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7459</td>
+<td style="padding:8px; text-align:left;">3.7459</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.7185</td>
+<td style="padding:8px; text-align:left;">3.7185</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.7220</td>
+<td style="padding:8px; text-align:left;">3.7220</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_periodic_avg_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6987</td>
+<td style="padding:8px; text-align:left;">3.6987</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6817</td>
+<td style="padding:8px; text-align:left;">3.6817</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.6868</td>
+<td style="padding:8px; text-align:left;">3.6845</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.6931</td>
+<td style="padding:8px; text-align:left;">3.6931</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4993</td>
+<td style="padding:8px; text-align:left;">3.4993</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.4906</td>
+<td style="padding:8px; text-align:left;">3.4906</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5025</td>
+<td style="padding:8px; text-align:left;">3.5025</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.0948</td>
+<td style="padding:8px; text-align:left;">4.0948</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed1</td>
+<td style="padding:8px; text-align:left;">4.1215</td>
+<td style="padding:8px; text-align:left;">4.0837</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_60m_seed2</td>
+<td style="padding:8px; text-align:left;">4.0586</td>
+<td style="padding:8px; text-align:left;">4.0586</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.5418</td>
+<td style="padding:8px; text-align:left;">3.5418</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6307</td>
+<td style="padding:8px; text-align:left;">3.6307</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.6301</td>
+<td style="padding:8px; text-align:left;">3.6301</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_gb128_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.8664</td>
+<td style="padding:8px; text-align:left;">3.7842</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_160m_seed0</td>
+<td style="padding:8px; text-align:left;">6.5643</td>
+<td style="padding:8px; text-align:left;">3.9885</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4017</td>
+<td style="padding:8px; text-align:left;">3.4017</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.0408</td>
+<td style="padding:8px; text-align:left;">4.0218</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9649</td>
+<td style="padding:8px; text-align:left;">3.9610</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7838</td>
+<td style="padding:8px; text-align:left;">3.7821</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_snoo_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.3280</td>
+<td style="padding:8px; text-align:left;">4.3276</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.5087</td>
+<td style="padding:8px; text-align:left;">3.5087</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.4900</td>
+<td style="padding:8px; text-align:left;">3.4900</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5725</td>
+<td style="padding:8px; text-align:left;">3.5572</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">it3_sw_adamw_fwedu_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.3468</td>
+<td style="padding:8px; text-align:left;">3.3468</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_diloco_mom08_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.8175</td>
+<td style="padding:8px; text-align:left;">3.8175</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_diloco_noreset_160m_seed0</td>
+<td style="padding:8px; text-align:left;">6.7721</td>
+<td style="padding:8px; text-align:left;">4.0195</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_diloco_qkz_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7372</td>
+<td style="padding:8px; text-align:left;">3.7372</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_snoo_mom08_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6979</td>
+<td style="padding:8px; text-align:left;">3.6979</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_snoo_noreset_160m_seed0</td>
+<td style="padding:8px; text-align:left;">5.9451</td>
+<td style="padding:8px; text-align:left;">4.1125</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s1_snoo_qkz_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6504</td>
+<td style="padding:8px; text-align:left;">3.6504</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_diloco_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9258</td>
+<td style="padding:8px; text-align:left;">3.9258</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.9306</td>
+<td style="padding:8px; text-align:left;">3.9306</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9306</td>
+<td style="padding:8px; text-align:left;">3.9306</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.0091</td>
+<td style="padding:8px; text-align:left;">4.0091</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">4.0044</td>
+<td style="padding:8px; text-align:left;">4.0044</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_clone_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.0036</td>
+<td style="padding:8px; text-align:left;">4.0036</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.7310</td>
+<td style="padding:8px; text-align:left;">3.7310</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.7238</td>
+<td style="padding:8px; text-align:left;">3.7238</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.5923</td>
+<td style="padding:8px; text-align:left;">3.5923</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.5812</td>
+<td style="padding:8px; text-align:left;">3.5812</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5864</td>
+<td style="padding:8px; text-align:left;">3.5864</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.2193</td>
+<td style="padding:8px; text-align:left;">4.2193</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_60m_seed1</td>
+<td style="padding:8px; text-align:left;">4.2180</td>
+<td style="padding:8px; text-align:left;">4.2180</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_60m_seed2</td>
+<td style="padding:8px; text-align:left;">4.2301</td>
+<td style="padding:8px; text-align:left;">4.2301</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_h300_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7411</td>
+<td style="padding:8px; text-align:left;">3.7411</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.1818</td>
+<td style="padding:8px; text-align:left;">4.1818</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.3104</td>
+<td style="padding:8px; text-align:left;">4.3104</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_mom0_160m_seed0</td>
+<td style="padding:8px; text-align:left;">4.0073</td>
+<td style="padding:8px; text-align:left;">4.0073</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_mom0_160m_seed1</td>
+<td style="padding:8px; text-align:left;">4.0091</td>
+<td style="padding:8px; text-align:left;">4.0091</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_mom0_160m_seed2</td>
+<td style="padding:8px; text-align:left;">4.0064</td>
+<td style="padding:8px; text-align:left;">4.0064</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_shuffle_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7273</td>
+<td style="padding:8px; text-align:left;">3.7273</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_skew_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7285</td>
+<td style="padding:8px; text-align:left;">3.7285</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_skew_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.7328</td>
+<td style="padding:8px; text-align:left;">3.7328</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_diloco_skew_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.7291</td>
+<td style="padding:8px; text-align:left;">3.7291</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.3358</td>
+<td style="padding:8px; text-align:left;">3.3358</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.3321</td>
+<td style="padding:8px; text-align:left;">3.3321</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.3459</td>
+<td style="padding:8px; text-align:left;">3.3459</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.2263</td>
+<td style="padding:8px; text-align:left;">3.2263</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.2042</td>
+<td style="padding:8px; text-align:left;">3.2042</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.2144</td>
+<td style="padding:8px; text-align:left;">3.2144</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_60m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6290</td>
+<td style="padding:8px; text-align:left;">3.6290</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_60m_seed1</td>
+<td style="padding:8px; text-align:left;">3.6301</td>
+<td style="padding:8px; text-align:left;">3.6301</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_dp_adamw_60m_seed2</td>
+<td style="padding:8px; text-align:left;">3.6243</td>
+<td style="padding:8px; text-align:left;">3.6243</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.8806</td>
+<td style="padding:8px; text-align:left;">3.8806</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.8741</td>
+<td style="padding:8px; text-align:left;">3.8741</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.8798</td>
+<td style="padding:8px; text-align:left;">3.8798</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.7263</td>
+<td style="padding:8px; text-align:left;">3.7263</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.7159</td>
+<td style="padding:8px; text-align:left;">3.7159</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_periodic_avg_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.7254</td>
+<td style="padding:8px; text-align:left;">3.7254</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.6512</td>
+<td style="padding:8px; text-align:left;">3.6512</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.6649</td>
+<td style="padding:8px; text-align:left;">3.6649</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.6705</td>
+<td style="padding:8px; text-align:left;">3.6669</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_410m_seed0</td>
+<td style="padding:8px; text-align:left;">3.5023</td>
+<td style="padding:8px; text-align:left;">3.5023</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_410m_seed1</td>
+<td style="padding:8px; text-align:left;">3.5021</td>
+<td style="padding:8px; text-align:left;">3.5021</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_410m_seed2</td>
+<td style="padding:8px; text-align:left;">3.5072</td>
+<td style="padding:8px; text-align:left;">3.5072</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_60m_seed0</td>
+<td style="padding:8px; text-align:left;">3.9482</td>
+<td style="padding:8px; text-align:left;">3.9482</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_60m_seed1</td>
+<td style="padding:8px; text-align:left;">3.9368</td>
+<td style="padding:8px; text-align:left;">3.9368</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_60m_seed2</td>
+<td style="padding:8px; text-align:left;">3.9421</td>
+<td style="padding:8px; text-align:left;">3.9421</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_gb128_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4899</td>
+<td style="padding:8px; text-align:left;">3.4899</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_gb128_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.4954</td>
+<td style="padding:8px; text-align:left;">3.4954</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_h300_60m_seed0</td>
+<td style="padding:8px; text-align:left;">3.8741</td>
+<td style="padding:8px; text-align:left;">3.8741</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_snoo_h30_60m_seed0</td>
+<td style="padding:8px; text-align:left;">4.1722</td>
+<td style="padding:8px; text-align:left;">4.1706</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_sw_adamw_160m_seed0</td>
+<td style="padding:8px; text-align:left;">3.4767</td>
+<td style="padding:8px; text-align:left;">3.4767</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_sw_adamw_160m_seed1</td>
+<td style="padding:8px; text-align:left;">3.4862</td>
+<td style="padding:8px; text-align:left;">3.4862</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">s2_sw_adamw_160m_seed2</td>
+<td style="padding:8px; text-align:left;">3.4903</td>
+<td style="padding:8px; text-align:left;">3.4903</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_diloco_lr0.00015</td>
+<td style="padding:8px; text-align:left;">4.2290</td>
+<td style="padding:8px; text-align:left;">4.2290</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_diloco_lr0.0003</td>
+<td style="padding:8px; text-align:left;">4.1013</td>
+<td style="padding:8px; text-align:left;">4.1013</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_diloco_lr0.0006</td>
+<td style="padding:8px; text-align:left;">4.2237</td>
+<td style="padding:8px; text-align:left;">4.2237</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_diloco_lr0.0012</td>
+<td style="padding:8px; text-align:left;">4.3477</td>
+<td style="padding:8px; text-align:left;">4.3477</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_dp_adamw_lr0.0003</td>
+<td style="padding:8px; text-align:left;">3.6955</td>
+<td style="padding:8px; text-align:left;">3.6955</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_dp_adamw_lr0.0006</td>
+<td style="padding:8px; text-align:left;">3.5810</td>
+<td style="padding:8px; text-align:left;">3.5810</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_dp_adamw_lr0.0012</td>
+<td style="padding:8px; text-align:left;">3.4987</td>
+<td style="padding:8px; text-align:left;">3.4987</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_dp_adamw_lr0.0024</td>
+<td style="padding:8px; text-align:left;">3.4733</td>
+<td style="padding:8px; text-align:left;">3.4733</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_dp_adamw_lr0.0048</td>
+<td style="padding:8px; text-align:left;">3.8180</td>
+<td style="padding:8px; text-align:left;">3.7705</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_periodic_avg_lr0.0003</td>
+<td style="padding:8px; text-align:left;">4.1887</td>
+<td style="padding:8px; text-align:left;">4.1887</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_periodic_avg_lr0.0006</td>
+<td style="padding:8px; text-align:left;">4.1691</td>
+<td style="padding:8px; text-align:left;">4.1691</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_periodic_avg_lr0.0012</td>
+<td style="padding:8px; text-align:left;">4.2193</td>
+<td style="padding:8px; text-align:left;">4.2193</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_snoo_lr0.0003</td>
+<td style="padding:8px; text-align:left;">3.8501</td>
+<td style="padding:8px; text-align:left;">3.8444</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_snoo_lr0.0006</td>
+<td style="padding:8px; text-align:left;">3.8013</td>
+<td style="padding:8px; text-align:left;">3.8013</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_snoo_lr0.0012</td>
+<td style="padding:8px; text-align:left;">3.8495</td>
+<td style="padding:8px; text-align:left;">3.8495</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_sw_adamw_lr0.0003</td>
+<td style="padding:8px; text-align:left;">3.6413</td>
+<td style="padding:8px; text-align:left;">3.6413</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_sw_adamw_lr0.0006</td>
+<td style="padding:8px; text-align:left;">3.6007</td>
+<td style="padding:8px; text-align:left;">3.6007</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_sw_adamw_lr0.0012</td>
+<td style="padding:8px; text-align:left;">3.5946</td>
+<td style="padding:8px; text-align:left;">3.5946</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t1_sw_adamw_lr0.0024</td>
+<td style="padding:8px; text-align:left;">3.7605</td>
+<td style="padding:8px; text-align:left;">3.7469</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.3_mom0.6</td>
+<td style="padding:8px; text-align:left;">4.3659</td>
+<td style="padding:8px; text-align:left;">4.3659</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.3_mom0.8</td>
+<td style="padding:8px; text-align:left;">4.2405</td>
+<td style="padding:8px; text-align:left;">4.2405</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.3_mom0.9</td>
+<td style="padding:8px; text-align:left;">4.2040</td>
+<td style="padding:8px; text-align:left;">4.2040</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.5_mom0.6</td>
+<td style="padding:8px; text-align:left;">4.1793</td>
+<td style="padding:8px; text-align:left;">4.1793</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.5_mom0.9</td>
+<td style="padding:8px; text-align:left;">4.0867</td>
+<td style="padding:8px; text-align:left;">4.0867</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.7_mom0.6</td>
+<td style="padding:8px; text-align:left;">4.0875</td>
+<td style="padding:8px; text-align:left;">4.0875</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.7_mom0.8</td>
+<td style="padding:8px; text-align:left;">4.0330</td>
+<td style="padding:8px; text-align:left;">4.0330</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.7_mom0.9</td>
+<td style="padding:8px; text-align:left;">4.0315</td>
+<td style="padding:8px; text-align:left;">4.0315</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr0.85_mom0.9</td>
+<td style="padding:8px; text-align:left;">4.2370</td>
+<td style="padding:8px; text-align:left;">4.0765</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_diloco_olr1_mom0.9</td>
+<td style="padding:8px; text-align:left;">4.0045</td>
+<td style="padding:8px; text-align:left;">4.0045</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.3_mom0.6</td>
+<td style="padding:8px; text-align:left;">3.8370</td>
+<td style="padding:8px; text-align:left;">3.8370</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.3_mom0.8</td>
+<td style="padding:8px; text-align:left;">3.7976</td>
+<td style="padding:8px; text-align:left;">3.7976</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.3_mom0.9</td>
+<td style="padding:8px; text-align:left;">3.7718</td>
+<td style="padding:8px; text-align:left;">3.7718</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.5_mom0.6</td>
+<td style="padding:8px; text-align:left;">3.7958</td>
+<td style="padding:8px; text-align:left;">3.7958</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.5_mom0.9</td>
+<td style="padding:8px; text-align:left;">3.7807</td>
+<td style="padding:8px; text-align:left;">3.7807</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.7_mom0.6</td>
+<td style="padding:8px; text-align:left;">3.7901</td>
+<td style="padding:8px; text-align:left;">3.7901</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.7_mom0.8</td>
+<td style="padding:8px; text-align:left;">3.9087</td>
+<td style="padding:8px; text-align:left;">3.9001</td>
+<td style="padding:8px; text-align:left;"></td>
+</tr>
+<tr>
+<td style="padding:8px; text-align:left;">t2_snoo_olr0.7_mom0.9</td>
+<td style="padding:8px; text-align:left;">5.4932</td>
+<td style="padding:8px; text-align:left;">4.6778</td>
+<td style="padding:8px; text-align:left;">**yes**</td>
+</tr>
+</table>
+<p></p>
+<p style="margin:5px 0; line-height:1.6;">Runs that crashed (retry counter in runs/<i>queue/failures): it3</i>diloco<i>mom0</i>160m_seed0</p>
+</body>
+</html>

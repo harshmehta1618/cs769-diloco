@@ -1,0 +1,50 @@
+job=384622 host=cn13-dgx gpus=0 start=Saturday 14 November 2026 09:25:57 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 384622 on cn13-dgx gpus=['0'] deadline=Sun Nov 15 09:25:57 2026
+[384622/gpu0] START it3_diloco_mom0_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_mom0_160m_seed1/train_384622_gpu0.log
+[384622/gpu0] DONE  it3_diloco_mom0_160m_seed1
+[384622/gpu0] START it3_snoo_gb128_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed1/train_384622_gpu0.log
+[384622/gpu0] DONE  it3_snoo_gb128_160m_seed1
+[384622/gpu0] START it3_diloco_h30_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h30_160m_seed0/train_384622_gpu0.log
+[384622/gpu0] DONE  it3_diloco_h30_160m_seed0
+[384622/gpu0] START it3_clone_diloco_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed2/train_384622_gpu0.log
+[384622/gpu0] PAUSE it3_clone_diloco_160m_seed2 (checkpointed before time limit)
+25 claimable runs remain -> topping up pools
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 1/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 2/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 3/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 4/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 5/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 6/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 7/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 8/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 9/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 10/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+submit refused (attempt 11/12); retrying in 20s
+sbatch: error: QOSGrpSubmitJobsLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+ensure_pools: submit dgx -> rc=1
+end=Saturday 14 November 2026 07:14:45 PM IST

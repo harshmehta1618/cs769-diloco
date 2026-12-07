@@ -1,0 +1,5 @@
+job=398547 host=cn18-dgx gpus=0 start=Tuesday 17 November 2026 05:56:07 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 398547 on cn18-dgx gpus=['0'] deadline=Wed Nov 18 05:56:07 2026
+[398547/gpu0] START s2_snoo_gb128_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_gb128_160m_seed1/train_398547_gpu0.log

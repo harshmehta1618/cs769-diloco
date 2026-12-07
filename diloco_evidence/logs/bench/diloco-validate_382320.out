@@ -1,0 +1,6 @@
+diloco        stopped/resumed 4x  max|Δθ| = 0.000e+00  -> PASS
+dp_adamw      stopped/resumed 4x  max|Δθ| = 0.000e+00  -> PASS
+periodic_avg  stopped/resumed 4x  max|Δθ| = 0.000e+00  -> PASS
+07:35:45 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:36:47 | INFO    | train | Session throughput: 131,306 tok/s  |  peak GPU mem: 3.4 GiB  |  TokenCounter(8,192,000/8,000,000 tokens, 102.4%)
+07:36:48 | INFO    | train |   final_val_loss: 6.588404889009436

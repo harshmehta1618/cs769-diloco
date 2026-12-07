@@ -1,0 +1,14 @@
+job=393090 host=cn12-dgx gpus=0 start=Monday 16 November 2026 11:54:46 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 393090 on cn12-dgx gpus=['0'] deadline=Tue Nov 17 11:54:46 2026
+[393090/gpu0] START s2_diloco_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_410m_seed2/train_393090_gpu0.log
+[393090/gpu0] DONE  s2_diloco_410m_seed2
+[393090/gpu0] START s2_snoo_gb128_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_gb128_160m_seed0/train_393090_gpu0.log
+[393090/gpu0] DONE  s2_snoo_gb128_160m_seed0
+[393090/gpu0] START s2_periodic_avg_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_410m_seed2/train_393090_gpu0.log
+[393090/gpu0] DONE  s2_periodic_avg_410m_seed2
+[393090/gpu0] START s2_diloco_h30_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_h30_60m_seed0/train_393090_gpu0.log
+[393090/gpu0] DONE  s2_diloco_h30_60m_seed0
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tuesday 17 November 2026 05:33:00 AM IST

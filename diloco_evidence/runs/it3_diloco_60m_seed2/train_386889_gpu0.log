@@ -1,0 +1,33 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_60m_seed2 distribution.method=diloco runtime.seed=2 inner_optimizer.lr=0.00015 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9
+07:40:29 | INFO    | train | Run: it3_diloco_60m_seed2  |  method: diloco  |  M=4 H=100 outer=nesterov
+07:40:29 | INFO    | train | Token budget: 1,000,000,000
+07:40:32 | INFO    | train | Device: cuda (NVIDIA L40S)
+07:40:32 | INFO    | train | Precision: bf16 (torch.autocast)
+07:40:33 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+07:41:20 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+07:50:09 | INFO    | it3_diloco_60m_seed2 | step=10  tok=131,072,000  train_loss=5.7657  comm_bytes_total=2059038720  outer_update_norm=45.1892  avg_pg_norm=13.7607  inner_gn_mean=0.5346  inner_gn_max=1.9313  inner_clip_frac=0.0225  outer_update_ratio=3.2839
+07:58:50 | INFO    | it3_diloco_60m_seed2 | step=20  tok=262,144,000  train_loss=5.1746  comm_bytes_total=4118077440  outer_update_norm=33.8792  avg_pg_norm=10.5096  inner_gn_mean=0.7987  inner_gn_max=4.7582  inner_clip_frac=0.0675  outer_update_ratio=3.2236
+07:59:00 | INFO    | it3_diloco_60m_seed2 | step=20  tok=262,144,000  val_loss=5.0946  val_ppl=163.1415  val_tokens=5013504  max_attn_logit=366.4729
+08:07:45 | INFO    | it3_diloco_60m_seed2 | step=30  tok=393,216,000  train_loss=4.8054  comm_bytes_total=6177116160  outer_update_norm=29.6400  avg_pg_norm=9.4206  inner_gn_mean=1.0751  inner_gn_max=4.8428  inner_clip_frac=0.5275  outer_update_ratio=3.1463
+08:11:17 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_60m_seed2/checkpoints/step_00000034  (TokenCounter(445,644,800/1,000,000,000 tokens, 44.6%))
+08:16:39 | INFO    | it3_diloco_60m_seed2 | step=40  tok=524,288,000  train_loss=4.6347  comm_bytes_total=8236154880  outer_update_norm=27.5195  avg_pg_norm=7.2850  inner_gn_mean=1.5579  inner_gn_max=7.0132  inner_clip_frac=1.0000  outer_update_ratio=3.7775
+08:25:52 | INFO    | it3_diloco_60m_seed2 | step=50  tok=655,360,000  train_loss=4.9802  comm_bytes_total=10295193600  outer_update_norm=22.0686  avg_pg_norm=3.9884  inner_gn_mean=36.6594  inner_gn_max=193.3789  inner_clip_frac=1.0000  outer_update_ratio=5.5331
+08:26:05 | INFO    | it3_diloco_60m_seed2 | step=50  tok=655,360,000  val_loss=4.9388  val_ppl=139.6005  val_tokens=5013504  max_attn_logit=362886.9062
+08:35:35 | INFO    | it3_diloco_60m_seed2 | step=60  tok=786,432,000  train_loss=4.9106  comm_bytes_total=12354232320  outer_update_norm=14.8289  avg_pg_norm=1.9541  inner_gn_mean=27.8841  inner_gn_max=123.2045  inner_clip_frac=1.0000  outer_update_ratio=7.5886
+08:42:12 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_60m_seed2/checkpoints/step_00000067  (TokenCounter(878,182,400/1,000,000,000 tokens, 87.8%))
+08:45:04 | INFO    | it3_diloco_60m_seed2 | step=70  tok=917,504,000  train_loss=5.1692  comm_bytes_total=14413271040  outer_update_norm=10.3312  avg_pg_norm=1.5859  inner_gn_mean=73.0748  inner_gn_max=628.6309  inner_clip_frac=1.0000  outer_update_ratio=6.5143
+08:51:07 | INFO    | it3_diloco_60m_seed2 | Run summary saved -> runs/it3_diloco_60m_seed2/run_summary.csv
+08:51:07 | INFO    | train | Session throughput: 239,459 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+08:51:08 | INFO    | train | ============================================================
+08:51:08 | INFO    | train | Training complete.
+08:51:08 | INFO    | train |   status: done
+08:51:08 | INFO    | train |   method: diloco
+08:51:08 | INFO    | train |   M_workers: 4
+08:51:08 | INFO    | train |   H_inner_steps: 100
+08:51:08 | INFO    | train |   outer_opt_type: nesterov
+08:51:08 | INFO    | train |   total_tokens: 1002700800
+08:51:08 | INFO    | train |   comm_bytes: 15854598144
+08:51:08 | INFO    | train |   final_val_loss: 5.056813579758788
+08:51:08 | INFO    | train |   final_val_ppl: 157.08916589310613
+08:51:08 | INFO    | train |   final_val_tokens: 5013504
+08:51:08 | INFO    | train | ============================================================

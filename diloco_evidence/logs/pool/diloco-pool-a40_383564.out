@@ -1,0 +1,6 @@
+job=383564 host=cn22-a40 gpus=0 start=Fri Nov 13 12:10:34 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 15 MiB
+pool job 383564 on cn22-a40 gpus=['0'] deadline=Sat Nov 14 12:10:34 2026
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Fri Nov 13 12:10:36 IST 2026

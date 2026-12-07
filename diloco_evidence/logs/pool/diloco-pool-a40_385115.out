@@ -1,0 +1,12 @@
+job=385115 host=cn39-a40.prajna.iitb.ac.in gpus=0 start=Sat Nov 14 19:13:24 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 385115 on cn39-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sun Nov 15 19:13:24 2026
+[385115/gpu0] START it3_clone_diloco_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed0/train_385115_gpu0.log
+[385115/gpu0] PAUSE it3_clone_diloco_160m_seed0 (checkpointed before time limit)
+24 claimable runs remain -> topping up pools
+385651
+ensure_pools: submit a40 -> rc=0
+385652
+ensure_pools: submit dgx -> rc=0
+end=Sat Nov 14 23:41:58 IST 2026

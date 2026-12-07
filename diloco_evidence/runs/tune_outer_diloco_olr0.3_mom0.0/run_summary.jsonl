@@ -1,0 +1,7 @@
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 1, "total_tokens": 2048, "wall_time": 1792187515.4436426, "train_loss": 10.9366455078125, "comm_bytes_total": 204068864}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 1, "total_tokens": 2048, "wall_time": 1792187515.4492943, "val_loss": 10.9464111328125, "val_ppl": 56750.011206358395, "val_tokens": 512}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 1, "total_tokens": 2048, "wall_time": 1792187516.0265706, "final_val_loss": 10.9403076171875, "final_val_ppl": 56404.69153027346, "final_val_tokens": 512}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 1, "total_tokens": 819200, "wall_time": 1792187879.5205576, "train_loss": 10.908828735351562, "comm_bytes_total": 204331008}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 2, "total_tokens": 1638400, "wall_time": 1792187888.3304098, "train_loss": 10.90679931640625, "comm_bytes_total": 408662016}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 3, "total_tokens": 2048000, "wall_time": 1792187892.895411, "train_loss": 10.895233154296875, "comm_bytes_total": 612993024}
+{"run": "tune_outer_diloco_olr0.3_mom0.0", "step": 3, "total_tokens": 2048000, "wall_time": 1792187893.343963, "final_val_loss": 10.895882568359376, "final_val_ppl": 53953.75492512899, "final_val_tokens": 102400}

@@ -1,0 +1,23 @@
+06:27:07 | INFO    | train | Run: e4_diloco_m4_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+06:27:07 | INFO    | train | Token budget: 100,000,000
+06:27:08 | INFO    | train | Device: cuda (NVIDIA L40S)
+06:27:08 | INFO    | train | Precision: bf16 (torch.autocast)
+06:27:10 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+06:27:17 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:38:48 | INFO    | e4_diloco_m4_seed0 | step=20  tok=65,536,000  train_loss=6.1927  comm_bytes_total=9923727360
+06:38:55 | INFO    | e4_diloco_m4_seed0 | step=20  tok=65,536,000  val_loss=6.1772  val_ppl=481.6641  val_tokens=2007040
+06:45:24 | INFO    | e4_diloco_m4_seed0 | Run summary saved -> runs/e4_diloco_m4_seed0/run_summary.csv
+06:45:24 | INFO    | train | Session throughput: 92,772 tok/s  |  peak GPU mem: 8.7 GiB  |  TokenCounter(100,761,600/100,000,000 tokens, 100.8%)
+06:45:24 | INFO    | train | ============================================================
+06:45:24 | INFO    | train | Training complete.
+06:45:24 | INFO    | train |   status: done
+06:45:24 | INFO    | train |   method: diloco
+06:45:24 | INFO    | train |   M_workers: 4
+06:45:24 | INFO    | train |   H_inner_steps: 100
+06:45:24 | INFO    | train |   outer_opt_type: nesterov
+06:45:24 | INFO    | train |   total_tokens: 100761600
+06:45:24 | INFO    | train |   comm_bytes: 15381777408
+06:45:24 | INFO    | train |   final_val_loss: 6.029654625483921
+06:45:24 | INFO    | train |   final_val_ppl: 415.571476796016
+06:45:24 | INFO    | train |   final_val_tokens: 2007040
+06:45:24 | INFO    | train | ============================================================

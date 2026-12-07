@@ -1,0 +1,201 @@
+{
+  "rule": "* A final run DIVERGED if at any evaluation its val loss exceeds its own running minimum by\n    more than DIV_TOL = 0.25 nats.\n  * Cells are (method, model size). Trigger runs are the canonical seeds  it3_{method}_{size}_seed{s}.\n  * If any trigger run of a cell diverged at the cell's current inner LR, the cell drops to the\n    next-lower inner LR in that method's own stage-1 tuning grid (clones use their parent's grid)\n    and EVERY stage-3 run of that method at that size (all seeds, all variants: batch-matched,\n    H sweep, second corpus, diversity, bridge) is redone at the new LR. Outer settings unchanged.\n  * Applied again if a fallback run diverges (as long as a lower grid LR exists).\n  * Superseded runs are kept in runs/_fallback_archive/<name>__lr<old> and reported.",
+  "div_tol": 0.25,
+  "cells": {
+    "sw_adamw@160m": {
+      "method": "sw_adamw",
+      "size": "160m",
+      "new_lr": 0.0006,
+      "level": 1,
+      "history": [
+        {
+          "from_lr": 0.0012,
+          "to_lr": 0.0006,
+          "triggers": [
+            "it3_sw_adamw_160m_seed1"
+          ],
+          "at": "2026-11-13T23:29:58"
+        }
+      ]
+    },
+    "snoo@160m": {
+      "method": "snoo",
+      "size": "160m",
+      "new_lr": 0.00015,
+      "level": 2,
+      "history": [
+        {
+          "from_lr": 0.0006,
+          "to_lr": 0.0003,
+          "triggers": [
+            "it3_snoo_160m_seed0",
+            "it3_snoo_160m_seed2"
+          ],
+          "at": "2026-11-13T23:29:58"
+        },
+        {
+          "from_lr": 0.0003,
+          "to_lr": 0.00015,
+          "triggers": [
+            "it3_snoo_160m_seed2"
+          ],
+          "at": "2026-11-14T09:36:08"
+        }
+      ]
+    },
+    "dp_adamw@160m": {
+      "guard": "v2"
+    },
+    "periodic_avg@160m": {
+      "guard": "v2"
+    },
+    "clone_periodic_avg@160m": {
+      "guard": "v2"
+    },
+    "diloco@160m": {
+      "method": "diloco",
+      "size": "160m",
+      "new_lr": 0.00015,
+      "exhausted": true,
+      "level": 2,
+      "history": [
+        {
+          "outer_from": 1.0,
+          "outer_to": 0.7,
+          "from_lr": 0.0003,
+          "to_lr": 0.0003,
+          "triggers": [
+            "it3_diloco_160m_seed2"
+          ],
+          "at": "2026-11-14T06:41:46"
+        },
+        {
+          "from_lr": 0.0003,
+          "to_lr": 0.00015,
+          "triggers": [
+            "it3_diloco_160m_seed0",
+            "it3_diloco_160m_seed2"
+          ],
+          "at": "2026-11-14T08:41:54"
+        }
+      ]
+    },
+    "clone_diloco@160m": {
+      "method": "clone_diloco",
+      "size": "160m",
+      "new_lr": 0.00015,
+      "exhausted": true,
+      "level": 2,
+      "history": [
+        {
+          "outer_from": 1.0,
+          "outer_to": 0.7,
+          "from_lr": 0.0003,
+          "to_lr": 0.0003,
+          "triggers": [
+            "it3_clone_diloco_160m_seed0"
+          ],
+          "at": "2026-11-14T19:10:06"
+        },
+        {
+          "from_lr": 0.0003,
+          "to_lr": 0.00015,
+          "triggers": [
+            "it3_clone_diloco_160m_seed0"
+          ],
+          "at": "2026-11-14T23:40:04"
+        }
+      ]
+    },
+    "dp_adamw@410m": {
+      "guard": "v2"
+    },
+    "snoo@410m": {
+      "guard": "v2"
+    },
+    "periodic_avg@410m": {
+      "guard": "v2"
+    },
+    "diloco@410m": {
+      "guard": "v2"
+    },
+    "diloco_skew@160m": {
+      "guard": "v2"
+    },
+    "diloco_shuffle@160m": {
+      "guard": "v2"
+    },
+    "dp_adamw@60m": {
+      "guard": "v2"
+    },
+    "snoo@60m": {
+      "method": "snoo",
+      "size": "60m",
+      "new_lr": 0.00015,
+      "level": 2,
+      "history": [
+        {
+          "from_lr": 0.0006,
+          "to_lr": 0.0003,
+          "triggers": [
+            "it3_snoo_60m_seed0"
+          ],
+          "at": "2026-11-15T05:35:15"
+        },
+        {
+          "from_lr": 0.0003,
+          "to_lr": 0.00015,
+          "triggers": [
+            "it3_snoo_60m_seed0",
+            "it3_snoo_60m_seed1",
+            "it3_snoo_60m_seed2"
+          ],
+          "at": "2026-11-15T15:02:04"
+        }
+      ]
+    },
+    "diloco@60m": {
+      "method": "diloco",
+      "size": "60m",
+      "new_lr": 0.00015,
+      "exhausted": true,
+      "level": 2,
+      "history": [
+        {
+          "outer_from": 1.0,
+          "outer_to": 0.7,
+          "from_lr": 0.0003,
+          "to_lr": 0.0003,
+          "triggers": [
+            "it3_diloco_60m_seed0"
+          ],
+          "at": "2026-11-15T06:48:41"
+        },
+        {
+          "from_lr": 0.0003,
+          "to_lr": 0.00015,
+          "triggers": [
+            "it3_diloco_60m_seed1"
+          ],
+          "at": "2026-11-15T07:38:55"
+        }
+      ]
+    },
+    "sw_adamw_fwedu@160m": {
+      "guard": "v2"
+    },
+    "snoo_fwedu@160m": {
+      "guard": "v2"
+    },
+    "dp_adamw_fwedu@160m": {
+      "guard": "v2"
+    },
+    "periodic_avg_fwedu@160m": {
+      "guard": "v2"
+    },
+    "diloco_fwedu@160m": {
+      "guard": "v2"
+    }
+  },
+  "pending": []
+}

@@ -1,0 +1,5 @@
+{"run": "e2_dp_eager", "step": 10, "total_tokens": 1310720, "wall_time": 1794426105.220849, "train_loss": 10.964195251464844, "lr": 9.830399999999998e-06, "grad_norm": 0.5228765606880188}
+{"run": "e2_dp_eager", "step": 20, "total_tokens": 2621440, "wall_time": 1794426126.459925, "train_loss": 10.941028594970703, "lr": 1.9660799999999996e-05, "grad_norm": 0.2501150071620941}
+{"run": "e2_dp_eager", "step": 30, "total_tokens": 3932160, "wall_time": 1794426147.6903036, "train_loss": 10.910679817199707, "lr": 2.9491199999999996e-05, "grad_norm": 0.17352281510829926}
+{"run": "e2_dp_eager", "step": 40, "total_tokens": 5242880, "wall_time": 1794426168.909095, "train_loss": 10.879352569580078, "lr": 3.932159999999999e-05, "grad_norm": 0.13117949664592743}
+{"run": "e2_dp_eager", "step": 46, "total_tokens": 6029312, "wall_time": 1794426184.6730225, "final_val_loss": 10.860021591186523, "final_val_ppl": 52053.20206580438, "final_val_tokens": 524288}

@@ -1,0 +1,10 @@
+job=383458 host=cn27-a40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 05:01:21 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 383458 on cn27-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 05:01:21 2026
+[383458/gpu0] START t1_dp_adamw_lr0.0048 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t1_dp_adamw_lr0.0048/train_383458_gpu0.log
+[383458/gpu0] DONE  t1_dp_adamw_lr0.0048
+[383458/gpu0] START t2_snoo_olr0.3_mom0.9 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_snoo_olr0.3_mom0.9/train_383458_gpu0.log
+[383458/gpu0] DONE  t2_snoo_olr0.3_mom0.9
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Fri Nov 13 12:10:49 IST 2026

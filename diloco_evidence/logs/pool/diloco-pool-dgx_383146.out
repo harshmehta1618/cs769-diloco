@@ -1,0 +1,10 @@
+job=383146 host=cn19-dgx gpus=0 start=Thursday 12 November 2026 08:29:14 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383146 on cn19-dgx gpus=['0'] deadline=Fri Nov 13 20:29:14 2026
+[383146/gpu0] START t1_sw_adamw_lr0.0012 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t1_sw_adamw_lr0.0012/train_383146_gpu0.log
+[383146/gpu0] DONE  t1_sw_adamw_lr0.0012
+[383146/gpu0] START t1_periodic_avg_lr0.0003 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t1_periodic_avg_lr0.0003/train_383146_gpu0.log
+[383146/gpu0] DONE  t1_periodic_avg_lr0.0003
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Thursday 12 November 2026 11:33:16 PM IST

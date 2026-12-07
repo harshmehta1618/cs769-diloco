@@ -1,0 +1,16 @@
+job=384813 host=cn23-a40.prajna.iitb.ac.in gpus=0 start=Sat Nov 14 12:55:26 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 384813 on cn23-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sun Nov 15 12:55:26 2026
+[384813/gpu0] START it3_snoo_gb128_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_gb128_160m_seed2/train_384813_gpu0.log
+[384813/gpu0] DONE  it3_snoo_gb128_160m_seed2
+[384813/gpu0] START it3_periodic_avg_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_periodic_avg_410m_seed2/train_384813_gpu0.log
+[384813/gpu0] DONE  it3_periodic_avg_410m_seed2
+[384813/gpu0] START it3_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_clone_diloco_160m_seed1/train_384813_gpu0.log
+[384813/gpu0] DONE  it3_clone_diloco_160m_seed1
+[384813/gpu0] START it3_diloco_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_diloco_h300_60m_seed0/train_384813_gpu0.log
+[384813/gpu0] PAUSE it3_diloco_h300_60m_seed0 (checkpointed before time limit)
+9 claimable runs remain -> topping up pools
+386903
+ensure_pools: submit a40 -> rc=0
+end=Sun Nov 15 07:42:37 IST 2026

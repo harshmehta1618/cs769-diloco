@@ -1,0 +1,4 @@
+run,step,total_tokens,wall_time,train_loss,comm_bytes_total,val_loss,val_ppl,val_tokens,final_val_loss,final_val_ppl,final_val_tokens
+e1_pilot_60m,1,2048,1792187245.9756992,10.93896484375,204068864,,,,,,
+e1_pilot_60m,1,2048,1792187245.9815717,,,10.946044921875,56729.23253647169,512,,,
+e1_pilot_60m,1,2048,1792187246.5543013,,,,,,10.94189453125,56494.27198789862,512

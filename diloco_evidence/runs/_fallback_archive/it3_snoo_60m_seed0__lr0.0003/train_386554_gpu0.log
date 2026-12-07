@@ -1,0 +1,55 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_snoo_60m_seed0 distribution.method=snoo runtime.seed=0 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=0.3 outer_optimizer.momentum=0.9
+05:36:44 | INFO    | train | Run: it3_snoo_60m_seed0  |  method: snoo  |  M=1 H=100 outer=nesterov
+05:36:44 | INFO    | train | Token budget: 1,000,000,000
+05:36:45 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+05:36:45 | INFO    | train | Precision: bf16 (torch.autocast)
+05:36:47 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+05:37:47 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+05:39:19 | INFO    | it3_snoo_60m_seed0 | step=10  tok=32,768,000  train_loss=6.0479  comm_bytes_total=2059038720  outer_update_norm=40.1473  avg_pg_norm=29.7178  inner_gn_mean=0.4834  inner_gn_max=1.8130  inner_clip_frac=0.0200  outer_update_ratio=1.3510
+05:40:54 | INFO    | it3_snoo_60m_seed0 | step=20  tok=65,536,000  train_loss=5.4588  comm_bytes_total=4118077440  outer_update_norm=35.0436  avg_pg_norm=26.1757  inner_gn_mean=0.5558  inner_gn_max=2.0960  inner_clip_frac=0.0200  outer_update_ratio=1.3388
+05:42:17 | INFO    | it3_snoo_60m_seed0 | step=30  tok=98,304,000  train_loss=5.1131  comm_bytes_total=6177116160  outer_update_norm=31.7745  avg_pg_norm=25.8605  inner_gn_mean=0.6614  inner_gn_max=2.0380  inner_clip_frac=0.0400  outer_update_ratio=1.2287
+05:43:49 | INFO    | it3_snoo_60m_seed0 | step=40  tok=131,072,000  train_loss=4.8289  comm_bytes_total=8236154880  outer_update_norm=30.4087  avg_pg_norm=25.9625  inner_gn_mean=0.8163  inner_gn_max=2.6925  inner_clip_frac=0.0700  outer_update_ratio=1.1713
+05:45:21 | INFO    | it3_snoo_60m_seed0 | step=50  tok=163,840,000  train_loss=4.6602  comm_bytes_total=10295193600  outer_update_norm=33.1849  avg_pg_norm=26.5144  inner_gn_mean=0.8157  inner_gn_max=3.2456  inner_clip_frac=0.0600  outer_update_ratio=1.2516
+05:46:44 | INFO    | it3_snoo_60m_seed0 | step=60  tok=196,608,000  train_loss=4.5555  comm_bytes_total=12354232320  outer_update_norm=35.3363  avg_pg_norm=25.8658  inner_gn_mean=0.8299  inner_gn_max=3.7242  inner_clip_frac=0.0700  outer_update_ratio=1.3661
+05:48:15 | INFO    | it3_snoo_60m_seed0 | step=70  tok=229,376,000  train_loss=4.4958  comm_bytes_total=14413271040  outer_update_norm=35.1339  avg_pg_norm=25.5392  inner_gn_mean=0.8641  inner_gn_max=4.8276  inner_clip_frac=0.0800  outer_update_ratio=1.3757
+05:49:48 | INFO    | it3_snoo_60m_seed0 | step=80  tok=262,144,000  train_loss=4.5298  comm_bytes_total=16472309760  outer_update_norm=35.3437  avg_pg_norm=24.9780  inner_gn_mean=1.8116  inner_gn_max=10.2654  inner_clip_frac=1.0000  outer_update_ratio=1.4150
+05:51:11 | INFO    | it3_snoo_60m_seed0 | step=90  tok=294,912,000  train_loss=4.8624  comm_bytes_total=18531348480  outer_update_norm=34.2916  avg_pg_norm=24.2502  inner_gn_mean=6.7124  inner_gn_max=36.9852  inner_clip_frac=1.0000  outer_update_ratio=1.4141
+05:52:42 | INFO    | it3_snoo_60m_seed0 | step=100  tok=327,680,000  train_loss=4.9782  comm_bytes_total=20590387200  outer_update_norm=32.7569  avg_pg_norm=20.2111  inner_gn_mean=16.4974  inner_gn_max=139.2315  inner_clip_frac=1.0000  outer_update_ratio=1.6207
+05:54:14 | INFO    | it3_snoo_60m_seed0 | step=110  tok=360,448,000  train_loss=6.6937  comm_bytes_total=22649425920  outer_update_norm=24.6021  avg_pg_norm=17.7346  inner_gn_mean=93.9471  inner_gn_max=788.0616  inner_clip_frac=1.0000  outer_update_ratio=1.3872
+05:55:37 | INFO    | it3_snoo_60m_seed0 | step=120  tok=393,216,000  train_loss=6.6775  comm_bytes_total=24708464640  outer_update_norm=24.9574  avg_pg_norm=16.3247  inner_gn_mean=479.9678  inner_gn_max=24212.7148  inner_clip_frac=1.0000  outer_update_ratio=1.5288
+05:57:08 | INFO    | it3_snoo_60m_seed0 | step=130  tok=425,984,000  train_loss=6.2063  comm_bytes_total=26767503360  outer_update_norm=31.4541  avg_pg_norm=18.4663  inner_gn_mean=26.9550  inner_gn_max=826.9948  inner_clip_frac=1.0000  outer_update_ratio=1.7033
+05:58:40 | INFO    | it3_snoo_60m_seed0 | step=140  tok=458,752,000  train_loss=5.6928  comm_bytes_total=28826542080  outer_update_norm=33.1784  avg_pg_norm=20.5551  inner_gn_mean=3.9355  inner_gn_max=55.4477  inner_clip_frac=0.9500  outer_update_ratio=1.6141
+06:00:03 | INFO    | it3_snoo_60m_seed0 | step=150  tok=491,520,000  train_loss=5.6898  comm_bytes_total=30885580800  outer_update_norm=24.0895  avg_pg_norm=13.1052  inner_gn_mean=71.8746  inner_gn_max=305.9156  inner_clip_frac=1.0000  outer_update_ratio=1.8382
+06:01:35 | INFO    | it3_snoo_60m_seed0 | step=160  tok=524,288,000  train_loss=5.7532  comm_bytes_total=32944619520  outer_update_norm=23.0868  avg_pg_norm=14.2836  inner_gn_mean=25.0983  inner_gn_max=57.3526  inner_clip_frac=1.0000  outer_update_ratio=1.6163
+06:03:06 | INFO    | it3_snoo_60m_seed0 | step=170  tok=557,056,000  train_loss=5.4969  comm_bytes_total=35003658240  outer_update_norm=27.7483  avg_pg_norm=15.3699  inner_gn_mean=12.6880  inner_gn_max=39.0814  inner_clip_frac=1.0000  outer_update_ratio=1.8054
+06:04:29 | INFO    | it3_snoo_60m_seed0 | step=180  tok=589,824,000  train_loss=5.3439  comm_bytes_total=37062696960  outer_update_norm=24.8163  avg_pg_norm=11.4953  inner_gn_mean=33.5591  inner_gn_max=95.4532  inner_clip_frac=1.0000  outer_update_ratio=2.1588
+06:06:09 | INFO    | it3_snoo_60m_seed0 | step=190  tok=622,592,000  train_loss=5.3409  comm_bytes_total=39121735680  outer_update_norm=19.7730  avg_pg_norm=8.9218  inner_gn_mean=86.8298  inner_gn_max=376.9695  inner_clip_frac=1.0000  outer_update_ratio=2.2163
+06:07:21 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_60m_seed0/checkpoints/step_00000197  (TokenCounter(645,529,600/1,000,000,000 tokens, 64.6%))
+06:07:58 | INFO    | it3_snoo_60m_seed0 | step=200  tok=655,360,000  train_loss=5.4837  comm_bytes_total=41180774400  outer_update_norm=12.1501  avg_pg_norm=5.8192  inner_gn_mean=430.7524  inner_gn_max=1719.7924  inner_clip_frac=1.0000  outer_update_ratio=2.0879
+06:09:23 | INFO    | it3_snoo_60m_seed0 | step=210  tok=688,128,000  train_loss=5.5860  comm_bytes_total=43239813120  outer_update_norm=10.0345  avg_pg_norm=5.0176  inner_gn_mean=424.7966  inner_gn_max=1633.9391  inner_clip_frac=1.0000  outer_update_ratio=1.9999
+06:10:54 | INFO    | it3_snoo_60m_seed0 | step=220  tok=720,896,000  train_loss=5.7609  comm_bytes_total=45298851840  outer_update_norm=7.1065  avg_pg_norm=3.8110  inner_gn_mean=710.2918  inner_gn_max=1636.8931  inner_clip_frac=1.0000  outer_update_ratio=1.8647
+06:12:26 | INFO    | it3_snoo_60m_seed0 | step=230  tok=753,664,000  train_loss=6.0433  comm_bytes_total=47357890560  outer_update_norm=5.0547  avg_pg_norm=2.7143  inner_gn_mean=2254.6653  inner_gn_max=9180.4336  inner_clip_frac=1.0000  outer_update_ratio=1.8622
+06:13:49 | INFO    | it3_snoo_60m_seed0 | step=240  tok=786,432,000  train_loss=6.0420  comm_bytes_total=49416929280  outer_update_norm=3.7213  avg_pg_norm=2.0464  inner_gn_mean=3984.1184  inner_gn_max=14146.6777  inner_clip_frac=1.0000  outer_update_ratio=1.8185
+06:15:39 | INFO    | it3_snoo_60m_seed0 | step=250  tok=819,200,000  train_loss=6.1327  comm_bytes_total=51475968000  outer_update_norm=3.1678  avg_pg_norm=1.8123  inner_gn_mean=6045.3955  inner_gn_max=20622.1680  inner_clip_frac=1.0000  outer_update_ratio=1.7479
+06:17:01 | INFO    | it3_snoo_60m_seed0 | step=260  tok=851,968,000  train_loss=6.1760  comm_bytes_total=53535006720  outer_update_norm=3.0578  avg_pg_norm=1.7885  inner_gn_mean=17889.1777  inner_gn_max=321165.1250  inner_clip_frac=1.0000  outer_update_ratio=1.7097
+06:17:12 | INFO    | it3_snoo_60m_seed0 | step=260  tok=851,968,000  val_loss=6.0962  val_ppl=444.1569  val_tokens=5013504  max_attn_logit=48404712.0000
+06:18:35 | INFO    | it3_snoo_60m_seed0 | step=270  tok=884,736,000  train_loss=6.1003  comm_bytes_total=55594045440  outer_update_norm=3.3065  avg_pg_norm=1.8215  inner_gn_mean=9140.7119  inner_gn_max=72548.2656  inner_clip_frac=1.0000  outer_update_ratio=1.8153
+06:20:06 | INFO    | it3_snoo_60m_seed0 | step=280  tok=917,504,000  train_loss=6.2313  comm_bytes_total=57653084160  outer_update_norm=3.3491  avg_pg_norm=1.8409  inner_gn_mean=14447.1943  inner_gn_max=142246.2969  inner_clip_frac=1.0000  outer_update_ratio=1.8193
+06:21:29 | INFO    | it3_snoo_60m_seed0 | step=290  tok=950,272,000  train_loss=6.2961  comm_bytes_total=59712122880  outer_update_norm=3.2265  avg_pg_norm=1.7776  inner_gn_mean=27672.9609  inner_gn_max=243161.5469  inner_clip_frac=1.0000  outer_update_ratio=1.8150
+06:21:38 | INFO    | it3_snoo_60m_seed0 | step=290  tok=950,272,000  val_loss=6.2813  val_ppl=534.5014  val_tokens=5013504  max_attn_logit=64452636.0000
+06:23:00 | INFO    | it3_snoo_60m_seed0 | step=300  tok=983,040,000  train_loss=6.3096  comm_bytes_total=61771161600  outer_update_norm=3.0449  avg_pg_norm=1.5625  inner_gn_mean=47387.6055  inner_gn_max=424618.2188  inner_clip_frac=1.0000  outer_update_ratio=1.9487
+06:24:08 | INFO    | it3_snoo_60m_seed0 | Run summary saved -> runs/it3_snoo_60m_seed0/run_summary.csv
+06:24:08 | INFO    | train | Session throughput: 360,469 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+06:24:09 | INFO    | train | ============================================================
+06:24:09 | INFO    | train | Training complete.
+06:24:09 | INFO    | train |   status: done
+06:24:09 | INFO    | train |   method: snoo
+06:24:09 | INFO    | train |   M_workers: 1
+06:24:09 | INFO    | train |   H_inner_steps: 100
+06:24:09 | INFO    | train |   outer_opt_type: nesterov
+06:24:09 | INFO    | train |   total_tokens: 1002700800
+06:24:09 | INFO    | train |   comm_bytes: 63006584832
+06:24:09 | INFO    | train |   final_val_loss: 6.22005326451819
+06:24:09 | INFO    | train |   final_val_ppl: 502.7300089788095
+06:24:09 | INFO    | train |   final_val_tokens: 5013504
+06:24:09 | INFO    | train | ============================================================

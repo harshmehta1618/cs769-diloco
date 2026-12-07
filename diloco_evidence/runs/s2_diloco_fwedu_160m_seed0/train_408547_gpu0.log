@@ -1,0 +1,24 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_fwedu_160m.yaml --override run_name=s2_diloco_fwedu_160m_seed0 distribution.method=diloco runtime.seed=0 inner_optimizer.lr=0.0003 model.qk_norm=true model.z_loss=0.0001 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 distribution.micro_batch_size=16
+00:01:04 | INFO    | train | Run: s2_diloco_fwedu_160m_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+00:01:04 | INFO    | train | Token budget: 2,000,000,000
+00:01:06 | INFO    | train | Device: cuda (NVIDIA A40)
+00:01:06 | INFO    | train | Precision: bf16 (torch.autocast)
+00:01:08 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+00:02:40 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+00:33:14 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000009  (TokenCounter(117,964,800/2,000,000,000 tokens, 5.9%))
+00:37:00 | INFO    | s2_diloco_fwedu_160m_seed0 | step=10  tok=131,072,000  train_loss=5.4609  comm_bytes_total=4977715200  outer_update_norm=77.8826  avg_pg_norm=28.5027  inner_gn_mean=0.4827  inner_gn_max=2.1621  inner_clip_frac=0.0150  outer_update_ratio=2.7325
+01:06:15 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000019  (TokenCounter(249,036,800/2,000,000,000 tokens, 12.5%))
+01:09:27 | INFO    | s2_diloco_fwedu_160m_seed0 | step=20  tok=262,144,000  train_loss=4.6790  comm_bytes_total=9955430400  outer_update_norm=70.5763  avg_pg_norm=26.4170  inner_gn_mean=0.5545  inner_gn_max=1.9301  inner_clip_frac=0.0100  outer_update_ratio=2.6716
+01:38:01 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000029  (TokenCounter(380,108,800/2,000,000,000 tokens, 19.0%))
+01:41:07 | INFO    | s2_diloco_fwedu_160m_seed0 | step=30  tok=393,216,000  train_loss=4.2798  comm_bytes_total=14933145600  outer_update_norm=80.4894  avg_pg_norm=28.0497  inner_gn_mean=0.6102  inner_gn_max=2.0260  inner_clip_frac=0.0325  outer_update_ratio=2.8695
+02:10:36 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000039  (TokenCounter(511,180,800/2,000,000,000 tokens, 25.6%))
+02:13:46 | INFO    | s2_diloco_fwedu_160m_seed0 | step=40  tok=524,288,000  train_loss=4.0970  comm_bytes_total=19910860800  outer_update_norm=83.6333  avg_pg_norm=26.6561  inner_gn_mean=0.6563  inner_gn_max=2.9009  inner_clip_frac=0.0400  outer_update_ratio=3.1375
+02:42:44 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000049  (TokenCounter(642,252,800/2,000,000,000 tokens, 32.1%))
+02:45:49 | INFO    | s2_diloco_fwedu_160m_seed0 | step=50  tok=655,360,000  train_loss=3.9858  comm_bytes_total=24888576000  outer_update_norm=84.5546  avg_pg_norm=24.4476  inner_gn_mean=0.6627  inner_gn_max=2.5355  inner_clip_frac=0.0575  outer_update_ratio=3.4586
+03:14:23 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000059  (TokenCounter(773,324,800/2,000,000,000 tokens, 38.7%))
+03:17:33 | INFO    | s2_diloco_fwedu_160m_seed0 | step=60  tok=786,432,000  train_loss=3.8912  comm_bytes_total=29866291200  outer_update_norm=82.6603  avg_pg_norm=22.3641  inner_gn_mean=0.7642  inner_gn_max=4.8583  inner_clip_frac=0.0875  outer_update_ratio=3.6961
+03:46:47 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000069  (TokenCounter(904,396,800/2,000,000,000 tokens, 45.2%))
+03:49:55 | INFO    | s2_diloco_fwedu_160m_seed0 | step=70  tok=917,504,000  train_loss=3.8304  comm_bytes_total=34844006400  outer_update_norm=77.5686  avg_pg_norm=19.6492  inner_gn_mean=0.7844  inner_gn_max=4.6536  inner_clip_frac=0.1000  outer_update_ratio=3.9477
+03:53:07 | INFO    | trainer | Checkpoint saved -> runs/s2_diloco_fwedu_160m_seed0/checkpoints/step_00000071  (TokenCounter(930,611,200/2,000,000,000 tokens, 46.5%))
+03:53:07 | INFO    | train | Session throughput: 67,301 tok/s  |  peak GPU mem: 18.1 GiB  |  TokenCounter(930,611,200/2,000,000,000 tokens, 46.5%)
+03:53:07 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

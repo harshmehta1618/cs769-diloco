@@ -1,0 +1,56 @@
+job=389060 host=cn24-a40.prajna.iitb.ac.in gpus=0 start=Sun Nov 15 15:40:22 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 389060 on cn24-a40.prajna.iitb.ac.in gpus=['0'] deadline=Mon Nov 16 03:40:22 2026
+[389060/gpu0] START it3_snoo_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_60m_seed0/train_389060_gpu0.log
+[389060/gpu0] DONE  it3_snoo_60m_seed0
+[389060/gpu0] START it3_snoo_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/it3_snoo_h300_60m_seed0/train_389060_gpu0.log
+[389060/gpu0] DONE  it3_snoo_h300_60m_seed0
+[389060/gpu0] START task_e0_parity -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_e0_parity/task_389060_gpu0.log
+[389060/gpu0] DONE  task_e0_parity
+[389060/gpu0] START task_grad_noise -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] FAIL  task_grad_noise rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] START task_grad_noise -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] FAIL  task_grad_noise rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] START task_grad_noise -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] FAIL  task_grad_noise rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_389060_gpu0.log
+[389060/gpu0] START task_downstream_2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_2/task_389060_gpu0.log
+[389060/gpu0] DONE  task_downstream_2
+[389060/gpu0] START task_downstream_4 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_downstream_4/task_389060_gpu0.log
+[389060/gpu0] DONE  task_downstream_4
+[389060/gpu0] START task_report -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_report/task_389060_gpu0.log
+[389060/gpu0] DONE  task_report
+[389060/gpu0] START s2_snoo_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_snoo_160m_seed1 rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_snoo_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_snoo_160m_seed1 rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_snoo_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_snoo_160m_seed1 rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_periodic_avg_160m_seed1 rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_periodic_avg_160m_seed1 rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_periodic_avg_160m_seed1 rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_diloco_160m_seed1 rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_diloco_160m_seed1 rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_diloco_160m_seed1 rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_diloco_160m_seed1 rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_diloco_160m_seed1 rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_diloco_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_diloco_160m_seed1 rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_diloco_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_periodic_avg_160m_seed1 rc=1 (attempt 1/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_periodic_avg_160m_seed1 rc=1 (attempt 2/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_clone_periodic_avg_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] FAIL  s2_clone_periodic_avg_160m_seed1 rc=1 (attempt 3/3); see /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_clone_periodic_avg_160m_seed1/train_389060_gpu0.log
+[389060/gpu0] START s2_dp_adamw_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_160m_seed2/train_389060_gpu0.log
+[389060/gpu0] PAUSE s2_dp_adamw_160m_seed2 (checkpointed before time limit)
+17 claimable runs remain -> topping up pools
+end=Mon Nov 16 03:35:19 IST 2026

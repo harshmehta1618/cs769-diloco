@@ -1,0 +1,6 @@
+job=383467 host=cn14-dgx gpus=0 start=Friday 13 November 2026 05:25:33 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383467 on cn14-dgx gpus=['0'] deadline=Sat Nov 14 05:25:33 2026
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Friday 13 November 2026 05:25:33 AM IST

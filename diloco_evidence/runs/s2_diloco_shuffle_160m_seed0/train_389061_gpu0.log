@@ -1,0 +1,81 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=s2_diloco_shuffle_160m_seed0 distribution.method=diloco runtime.seed=0 inner_optimizer.lr=0.0003 model.qk_norm=true model.z_loss=0.0001 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 distribution.micro_batch_size=16 data.shard_mode=shuffle --log_geometry
+23:08:55 | INFO    | train | Run: s2_diloco_shuffle_160m_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+23:08:55 | INFO    | train | Token budget: 2,000,000,000
+23:08:57 | INFO    | train | Device: cuda (NVIDIA L40S)
+23:08:57 | INFO    | train | Precision: bf16 (torch.autocast)
+23:08:58 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+23:09:07 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 243, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 132, in _reference_gradient
+    (loss / n_batches).backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.40 GiB of which 3.26 GiB is free. Including non-PyTorch memory, this process has 41.14 GiB memory in use. Of the allocated memory 40.57 GiB is allocated by PyTorch, and 68.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=s2_diloco_shuffle_160m_seed0 distribution.method=diloco runtime.seed=0 inner_optimizer.lr=0.0003 model.qk_norm=true model.z_loss=0.0001 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 distribution.micro_batch_size=16 data.shard_mode=shuffle --log_geometry
+23:09:10 | INFO    | train | Run: s2_diloco_shuffle_160m_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+23:09:10 | INFO    | train | Token budget: 2,000,000,000
+23:09:12 | INFO    | train | Device: cuda (NVIDIA L40S)
+23:09:12 | INFO    | train | Precision: bf16 (torch.autocast)
+23:09:13 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+23:09:22 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 243, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 132, in _reference_gradient
+    (loss / n_batches).backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.40 GiB of which 3.26 GiB is free. Including non-PyTorch memory, this process has 41.14 GiB memory in use. Of the allocated memory 40.57 GiB is allocated by PyTorch, and 68.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=s2_diloco_shuffle_160m_seed0 distribution.method=diloco runtime.seed=0 inner_optimizer.lr=0.0003 model.qk_norm=true model.z_loss=0.0001 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9 distribution.micro_batch_size=16 data.shard_mode=shuffle --log_geometry
+23:09:25 | INFO    | train | Run: s2_diloco_shuffle_160m_seed0  |  method: diloco  |  M=4 H=100 outer=nesterov
+23:09:25 | INFO    | train | Token budget: 2,000,000,000
+23:09:27 | INFO    | train | Device: cuda (NVIDIA L40S)
+23:09:27 | INFO    | train | Precision: bf16 (torch.autocast)
+23:09:29 | INFO    | train | Model: 160m | params=124,442,880 | n_layers=12 d_model=768 n_heads=12
+23:09:40 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+Traceback (most recent call last):
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 282, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/scripts/train.py", line 243, in main
+    results = trainer.train()
+              ^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 156, in train
+    ref_grad = self._reference_gradient() if self.log_geometry else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/src/trainers/two_loop_trainer.py", line 132, in _reference_gradient
+    (loss / n_batches).backward()
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/cs769/cs769_13/envs/diloco/lib/python3.11/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.14 GiB. GPU 0 has a total capacity of 44.40 GiB of which 3.26 GiB is free. Including non-PyTorch memory, this process has 41.14 GiB memory in use. Of the allocated memory 40.57 GiB is allocated by PyTorch, and 68.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

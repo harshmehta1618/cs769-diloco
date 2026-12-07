@@ -1,0 +1,56 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m_tune.yaml --override run_name=t2_snoo_olr0.7_mom0.6 distribution.method=snoo inner_optimizer.lr=0.0006 runtime.seed=0 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.6
+08:51:11 | INFO    | train | Run: t2_snoo_olr0.7_mom0.6  |  method: snoo  |  M=1 H=100 outer=nesterov
+08:51:11 | INFO    | train | Token budget: 1,000,000,000
+08:51:13 | INFO    | train | Device: cuda (NVIDIA L40S)
+08:51:13 | INFO    | train | Precision: bf16 (torch.autocast)
+08:51:14 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+08:51:24 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+08:55:39 | INFO    | t2_snoo_olr0.7_mom0.6 | step=10  tok=32,768,000  train_loss=5.6621  comm_bytes_total=4977592320
+08:59:46 | INFO    | t2_snoo_olr0.7_mom0.6 | step=20  tok=65,536,000  train_loss=4.8925  comm_bytes_total=9955184640
+09:03:52 | INFO    | t2_snoo_olr0.7_mom0.6 | step=30  tok=98,304,000  train_loss=4.5908  comm_bytes_total=14932776960
+09:08:18 | INFO    | t2_snoo_olr0.7_mom0.6 | step=40  tok=131,072,000  train_loss=4.4379  comm_bytes_total=19910369280
+09:12:24 | INFO    | t2_snoo_olr0.7_mom0.6 | step=50  tok=163,840,000  train_loss=4.3592  comm_bytes_total=24887961600
+09:16:30 | INFO    | t2_snoo_olr0.7_mom0.6 | step=60  tok=196,608,000  train_loss=4.2897  comm_bytes_total=29865553920
+09:20:54 | INFO    | t2_snoo_olr0.7_mom0.6 | step=70  tok=229,376,000  train_loss=4.2562  comm_bytes_total=34843146240
+09:21:19 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.7_mom0.6/checkpoints/step_00000071  (TokenCounter(232,652,800/1,000,000,000 tokens, 23.3%))
+09:25:01 | INFO    | t2_snoo_olr0.7_mom0.6 | step=80  tok=262,144,000  train_loss=4.2197  comm_bytes_total=39820738560
+09:29:10 | INFO    | t2_snoo_olr0.7_mom0.6 | step=90  tok=294,912,000  train_loss=4.1875  comm_bytes_total=44798330880
+09:33:34 | INFO    | t2_snoo_olr0.7_mom0.6 | step=100  tok=327,680,000  train_loss=4.1454  comm_bytes_total=49775923200
+09:37:41 | INFO    | t2_snoo_olr0.7_mom0.6 | step=110  tok=360,448,000  train_loss=4.1309  comm_bytes_total=54753515520
+09:41:48 | INFO    | t2_snoo_olr0.7_mom0.6 | step=120  tok=393,216,000  train_loss=4.0974  comm_bytes_total=59731107840
+09:46:12 | INFO    | t2_snoo_olr0.7_mom0.6 | step=130  tok=425,984,000  train_loss=4.0675  comm_bytes_total=64708700160
+09:50:19 | INFO    | t2_snoo_olr0.7_mom0.6 | step=140  tok=458,752,000  train_loss=4.0500  comm_bytes_total=69686292480
+09:51:34 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.7_mom0.6/checkpoints/step_00000143  (TokenCounter(468,582,400/1,000,000,000 tokens, 46.9%))
+09:54:26 | INFO    | t2_snoo_olr0.7_mom0.6 | step=150  tok=491,520,000  train_loss=4.0250  comm_bytes_total=74663884800
+09:58:50 | INFO    | t2_snoo_olr0.7_mom0.6 | step=160  tok=524,288,000  train_loss=3.9969  comm_bytes_total=79641477120
+10:02:59 | INFO    | t2_snoo_olr0.7_mom0.6 | step=170  tok=557,056,000  train_loss=3.9833  comm_bytes_total=84619069440
+10:07:06 | INFO    | t2_snoo_olr0.7_mom0.6 | step=180  tok=589,824,000  train_loss=3.9544  comm_bytes_total=89596661760
+10:11:31 | INFO    | t2_snoo_olr0.7_mom0.6 | step=190  tok=622,592,000  train_loss=3.9374  comm_bytes_total=94574254080
+10:15:38 | INFO    | t2_snoo_olr0.7_mom0.6 | step=200  tok=655,360,000  train_loss=3.9304  comm_bytes_total=99551846400
+10:19:45 | INFO    | t2_snoo_olr0.7_mom0.6 | step=210  tok=688,128,000  train_loss=3.9056  comm_bytes_total=104529438720
+10:21:42 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.7_mom0.6/checkpoints/step_00000214  (TokenCounter(701,235,200/1,000,000,000 tokens, 70.1%))
+10:24:10 | INFO    | t2_snoo_olr0.7_mom0.6 | step=220  tok=720,896,000  train_loss=3.8883  comm_bytes_total=109507031040
+10:28:17 | INFO    | t2_snoo_olr0.7_mom0.6 | step=230  tok=753,664,000  train_loss=3.8632  comm_bytes_total=114484623360
+10:32:24 | INFO    | t2_snoo_olr0.7_mom0.6 | step=240  tok=786,432,000  train_loss=3.8537  comm_bytes_total=119462215680
+10:36:48 | INFO    | t2_snoo_olr0.7_mom0.6 | step=250  tok=819,200,000  train_loss=3.8439  comm_bytes_total=124439808000
+10:40:55 | INFO    | t2_snoo_olr0.7_mom0.6 | step=260  tok=851,968,000  train_loss=3.8250  comm_bytes_total=129417400320
+10:45:03 | INFO    | t2_snoo_olr0.7_mom0.6 | step=270  tok=884,736,000  train_loss=3.8359  comm_bytes_total=134394992640
+10:49:27 | INFO    | t2_snoo_olr0.7_mom0.6 | step=280  tok=917,504,000  train_loss=3.8185  comm_bytes_total=139372584960
+10:51:55 | INFO    | trainer | Checkpoint saved -> runs/t2_snoo_olr0.7_mom0.6/checkpoints/step_00000286  (TokenCounter(937,164,800/1,000,000,000 tokens, 93.7%))
+10:53:34 | INFO    | t2_snoo_olr0.7_mom0.6 | step=290  tok=950,272,000  train_loss=3.8251  comm_bytes_total=144350177280
+10:57:40 | INFO    | t2_snoo_olr0.7_mom0.6 | step=300  tok=983,040,000  train_loss=3.8187  comm_bytes_total=149327769600
+11:00:42 | INFO    | t2_snoo_olr0.7_mom0.6 | Run summary saved -> runs/t2_snoo_olr0.7_mom0.6/run_summary.csv
+11:00:42 | INFO    | train | Session throughput: 129,248 tok/s  |  peak GPU mem: 25.7 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+11:00:43 | INFO    | train | ============================================================
+11:00:43 | INFO    | train | Training complete.
+11:00:43 | INFO    | train |   status: done
+11:00:43 | INFO    | train |   method: snoo
+11:00:43 | INFO    | train |   M_workers: 1
+11:00:43 | INFO    | train |   H_inner_steps: 100
+11:00:43 | INFO    | train |   outer_opt_type: nesterov
+11:00:43 | INFO    | train |   total_tokens: 1002700800
+11:00:43 | INFO    | train |   comm_bytes: 152314324992
+11:00:43 | INFO    | train |   final_val_loss: 3.7901216285680634
+11:00:43 | INFO    | train |   final_val_ppl: 44.26178344594357
+11:00:43 | INFO    | train |   final_val_tokens: 5013504
+11:00:43 | INFO    | train | ============================================================

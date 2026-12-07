@@ -1,0 +1,33 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m_tune.yaml --override run_name=t2_diloco_olr0.7_mom0.6 distribution.method=diloco inner_optimizer.lr=0.0003 runtime.seed=0 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.6
+10:48:16 | INFO    | train | Run: t2_diloco_olr0.7_mom0.6  |  method: diloco  |  M=4 H=100 outer=nesterov
+10:48:16 | INFO    | train | Token budget: 1,000,000,000
+10:48:18 | INFO    | train | Device: cuda (NVIDIA L40S)
+10:48:18 | INFO    | train | Precision: bf16 (torch.autocast)
+10:48:20 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+10:49:08 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+11:05:39 | INFO    | t2_diloco_olr0.7_mom0.6 | step=10  tok=131,072,000  train_loss=5.5475  comm_bytes_total=4977592320
+11:18:54 | INFO    | trainer | Checkpoint saved -> runs/t2_diloco_olr0.7_mom0.6/checkpoints/step_00000018  (TokenCounter(235,929,600/1,000,000,000 tokens, 23.6%))
+11:22:08 | INFO    | t2_diloco_olr0.7_mom0.6 | step=20  tok=262,144,000  train_loss=4.7764  comm_bytes_total=9955184640
+11:38:37 | INFO    | t2_diloco_olr0.7_mom0.6 | step=30  tok=393,216,000  train_loss=4.4590  comm_bytes_total=14932776960
+11:50:19 | INFO    | trainer | Checkpoint saved -> runs/t2_diloco_olr0.7_mom0.6/checkpoints/step_00000037  (TokenCounter(484,966,400/1,000,000,000 tokens, 48.5%))
+11:55:28 | INFO    | t2_diloco_olr0.7_mom0.6 | step=40  tok=524,288,000  train_loss=4.2965  comm_bytes_total=19910369280
+12:12:03 | INFO    | t2_diloco_olr0.7_mom0.6 | step=50  tok=655,360,000  train_loss=4.2017  comm_bytes_total=24887961600
+12:20:28 | INFO    | trainer | Checkpoint saved -> runs/t2_diloco_olr0.7_mom0.6/checkpoints/step_00000055  (TokenCounter(720,896,000/1,000,000,000 tokens, 72.1%))
+12:28:36 | INFO    | t2_diloco_olr0.7_mom0.6 | step=60  tok=786,432,000  train_loss=4.1429  comm_bytes_total=29865553920
+12:45:26 | INFO    | t2_diloco_olr0.7_mom0.6 | step=70  tok=917,504,000  train_loss=4.1185  comm_bytes_total=34843146240
+12:52:02 | INFO    | trainer | Checkpoint saved -> runs/t2_diloco_olr0.7_mom0.6/checkpoints/step_00000074  (TokenCounter(969,932,800/1,000,000,000 tokens, 97.0%))
+12:56:40 | INFO    | t2_diloco_olr0.7_mom0.6 | Run summary saved -> runs/t2_diloco_olr0.7_mom0.6/run_summary.csv
+12:56:40 | INFO    | train | Session throughput: 131,038 tok/s  |  peak GPU mem: 25.7 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+12:56:40 | INFO    | train | ============================================================
+12:56:40 | INFO    | train | Training complete.
+12:56:40 | INFO    | train |   status: done
+12:56:40 | INFO    | train |   method: diloco
+12:56:40 | INFO    | train |   M_workers: 4
+12:56:40 | INFO    | train |   H_inner_steps: 100
+12:56:40 | INFO    | train |   outer_opt_type: nesterov
+12:56:40 | INFO    | train |   total_tokens: 1002700800
+12:56:40 | INFO    | train |   comm_bytes: 38327460864
+12:56:40 | INFO    | train |   final_val_loss: 4.087545824985878
+12:56:40 | INFO    | train |   final_val_ppl: 59.59345931343237
+12:56:40 | INFO    | train |   final_val_tokens: 5013504
+12:56:40 | INFO    | train | ============================================================

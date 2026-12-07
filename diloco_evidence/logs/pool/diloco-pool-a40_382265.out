@@ -1,0 +1,10 @@
+job=382265 host=cn38-a40.prajna.iitb.ac.in gpus=0 start=Thu Nov 12 01:23:26 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 382265 on cn38-a40.prajna.iitb.ac.in gpus=['0'] deadline=Fri Nov 13 01:23:26 2026
+[382265/gpu0] START e1_pilot_snoo_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e1_pilot_snoo_seed0/train_382265_gpu0.log
+[382265/gpu0] DONE  e1_pilot_snoo_seed0
+[382265/gpu0] START e2_dp_adamw_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/e2_dp_adamw_160m_seed1/train_382265_gpu0.log
+[382265/gpu0] DONE  e2_dp_adamw_160m_seed1
+pool exiting; 4 unfinished runs, 0 unclaimed
+end=Thu Nov 12 08:26:47 IST 2026

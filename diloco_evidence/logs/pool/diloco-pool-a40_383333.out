@@ -1,0 +1,31 @@
+job=383333 host=cn38-a40.prajna.iitb.ac.in gpus=0 start=Fri Nov 13 01:23:33 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A40, 46068 MiB, 1 MiB
+pool job 383333 on cn38-a40.prajna.iitb.ac.in gpus=['0'] deadline=Sat Nov 14 01:23:33 2026
+FROZE stage 1: {"dp_adamw": {"lr": 0.0024, "run": "t1_dp_adamw_lr0.0024", "final_val_loss": 3.4732692724739023, "stable": true, "lr_tag": "0.0024"}, "sw_adamw": {"lr": 0.0012, "run": "t1_sw_adamw_lr0.0012", "final_val_loss": 3.594573539846084, "stable": true, "lr_tag": "0.0012"}, "snoo": {"lr": 0.0006, "run": "t1_snoo_lr0.0006", "final_val_loss": 3.8013004461924234, "stable": true, "lr_tag": "0.0006"}, "periodic_avg": {"lr": 0.0006, "run": "t1_periodic_avg_lr0.0006", "final_val_loss": 4.169062031639947, "stable": true, "lr_tag": "0.0006"}, "diloco": {"lr": 0.0003, "run": "t1_diloco_lr0.0003", "final_val_loss": 4.1012735226575066, "stable": true, "lr_tag": "0.0003"}}
+383563
+ensure_pools: submit a40 -> rc=0
+383564
+ensure_pools: submit a40 -> rc=0
+383565
+ensure_pools: submit l40 -> rc=0
+383566
+ensure_pools: submit l40 -> rc=0
+383567
+ensure_pools: submit l40 -> rc=0
+383568
+ensure_pools: submit l40 -> rc=0
+383569
+ensure_pools: submit dgx -> rc=0
+383570
+ensure_pools: submit dgx -> rc=0
+383571
+ensure_pools: submit dgx -> rc=0
+383572
+ensure_pools: submit dgx -> rc=0
+REUSE t2_snoo_olr0.5_mom0.8 -> t1_snoo_lr0.0006 (identical configuration)
+REUSE t2_diloco_olr0.5_mom0.8 -> t1_diloco_lr0.0003 (identical configuration)
+[383333/gpu0] START t2_snoo_olr0.3_mom0.6 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_snoo_olr0.3_mom0.6/train_383333_gpu0.log
+[383333/gpu0] DONE  t2_snoo_olr0.3_mom0.6
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Fri Nov 13 12:10:31 IST 2026

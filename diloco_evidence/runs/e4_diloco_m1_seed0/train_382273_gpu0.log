@@ -1,0 +1,30 @@
+06:24:42 | INFO    | train | Run: e4_diloco_m1_seed0  |  method: diloco  |  M=1 H=100 outer=nesterov
+06:24:42 | INFO    | train | Token budget: 100,000,000
+06:24:43 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+06:24:43 | INFO    | train | Precision: bf16 (torch.autocast)
+06:24:47 | INFO    | train | Model: 160m | params=124,046,592 | n_layers=12 d_model=768 n_heads=12
+06:26:25 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+06:29:02 | INFO    | e4_diloco_m1_seed0 | step=20  tok=16,384,000  train_loss=6.2100  comm_bytes_total=9923727360
+06:29:08 | INFO    | e4_diloco_m1_seed0 | step=20  tok=16,384,000  val_loss=6.3638  val_ppl=580.4275  val_tokens=2007040
+06:31:32 | INFO    | e4_diloco_m1_seed0 | step=40  tok=32,768,000  train_loss=6.6463  comm_bytes_total=19847454720
+06:31:39 | INFO    | e4_diloco_m1_seed0 | step=40  tok=32,768,000  val_loss=6.7227  val_ppl=831.0464  val_tokens=2007040
+06:34:07 | INFO    | e4_diloco_m1_seed0 | step=60  tok=49,152,000  train_loss=6.9034  comm_bytes_total=29771182080
+06:36:30 | INFO    | e4_diloco_m1_seed0 | step=80  tok=65,536,000  train_loss=6.6882  comm_bytes_total=39694909440
+06:39:06 | INFO    | e4_diloco_m1_seed0 | step=100  tok=81,920,000  train_loss=6.4986  comm_bytes_total=49618636800
+06:41:41 | INFO    | e4_diloco_m1_seed0 | step=120  tok=98,304,000  train_loss=6.3435  comm_bytes_total=59542364160
+06:41:49 | INFO    | e4_diloco_m1_seed0 | step=120  tok=98,304,000  val_loss=6.3495  val_ppl=572.2192  val_tokens=2007040
+06:42:17 | INFO    | e4_diloco_m1_seed0 | Run summary saved -> runs/e4_diloco_m1_seed0/run_summary.csv
+06:42:17 | INFO    | train | Session throughput: 105,816 tok/s  |  peak GPU mem: 8.7 GiB  |  TokenCounter(100,761,600/100,000,000 tokens, 100.8%)
+06:42:18 | INFO    | train | ============================================================
+06:42:18 | INFO    | train | Training complete.
+06:42:18 | INFO    | train |   status: done
+06:42:18 | INFO    | train |   method: diloco
+06:42:18 | INFO    | train |   M_workers: 1
+06:42:18 | INFO    | train |   H_inner_steps: 100
+06:42:18 | INFO    | train |   outer_opt_type: nesterov
+06:42:18 | INFO    | train |   total_tokens: 100761600
+06:42:18 | INFO    | train |   comm_bytes: 61030923264
+06:42:18 | INFO    | train |   final_val_loss: 6.329092442259497
+06:42:18 | INFO    | train |   final_val_ppl: 560.6475428741235
+06:42:18 | INFO    | train |   final_val_tokens: 2007040
+06:42:18 | INFO    | train | ============================================================

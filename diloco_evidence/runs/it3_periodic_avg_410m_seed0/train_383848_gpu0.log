@@ -1,0 +1,55 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_410m.yaml --override run_name=it3_periodic_avg_410m_seed0 distribution.method=periodic_avg runtime.seed=0 inner_optimizer.lr=0.0006
+19:44:16 | INFO    | train | Run: it3_periodic_avg_410m_seed0  |  method: periodic_avg  |  M=4 H=100 outer=avg
+19:44:16 | INFO    | train | Token budget: 2,000,000,000
+19:44:17 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+19:44:17 | INFO    | train | Precision: bf16 (torch.autocast)
+19:44:22 | INFO    | train | Model: 410m | params=354,823,168 | n_layers=24 d_model=1024 n_heads=16
+19:47:16 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+20:17:45 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000009  (TokenCounter(117,964,800/2,000,000,000 tokens, 5.9%))
+20:21:01 | INFO    | it3_periodic_avg_410m_seed0 | step=10  tok=131,072,000  train_loss=5.9372  comm_bytes_total=14192926720
+20:51:02 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000019  (TokenCounter(249,036,800/2,000,000,000 tokens, 12.5%))
+20:54:20 | INFO    | it3_periodic_avg_410m_seed0 | step=20  tok=262,144,000  train_loss=5.1088  comm_bytes_total=28385853440
+21:24:30 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000029  (TokenCounter(380,108,800/2,000,000,000 tokens, 19.0%))
+21:27:47 | INFO    | it3_periodic_avg_410m_seed0 | step=30  tok=393,216,000  train_loss=4.6400  comm_bytes_total=42578780160
+21:58:21 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000039  (TokenCounter(511,180,800/2,000,000,000 tokens, 25.6%))
+22:01:37 | INFO    | it3_periodic_avg_410m_seed0 | step=40  tok=524,288,000  train_loss=4.4102  comm_bytes_total=56771706880
+22:31:45 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000049  (TokenCounter(642,252,800/2,000,000,000 tokens, 32.1%))
+22:35:01 | INFO    | it3_periodic_avg_410m_seed0 | step=50  tok=655,360,000  train_loss=4.2736  comm_bytes_total=70964633600
+23:01:56 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000058  (TokenCounter(760,217,600/2,000,000,000 tokens, 38.0%))
+23:08:29 | INFO    | it3_periodic_avg_410m_seed0 | step=60  tok=786,432,000  train_loss=4.1688  comm_bytes_total=85157560320
+23:35:14 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000068  (TokenCounter(891,289,600/2,000,000,000 tokens, 44.6%))
+23:42:19 | INFO    | it3_periodic_avg_410m_seed0 | step=70  tok=917,504,000  train_loss=4.0781  comm_bytes_total=99350487040
+00:05:54 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000077  (TokenCounter(1,009,254,400/2,000,000,000 tokens, 50.5%))
+00:15:49 | INFO    | it3_periodic_avg_410m_seed0 | step=80  tok=1,048,576,000  train_loss=4.0158  comm_bytes_total=113543413760
+00:36:04 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000086  (TokenCounter(1,127,219,200/2,000,000,000 tokens, 56.4%))
+00:49:09 | INFO    | it3_periodic_avg_410m_seed0 | step=90  tok=1,179,648,000  train_loss=3.9397  comm_bytes_total=127736340480
+01:06:38 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000095  (TokenCounter(1,245,184,000/2,000,000,000 tokens, 62.3%))
+01:23:02 | INFO    | it3_periodic_avg_410m_seed0 | step=100  tok=1,310,720,000  train_loss=3.8919  comm_bytes_total=141929267200
+01:23:35 | INFO    | it3_periodic_avg_410m_seed0 | step=100  tok=1,310,720,000  val_loss=3.8046  val_ppl=44.9078  val_tokens=5013504
+01:36:44 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000104  (TokenCounter(1,363,148,800/2,000,000,000 tokens, 68.2%))
+01:57:24 | INFO    | it3_periodic_avg_410m_seed0 | step=110  tok=1,441,792,000  train_loss=3.8548  comm_bytes_total=156122193920
+02:07:17 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000113  (TokenCounter(1,481,113,600/2,000,000,000 tokens, 74.1%))
+02:30:48 | INFO    | it3_periodic_avg_410m_seed0 | step=120  tok=1,572,864,000  train_loss=3.8121  comm_bytes_total=170315120640
+02:37:24 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000122  (TokenCounter(1,599,078,400/2,000,000,000 tokens, 80.0%))
+03:04:27 | INFO    | it3_periodic_avg_410m_seed0 | step=130  tok=1,703,936,000  train_loss=3.7954  comm_bytes_total=184508047360
+03:04:58 | INFO    | it3_periodic_avg_410m_seed0 | step=130  tok=1,703,936,000  val_loss=3.7603  val_ppl=42.9630  val_tokens=5013504
+03:08:18 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000131  (TokenCounter(1,717,043,200/2,000,000,000 tokens, 85.9%))
+03:38:21 | INFO    | it3_periodic_avg_410m_seed0 | step=140  tok=1,835,008,000  train_loss=3.8002  comm_bytes_total=198700974080
+03:38:24 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000140  (TokenCounter(1,835,008,000/2,000,000,000 tokens, 91.8%))
+04:08:44 | INFO    | trainer | Checkpoint saved -> runs/it3_periodic_avg_410m_seed0/checkpoints/step_00000149  (TokenCounter(1,952,972,800/2,000,000,000 tokens, 97.6%))
+04:12:01 | INFO    | it3_periodic_avg_410m_seed0 | step=150  tok=1,966,080,000  train_loss=3.7921  comm_bytes_total=212893900800
+04:22:14 | INFO    | it3_periodic_avg_410m_seed0 | Run summary saved -> runs/it3_periodic_avg_410m_seed0/run_summary.csv
+04:22:14 | INFO    | train | Session throughput: 64,798 tok/s  |  peak GPU mem: 21.6 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+04:22:18 | INFO    | train | ============================================================
+04:22:18 | INFO    | train | Training complete.
+04:22:18 | INFO    | train |   status: done
+04:22:18 | INFO    | train |   method: periodic_avg
+04:22:18 | INFO    | train |   M_workers: 4
+04:22:18 | INFO    | train |   H_inner_steps: 100
+04:22:18 | INFO    | train |   outer_opt_type: avg
+04:22:18 | INFO    | train |   total_tokens: 2002124800
+04:22:18 | INFO    | train |   comm_bytes: 217151778816
+04:22:18 | INFO    | train |   final_val_loss: 3.745889930164113
+04:22:18 | INFO    | train |   final_val_ppl: 42.346676039399284
+04:22:18 | INFO    | train |   final_val_tokens: 5013504
+04:22:18 | INFO    | train | ============================================================

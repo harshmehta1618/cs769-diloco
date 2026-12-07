@@ -1,0 +1,33 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m_tune.yaml --override run_name=t1_periodic_avg_lr0.0012 distribution.method=periodic_avg inner_optimizer.lr=0.0012 runtime.seed=0
+22:37:44 | INFO    | train | Run: t1_periodic_avg_lr0.0012  |  method: periodic_avg  |  M=4 H=100 outer=avg
+22:37:44 | INFO    | train | Token budget: 1,000,000,000
+22:37:47 | INFO    | train | Device: cuda (NVIDIA L40S)
+22:37:47 | INFO    | train | Precision: bf16 (torch.autocast)
+22:37:49 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+22:38:39 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+22:55:20 | INFO    | t1_periodic_avg_lr0.0012 | step=10  tok=131,072,000  train_loss=5.9940  comm_bytes_total=4977592320
+23:08:37 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0012/checkpoints/step_00000018  (TokenCounter(235,929,600/1,000,000,000 tokens, 23.6%))
+23:11:51 | INFO    | t1_periodic_avg_lr0.0012 | step=20  tok=262,144,000  train_loss=5.2717  comm_bytes_total=9955184640
+23:28:30 | INFO    | t1_periodic_avg_lr0.0012 | step=30  tok=393,216,000  train_loss=4.7879  comm_bytes_total=14932776960
+23:40:15 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0012/checkpoints/step_00000037  (TokenCounter(484,966,400/1,000,000,000 tokens, 48.5%))
+23:45:28 | INFO    | t1_periodic_avg_lr0.0012 | step=40  tok=524,288,000  train_loss=4.5506  comm_bytes_total=19910369280
+00:02:12 | INFO    | t1_periodic_avg_lr0.0012 | step=50  tok=655,360,000  train_loss=4.4018  comm_bytes_total=24887961600
+00:10:43 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0012/checkpoints/step_00000055  (TokenCounter(720,896,000/1,000,000,000 tokens, 72.1%))
+00:18:51 | INFO    | t1_periodic_avg_lr0.0012 | step=60  tok=786,432,000  train_loss=4.3011  comm_bytes_total=29865553920
+00:35:47 | INFO    | t1_periodic_avg_lr0.0012 | step=70  tok=917,504,000  train_loss=4.2710  comm_bytes_total=34843146240
+00:42:17 | INFO    | trainer | Checkpoint saved -> runs/t1_periodic_avg_lr0.0012/checkpoints/step_00000074  (TokenCounter(969,932,800/1,000,000,000 tokens, 97.0%))
+00:46:55 | INFO    | t1_periodic_avg_lr0.0012 | Run summary saved -> runs/t1_periodic_avg_lr0.0012/run_summary.csv
+00:46:55 | INFO    | train | Session throughput: 130,292 tok/s  |  peak GPU mem: 25.3 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+00:46:55 | INFO    | train | ============================================================
+00:46:55 | INFO    | train | Training complete.
+00:46:55 | INFO    | train |   status: done
+00:46:55 | INFO    | train |   method: periodic_avg
+00:46:55 | INFO    | train |   M_workers: 4
+00:46:55 | INFO    | train |   H_inner_steps: 100
+00:46:55 | INFO    | train |   outer_opt_type: avg
+00:46:55 | INFO    | train |   total_tokens: 1002700800
+00:46:55 | INFO    | train |   comm_bytes: 38327460864
+00:46:55 | INFO    | train |   final_val_loss: 4.21928797048681
+00:46:55 | INFO    | train |   final_val_ppl: 67.98505968264091
+00:46:55 | INFO    | train |   final_val_tokens: 5013504
+00:46:55 | INFO    | train | ============================================================

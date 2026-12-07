@@ -1,0 +1,96 @@
+01:31:18 | INFO    | train | Run: e2_snoo_160m_seed0  |  method: snoo  |  M=1 H=100 outer=nesterov
+01:31:18 | INFO    | train | Token budget: 2,000,000,000
+01:31:20 | INFO    | train | Device: cuda (NVIDIA A40)
+01:31:20 | INFO    | train | Precision: bf16 (torch.autocast)
+01:31:21 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+01:31:39 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+01:38:35 | INFO    | e2_snoo_160m_seed0 | step=10  tok=32,768,000  train_loss=5.7978  comm_bytes_total=4977592320
+01:45:26 | INFO    | e2_snoo_160m_seed0 | step=20  tok=65,536,000  train_loss=4.9721  comm_bytes_total=9955184640
+01:52:16 | INFO    | e2_snoo_160m_seed0 | step=30  tok=98,304,000  train_loss=4.6006  comm_bytes_total=14932776960
+01:59:07 | INFO    | e2_snoo_160m_seed0 | step=40  tok=131,072,000  train_loss=4.4496  comm_bytes_total=19910369280
+02:01:53 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000044  (TokenCounter(144,179,200/2,000,000,000 tokens, 7.2%))
+02:05:59 | INFO    | e2_snoo_160m_seed0 | step=50  tok=163,840,000  train_loss=4.4055  comm_bytes_total=24887961600
+02:12:49 | INFO    | e2_snoo_160m_seed0 | step=60  tok=196,608,000  train_loss=4.3628  comm_bytes_total=29865553920
+02:20:11 | INFO    | e2_snoo_160m_seed0 | step=70  tok=229,376,000  train_loss=4.3113  comm_bytes_total=34843146240
+02:27:01 | INFO    | e2_snoo_160m_seed0 | step=80  tok=262,144,000  train_loss=4.2466  comm_bytes_total=39820738560
+02:32:31 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000088  (TokenCounter(288,358,400/2,000,000,000 tokens, 14.4%))
+02:33:52 | INFO    | e2_snoo_160m_seed0 | step=90  tok=294,912,000  train_loss=4.2024  comm_bytes_total=44798330880
+02:40:43 | INFO    | e2_snoo_160m_seed0 | step=100  tok=327,680,000  train_loss=4.1701  comm_bytes_total=49775923200
+02:47:32 | INFO    | e2_snoo_160m_seed0 | step=110  tok=360,448,000  train_loss=4.1531  comm_bytes_total=54753515520
+02:54:22 | INFO    | e2_snoo_160m_seed0 | step=120  tok=393,216,000  train_loss=4.1312  comm_bytes_total=59731107840
+03:01:41 | INFO    | e2_snoo_160m_seed0 | step=130  tok=425,984,000  train_loss=4.1067  comm_bytes_total=64708700160
+03:03:04 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000132  (TokenCounter(432,537,600/2,000,000,000 tokens, 21.6%))
+03:08:32 | INFO    | e2_snoo_160m_seed0 | step=140  tok=458,752,000  train_loss=4.1070  comm_bytes_total=69686292480
+03:15:22 | INFO    | e2_snoo_160m_seed0 | step=150  tok=491,520,000  train_loss=4.0908  comm_bytes_total=74663884800
+03:22:17 | INFO    | e2_snoo_160m_seed0 | step=160  tok=524,288,000  train_loss=4.0773  comm_bytes_total=79641477120
+03:29:07 | INFO    | e2_snoo_160m_seed0 | step=170  tok=557,056,000  train_loss=4.0711  comm_bytes_total=84619069440
+03:33:14 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000176  (TokenCounter(576,716,800/2,000,000,000 tokens, 28.8%))
+03:35:58 | INFO    | e2_snoo_160m_seed0 | step=180  tok=589,824,000  train_loss=4.0563  comm_bytes_total=89596661760
+03:43:25 | INFO    | e2_snoo_160m_seed0 | step=190  tok=622,592,000  train_loss=4.0422  comm_bytes_total=94574254080
+03:50:15 | INFO    | e2_snoo_160m_seed0 | step=200  tok=655,360,000  train_loss=4.0396  comm_bytes_total=99551846400
+03:57:05 | INFO    | e2_snoo_160m_seed0 | step=210  tok=688,128,000  train_loss=4.0256  comm_bytes_total=104529438720
+04:03:54 | INFO    | e2_snoo_160m_seed0 | step=220  tok=720,896,000  train_loss=4.0214  comm_bytes_total=109507031040
+04:03:56 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000220  (TokenCounter(720,896,000/2,000,000,000 tokens, 36.0%))
+04:10:47 | INFO    | e2_snoo_160m_seed0 | step=230  tok=753,664,000  train_loss=4.0039  comm_bytes_total=114484623360
+04:17:37 | INFO    | e2_snoo_160m_seed0 | step=240  tok=786,432,000  train_loss=3.9998  comm_bytes_total=119462215680
+04:24:56 | INFO    | e2_snoo_160m_seed0 | step=250  tok=819,200,000  train_loss=3.9979  comm_bytes_total=124439808000
+04:31:46 | INFO    | e2_snoo_160m_seed0 | step=260  tok=851,968,000  train_loss=3.9758  comm_bytes_total=129417400320
+04:34:32 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000264  (TokenCounter(865,075,200/2,000,000,000 tokens, 43.3%))
+04:38:38 | INFO    | e2_snoo_160m_seed0 | step=270  tok=884,736,000  train_loss=3.9823  comm_bytes_total=134394992640
+04:45:31 | INFO    | e2_snoo_160m_seed0 | step=280  tok=917,504,000  train_loss=3.9586  comm_bytes_total=139372584960
+04:52:28 | INFO    | e2_snoo_160m_seed0 | step=290  tok=950,272,000  train_loss=3.9644  comm_bytes_total=144350177280
+04:59:18 | INFO    | e2_snoo_160m_seed0 | step=300  tok=983,040,000  train_loss=3.9524  comm_bytes_total=149327769600
+05:04:40 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000307  (TokenCounter(1,005,977,600/2,000,000,000 tokens, 50.3%))
+05:06:43 | INFO    | e2_snoo_160m_seed0 | step=310  tok=1,015,808,000  train_loss=3.9547  comm_bytes_total=154305361920
+05:13:33 | INFO    | e2_snoo_160m_seed0 | step=320  tok=1,048,576,000  train_loss=3.9473  comm_bytes_total=159282954240
+05:20:23 | INFO    | e2_snoo_160m_seed0 | step=330  tok=1,081,344,000  train_loss=3.9228  comm_bytes_total=164260546560
+05:27:13 | INFO    | e2_snoo_160m_seed0 | step=340  tok=1,114,112,000  train_loss=3.9348  comm_bytes_total=169238138880
+05:34:02 | INFO    | e2_snoo_160m_seed0 | step=350  tok=1,146,880,000  train_loss=3.9035  comm_bytes_total=174215731200
+05:34:45 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000351  (TokenCounter(1,150,156,800/2,000,000,000 tokens, 57.5%))
+05:40:54 | INFO    | e2_snoo_160m_seed0 | step=360  tok=1,179,648,000  train_loss=3.8980  comm_bytes_total=179193323520
+05:48:13 | INFO    | e2_snoo_160m_seed0 | step=370  tok=1,212,416,000  train_loss=3.8847  comm_bytes_total=184170915840
+05:55:02 | INFO    | e2_snoo_160m_seed0 | step=380  tok=1,245,184,000  train_loss=3.8592  comm_bytes_total=189148508160
+06:02:01 | INFO    | e2_snoo_160m_seed0 | step=390  tok=1,277,952,000  train_loss=3.8677  comm_bytes_total=194126100480
+06:05:27 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000395  (TokenCounter(1,294,336,000/2,000,000,000 tokens, 64.7%))
+06:08:52 | INFO    | e2_snoo_160m_seed0 | step=400  tok=1,310,720,000  train_loss=3.8656  comm_bytes_total=199103692800
+06:15:41 | INFO    | e2_snoo_160m_seed0 | step=410  tok=1,343,488,000  train_loss=3.8174  comm_bytes_total=204081285120
+06:22:31 | INFO    | e2_snoo_160m_seed0 | step=420  tok=1,376,256,000  train_loss=3.8335  comm_bytes_total=209058877440
+06:29:52 | INFO    | e2_snoo_160m_seed0 | step=430  tok=1,409,024,000  train_loss=3.8261  comm_bytes_total=214036469760
+06:36:03 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000439  (TokenCounter(1,438,515,200/2,000,000,000 tokens, 71.9%))
+06:36:44 | INFO    | e2_snoo_160m_seed0 | step=440  tok=1,441,792,000  train_loss=3.8060  comm_bytes_total=219014062080
+06:43:34 | INFO    | e2_snoo_160m_seed0 | step=450  tok=1,474,560,000  train_loss=3.8027  comm_bytes_total=223991654400
+06:50:24 | INFO    | e2_snoo_160m_seed0 | step=460  tok=1,507,328,000  train_loss=3.7758  comm_bytes_total=228969246720
+06:57:14 | INFO    | e2_snoo_160m_seed0 | step=470  tok=1,540,096,000  train_loss=3.7768  comm_bytes_total=233946839040
+07:04:03 | INFO    | e2_snoo_160m_seed0 | step=480  tok=1,572,864,000  train_loss=3.7491  comm_bytes_total=238924431360
+07:06:08 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000483  (TokenCounter(1,582,694,400/2,000,000,000 tokens, 79.1%))
+07:11:31 | INFO    | e2_snoo_160m_seed0 | step=490  tok=1,605,632,000  train_loss=3.7455  comm_bytes_total=243902023680
+07:18:20 | INFO    | e2_snoo_160m_seed0 | step=500  tok=1,638,400,000  train_loss=3.7320  comm_bytes_total=248879616000
+07:25:10 | INFO    | e2_snoo_160m_seed0 | step=510  tok=1,671,168,000  train_loss=3.7422  comm_bytes_total=253857208320
+07:31:59 | INFO    | e2_snoo_160m_seed0 | step=520  tok=1,703,936,000  train_loss=3.7136  comm_bytes_total=258834800640
+07:36:48 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000527  (TokenCounter(1,726,873,600/2,000,000,000 tokens, 86.3%))
+07:38:50 | INFO    | e2_snoo_160m_seed0 | step=530  tok=1,736,704,000  train_loss=3.7163  comm_bytes_total=263812392960
+07:45:39 | INFO    | e2_snoo_160m_seed0 | step=540  tok=1,769,472,000  train_loss=3.7167  comm_bytes_total=268789985280
+07:52:28 | INFO    | e2_snoo_160m_seed0 | step=550  tok=1,802,240,000  train_loss=3.7267  comm_bytes_total=273767577600
+07:52:59 | INFO    | e2_snoo_160m_seed0 | step=550  tok=1,802,240,000  val_loss=3.7113  val_ppl=40.9061  val_tokens=5013504
+07:59:49 | INFO    | e2_snoo_160m_seed0 | step=560  tok=1,835,008,000  train_loss=3.7300  comm_bytes_total=278745169920
+08:06:39 | INFO    | e2_snoo_160m_seed0 | step=570  tok=1,867,776,000  train_loss=3.7318  comm_bytes_total=283722762240
+08:07:22 | INFO    | trainer | Checkpoint saved -> runs/e2_snoo_160m_seed0/checkpoints/step_00000571  (TokenCounter(1,871,052,800/2,000,000,000 tokens, 93.6%))
+08:13:35 | INFO    | e2_snoo_160m_seed0 | step=580  tok=1,900,544,000  train_loss=3.7357  comm_bytes_total=288700354560
+08:20:28 | INFO    | e2_snoo_160m_seed0 | step=590  tok=1,933,312,000  train_loss=3.7240  comm_bytes_total=293677946880
+08:27:17 | INFO    | e2_snoo_160m_seed0 | step=600  tok=1,966,080,000  train_loss=3.7261  comm_bytes_total=298655539200
+08:34:07 | INFO    | e2_snoo_160m_seed0 | step=610  tok=1,998,848,000  train_loss=3.7305  comm_bytes_total=303633131520
+08:35:50 | INFO    | e2_snoo_160m_seed0 | Run summary saved -> runs/e2_snoo_160m_seed0/run_summary.csv
+08:35:51 | INFO    | train | Session throughput: 78,663 tok/s  |  peak GPU mem: 25.7 GiB  |  TokenCounter(2,002,124,800/2,000,000,000 tokens, 100.1%)
+08:35:52 | INFO    | train | ============================================================
+08:35:52 | INFO    | train | Training complete.
+08:35:52 | INFO    | train |   status: done
+08:35:52 | INFO    | train |   method: snoo
+08:35:52 | INFO    | train |   M_workers: 1
+08:35:52 | INFO    | train |   H_inner_steps: 100
+08:35:52 | INFO    | train |   outer_opt_type: nesterov
+08:35:52 | INFO    | train |   total_tokens: 2002124800
+08:35:52 | INFO    | train |   comm_bytes: 304130890752
+08:35:52 | INFO    | train |   final_val_loss: 3.712121997783387
+08:35:52 | INFO    | train |   final_val_ppl: 40.94059025876199
+08:35:52 | INFO    | train |   final_val_tokens: 5013504
+08:35:52 | INFO    | train | ============================================================

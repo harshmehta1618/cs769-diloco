@@ -1,0 +1,28 @@
+job=393594 host=cn18-dgx gpus=0 start=Monday 16 November 2026 12:16:19 PM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 393594 on cn18-dgx gpus=['0'] deadline=Tue Nov 17 12:16:19 2026
+[393594/gpu0] START s2_snoo_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_60m_seed0/train_393594_gpu0.log
+[393594/gpu0] DONE  s2_snoo_60m_seed0
+[393594/gpu0] START s2_dp_adamw_60m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_60m_seed1/train_393594_gpu0.log
+[393594/gpu0] DONE  s2_dp_adamw_60m_seed1
+[393594/gpu0] START task_grad_noise -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/_tasks/task_grad_noise/task_393594_gpu0.log
+[393594/gpu0] DONE  task_grad_noise
+[393594/gpu0] START s2_snoo_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_160m_seed0/train_393594_gpu0.log
+[393594/gpu0] DONE  s2_snoo_160m_seed0
+[393594/gpu0] START s2_periodic_avg_160m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_periodic_avg_160m_seed2/train_393594_gpu0.log
+[393594/gpu0] DONE  s2_periodic_avg_160m_seed2
+[393594/gpu0] START s2_snoo_gb128_160m_seed1 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_gb128_160m_seed1/train_393594_gpu0.log
+[393594/gpu0] STALL s2_snoo_gb128_160m_seed1: no log output for 90 min; killed, released for resume elsewhere; this pool exits (node may be bad)
+1 claimable runs remain -> topping up pools
+400105
+ensure_pools: submit l40 -> rc=0
+400106
+ensure_pools: submit l40 -> rc=0
+400107
+ensure_pools: submit dgx -> rc=0
+400108
+ensure_pools: submit dgx -> rc=0
+400109
+ensure_pools: submit dgx -> rc=0
+end=Tuesday 17 November 2026 05:55:45 AM IST

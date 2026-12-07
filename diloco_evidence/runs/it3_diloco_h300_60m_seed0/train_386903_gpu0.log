@@ -1,0 +1,28 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_diloco_h300_60m_seed0 distribution.method=diloco distribution.H_inner_steps=300 runtime.seed=0 inner_optimizer.lr=0.00015 outer_optimizer.outer_lr=0.7 outer_optimizer.momentum=0.9
+07:42:56 | INFO    | train | Run: it3_diloco_h300_60m_seed0  |  method: diloco  |  M=4 H=300 outer=nesterov
+07:42:56 | INFO    | train | Token budget: 1,000,000,000
+07:42:58 | INFO    | train | Device: cuda (NVIDIA A40)
+07:42:58 | INFO    | train | Precision: bf16 (torch.autocast)
+07:42:59 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+07:43:11 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+08:13:34 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_h300_60m_seed0/checkpoints/step_00000007  (TokenCounter(275,251,200/1,000,000,000 tokens, 27.5%))
+08:26:31 | INFO    | it3_diloco_h300_60m_seed0 | step=10  tok=393,216,000  train_loss=4.8278  comm_bytes_total=2059038720  outer_update_norm=52.4506  avg_pg_norm=16.6035  inner_gn_mean=1.0721  inner_gn_max=4.7689  inner_clip_frac=0.6450  outer_update_ratio=3.1590
+08:44:22 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_h300_60m_seed0/checkpoints/step_00000014  (TokenCounter(550,502,400/1,000,000,000 tokens, 55.1%))
+09:10:01 | INFO    | it3_diloco_h300_60m_seed0 | step=20  tok=786,432,000  train_loss=4.6326  comm_bytes_total=4118077440  outer_update_norm=29.1202  avg_pg_norm=5.6235  inner_gn_mean=14.8576  inner_gn_max=34.7791  inner_clip_frac=1.0000  outer_update_ratio=5.1783
+09:10:18 | INFO    | it3_diloco_h300_60m_seed0 | step=20  tok=786,432,000  val_loss=6.7211  val_ppl=829.7168  val_tokens=5013504  max_attn_logit=24652.2832
+09:14:44 | INFO    | trainer | Checkpoint saved -> runs/it3_diloco_h300_60m_seed0/checkpoints/step_00000021  (TokenCounter(825,753,600/1,000,000,000 tokens, 82.6%))
+09:34:51 | INFO    | it3_diloco_h300_60m_seed0 | Run summary saved -> runs/it3_diloco_h300_60m_seed0/run_summary.csv
+09:34:51 | INFO    | train | Session throughput: 149,655 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+09:34:52 | INFO    | train | ============================================================
+09:34:52 | INFO    | train | Training complete.
+09:34:52 | INFO    | train |   status: done
+09:34:52 | INFO    | train |   method: diloco
+09:34:52 | INFO    | train |   M_workers: 4
+09:34:52 | INFO    | train |   H_inner_steps: 300
+09:34:52 | INFO    | train |   outer_opt_type: nesterov
+09:34:52 | INFO    | train |   total_tokens: 1002700800
+09:34:52 | INFO    | train |   comm_bytes: 5353500672
+09:34:52 | INFO    | train |   final_val_loss: 5.121380297966253
+09:34:52 | INFO    | train |   final_val_ppl: 167.56650177039555
+09:34:52 | INFO    | train |   final_val_tokens: 5013504
+09:34:52 | INFO    | train | ============================================================

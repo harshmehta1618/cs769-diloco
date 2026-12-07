@@ -1,0 +1,12 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_160m.yaml --override run_name=it3_clone_diloco_160m_seed2 distribution.method=clone_diloco runtime.seed=2 inner_optimizer.lr=0.0003 outer_optimizer.outer_lr=1 outer_optimizer.momentum=0.9 --log_geometry
+18:55:29 | INFO    | train | Run: it3_clone_diloco_160m_seed2  |  method: clone_diloco  |  M=4 H=100 outer=nesterov
+18:55:29 | INFO    | train | Token budget: 2,000,000,000
+18:55:30 | INFO    | train | Device: cuda (NVIDIA A100-SXM4-80GB)
+18:55:30 | INFO    | train | Precision: bf16 (torch.autocast)
+18:55:33 | INFO    | train | Model: 160m | params=124,439,808 | n_layers=12 d_model=768 n_heads=12
+18:57:44 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+19:09:40 | INFO    | it3_clone_diloco_160m_seed2 | step=10  tok=131,072,000  train_loss=5.5357  comm_bytes_total=4977592320  outer_update_norm=109.8806  avg_pg_norm=40.8478  inner_gn_mean=0.4879  inner_gn_max=2.5353  inner_clip_frac=0.0500  outer_update_ratio=2.6900  pg_cosine_sim=0.9998  pg_norm_mean=40.8511  pg_norm_std=0.0102  worker_param_dist_mean=0.8527  worker_param_dist_max=0.8871  pg_ref_angle=0.0227  outer_v_norm=95.3519
+19:10:07 | WARNING | trainer | Received signal 10: will checkpoint and exit at next step boundary.
+19:10:52 | INFO    | trainer | Checkpoint saved -> runs/it3_clone_diloco_160m_seed2/checkpoints/step_00000011  (TokenCounter(144,179,200/2,000,000,000 tokens, 7.2%))
+19:10:52 | INFO    | train | Session throughput: 182,996 tok/s  |  peak GPU mem: 34.6 GiB  |  TokenCounter(144,179,200/2,000,000,000 tokens, 7.2%)
+19:10:52 | INFO    | train | Stopped before the deadline with a resumable checkpoint; exiting with code 3.

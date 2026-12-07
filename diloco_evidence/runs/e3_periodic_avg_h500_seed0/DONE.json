@@ -1,0 +1,12 @@
+{
+  "status": "done",
+  "method": "periodic_avg",
+  "M_workers": 4,
+  "H_inner_steps": 500,
+  "outer_opt_type": "avg",
+  "total_tokens": 102400000,
+  "comm_bytes": 3473304576,
+  "final_val_loss": 5.47685411608949,
+  "final_val_ppl": 239.0933630647037,
+  "final_val_tokens": 2007040
+}

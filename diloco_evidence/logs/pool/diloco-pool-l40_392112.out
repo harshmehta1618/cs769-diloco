@@ -1,0 +1,14 @@
+job=392112 host=cn44-l40.prajna.iitb.ac.in gpus=0 start=Mon Nov 16 02:30:20 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 392112 on cn44-l40.prajna.iitb.ac.in gpus=['0'] deadline=Tue Nov 17 02:30:20 2026
+[392112/gpu0] START s2_dp_adamw_410m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_dp_adamw_410m_seed0/train_392112_gpu0.log
+[392112/gpu0] DONE  s2_dp_adamw_410m_seed0
+[392112/gpu0] START s2_snoo_410m_seed2 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_410m_seed2/train_392112_gpu0.log
+[392112/gpu0] DONE  s2_snoo_410m_seed2
+[392112/gpu0] START s2_diloco_skew_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_skew_160m_seed0/train_392112_gpu0.log
+[392112/gpu0] PAUSE s2_diloco_skew_160m_seed0 (checkpointed before time limit)
+9 claimable runs remain -> topping up pools
+398438
+ensure_pools: submit l40 -> rc=0
+end=Tue Nov 17 02:25:54 IST 2026

@@ -1,0 +1,10 @@
+job=383570 host=cn19-dgx gpus=0 start=Friday 13 November 2026 09:02:51 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383570 on cn19-dgx gpus=['0'] deadline=Sat Nov 14 09:02:51 2026
+[383570/gpu0] START t2_diloco_olr0.3_mom0.6 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.3_mom0.6/train_383570_gpu0.log
+[383570/gpu0] DONE  t2_diloco_olr0.3_mom0.6
+[383570/gpu0] START t2_diloco_olr0.5_mom0.9 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.5_mom0.9/train_383570_gpu0.log
+[383570/gpu0] DONE  t2_diloco_olr0.5_mom0.9
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Friday 13 November 2026 12:06:11 PM IST

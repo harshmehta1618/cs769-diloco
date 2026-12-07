@@ -1,0 +1,8 @@
+job=383572 host=cn14-dgx gpus=0 start=Friday 13 November 2026 09:45:26 AM IST
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 1 MiB
+pool job 383572 on cn14-dgx gpus=['0'] deadline=Sat Nov 14 09:45:26 2026
+[383572/gpu0] START t2_diloco_olr0.3_mom0.9 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/t2_diloco_olr0.3_mom0.9/train_383572_gpu0.log
+[383572/gpu0] DONE  t2_diloco_olr0.3_mom0.9
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Friday 13 November 2026 11:17:48 AM IST

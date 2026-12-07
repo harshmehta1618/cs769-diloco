@@ -1,0 +1,35 @@
+/home/cs769/cs769_13/envs/diloco/bin/python -u scripts/train.py --config configs/it3_60m.yaml --override run_name=it3_snoo_h300_60m_seed0 distribution.method=snoo distribution.H_inner_steps=300 runtime.seed=0 inner_optimizer.lr=0.00015 outer_optimizer.outer_lr=0.3 outer_optimizer.momentum=0.9
+17:40:07 | INFO    | train | Run: it3_snoo_h300_60m_seed0  |  method: snoo  |  M=1 H=300 outer=nesterov
+17:40:07 | INFO    | train | Token budget: 1,000,000,000
+17:40:10 | INFO    | train | Device: cuda (NVIDIA A40)
+17:40:10 | INFO    | train | Precision: bf16 (torch.autocast)
+17:40:11 | INFO    | train | Model: 60m | params=51,475,968 | n_layers=8 d_model=512 n_heads=8
+17:41:18 | INFO    | trainer | torch.compile enabled (warm-up succeeded).
+17:52:02 | INFO    | it3_snoo_h300_60m_seed0 | step=10  tok=98,304,000  train_loss=5.2687  comm_bytes_total=2059038720  outer_update_norm=36.6881  avg_pg_norm=26.7225  inner_gn_mean=0.9173  inner_gn_max=6.7332  inner_clip_frac=0.0800  outer_update_ratio=1.3729
+18:03:54 | INFO    | it3_snoo_h300_60m_seed0 | step=20  tok=196,608,000  train_loss=4.6043  comm_bytes_total=4118077440  outer_update_norm=29.0057  avg_pg_norm=22.1455  inner_gn_mean=1.0229  inner_gn_max=3.8756  inner_clip_frac=0.4633  outer_update_ratio=1.3098
+18:10:42 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_h300_60m_seed0/checkpoints/step_00000026  (TokenCounter(255,590,400/1,000,000,000 tokens, 25.6%))
+18:15:01 | INFO    | it3_snoo_h300_60m_seed0 | step=30  tok=294,912,000  train_loss=4.3928  comm_bytes_total=6177116160  outer_update_norm=26.4887  avg_pg_norm=19.7035  inner_gn_mean=1.0078  inner_gn_max=4.0301  inner_clip_frac=0.4167  outer_update_ratio=1.3444
+18:25:55 | INFO    | it3_snoo_h300_60m_seed0 | step=40  tok=393,216,000  train_loss=4.2736  comm_bytes_total=8236154880  outer_update_norm=24.4614  avg_pg_norm=16.6453  inner_gn_mean=1.0391  inner_gn_max=2.8109  inner_clip_frac=0.5667  outer_update_ratio=1.4696
+18:36:50 | INFO    | it3_snoo_h300_60m_seed0 | step=50  tok=491,520,000  train_loss=4.2003  comm_bytes_total=10295193600  outer_update_norm=22.2379  avg_pg_norm=14.2901  inner_gn_mean=1.1011  inner_gn_max=4.3644  inner_clip_frac=0.8667  outer_update_ratio=1.5562
+18:41:16 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_h300_60m_seed0/checkpoints/step_00000054  (TokenCounter(530,841,600/1,000,000,000 tokens, 53.1%))
+18:47:44 | INFO    | it3_snoo_h300_60m_seed0 | step=60  tok=589,824,000  train_loss=4.1344  comm_bytes_total=12354232320  outer_update_norm=18.8612  avg_pg_norm=10.7696  inner_gn_mean=1.1868  inner_gn_max=2.7936  inner_clip_frac=0.9933  outer_update_ratio=1.7513
+18:58:36 | INFO    | it3_snoo_h300_60m_seed0 | step=70  tok=688,128,000  train_loss=4.0958  comm_bytes_total=14413271040  outer_update_norm=14.2135  avg_pg_norm=7.0203  inner_gn_mean=1.3167  inner_gn_max=4.2005  inner_clip_frac=1.0000  outer_update_ratio=2.0246
+19:09:32 | INFO    | it3_snoo_h300_60m_seed0 | step=80  tok=786,432,000  train_loss=4.0681  comm_bytes_total=16472309760  outer_update_norm=9.5413  avg_pg_norm=3.7779  inner_gn_mean=1.3331  inner_gn_max=3.2865  inner_clip_frac=1.0000  outer_update_ratio=2.5256
+19:11:53 | INFO    | trainer | Checkpoint saved -> runs/it3_snoo_h300_60m_seed0/checkpoints/step_00000082  (TokenCounter(806,092,800/1,000,000,000 tokens, 80.6%))
+19:20:26 | INFO    | it3_snoo_h300_60m_seed0 | step=90  tok=884,736,000  train_loss=4.0564  comm_bytes_total=18531348480  outer_update_norm=6.9137  avg_pg_norm=3.1639  inner_gn_mean=1.5467  inner_gn_max=3.6518  inner_clip_frac=1.0000  outer_update_ratio=2.1852
+19:31:19 | INFO    | it3_snoo_h300_60m_seed0 | step=100  tok=983,040,000  train_loss=4.0402  comm_bytes_total=20590387200  outer_update_norm=6.4520  avg_pg_norm=3.1833  inner_gn_mean=1.8031  inner_gn_max=2.9700  inner_clip_frac=1.0000  outer_update_ratio=2.0268
+19:33:58 | INFO    | it3_snoo_h300_60m_seed0 | Run summary saved -> runs/it3_snoo_h300_60m_seed0/run_summary.csv
+19:33:58 | INFO    | train | Session throughput: 148,342 tok/s  |  peak GPU mem: 18.2 GiB  |  TokenCounter(1,002,700,800/1,000,000,000 tokens, 100.3%)
+19:33:58 | INFO    | train | ============================================================
+19:33:58 | INFO    | train | Training complete.
+19:33:58 | INFO    | train |   status: done
+19:33:58 | INFO    | train |   method: snoo
+19:33:58 | INFO    | train |   M_workers: 1
+19:33:58 | INFO    | train |   H_inner_steps: 300
+19:33:58 | INFO    | train |   outer_opt_type: nesterov
+19:33:58 | INFO    | train |   total_tokens: 1002700800
+19:33:58 | INFO    | train |   comm_bytes: 21002194944
+19:33:58 | INFO    | train |   final_val_loss: 4.040775643454658
+19:33:58 | INFO    | train |   final_val_ppl: 56.87043688474954
+19:33:58 | INFO    | train |   final_val_tokens: 5013504
+19:33:58 | INFO    | train | ============================================================

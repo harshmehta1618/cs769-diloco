@@ -1,0 +1,12 @@
+job=398438 host=cn44-l40.prajna.iitb.ac.in gpus=0 start=Tue Nov 17 02:47:11 IST 2026
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA L40S, 46068 MiB, 1 MiB
+pool job 398438 on cn44-l40.prajna.iitb.ac.in gpus=['0'] deadline=Wed Nov 18 02:47:11 2026
+[398438/gpu0] START s2_diloco_skew_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_skew_160m_seed0/train_398438_gpu0.log
+[398438/gpu0] DONE  s2_diloco_skew_160m_seed0
+[398438/gpu0] START s2_diloco_shuffle_160m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_diloco_shuffle_160m_seed0/train_398438_gpu0.log
+[398438/gpu0] DONE  s2_diloco_shuffle_160m_seed0
+[398438/gpu0] START s2_snoo_h300_60m_seed0 -> /home/cs769/cs769_13/harsh_prem_cs769/cs769-diloco/runs/s2_snoo_h300_60m_seed0/train_398438_gpu0.log
+[398438/gpu0] DONE  s2_snoo_h300_60m_seed0
+pool exiting; nothing claimable right now (gated stages open automatically)
+end=Tue Nov 17 05:59:25 IST 2026
